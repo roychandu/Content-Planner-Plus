@@ -1,0 +1,44 @@
+# Recommended dot-files to ignore:
+.DS_Store
+.idea/
+.vscode/
+
+# Flutter/Dart related
+build/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+pubspec.lock
+
+# Android related
+android/app/src/main/res/values/strings.xml
+android/local.properties
+android/key.properties
+android/app/google-services.json
+
+# iOS related
+ios/Flutter/Generated.xcconfig
+ios/Flutter/flutter_export_environment.sh
+ios/Flutter/App.framework
+ios/Flutter/Flutter.framework
+ios/Flutter/Flutter.podspec
+ios/Pods/
+ios/.generated/
+ios/Runner/GoogleService-Info.plist
+
+# Windows related
+windows/flutter/generated_config.cmake
+
+# Symbol files
+*.pdb
+*.obj
+*.exe
+*.dll
+
+# App specifics
+build.log
+Inapp.storekit
+database.rules.json
