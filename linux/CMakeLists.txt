@@ -7,7 +7,7 @@ project(content_planner_plus LANGUAGES CXX)
 set(BINARY_NAME "content_planner_plus")
 # The unique GTK application identifier for this application. See:
 # https://wiki.gnome.org/HowDoI/ChooseApplicationID
-set(APPLICATION_ID "Trip-Circle")
+set(APPLICATION_ID "content.planner.plus")
 
 # Explicitly opt in to modern CMake behaviors to avoid warnings with recent
 # versions of CMake.

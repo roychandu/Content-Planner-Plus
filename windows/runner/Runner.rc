@@ -89,13 +89,13 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "P258 Content Vault" "\0"
-            VALUE "FileDescription", "P258 Content Vault" "\0"
+            VALUE "CompanyName", "Content Planner+" "\0"
+            VALUE "FileDescription", "Content Planner+" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "p258_content_vault" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2025 P258 Content Vault. All rights reserved." "\0"
-            VALUE "OriginalFilename", "p258_content_vault.exe" "\0"
-            VALUE "ProductName", "P258 Content Vault" "\0"
+            VALUE "InternalName", "content_planner_plus" "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2025 Content Planner+. All rights reserved." "\0"
+            VALUE "OriginalFilename", "content_planner_plus.exe" "\0"
+            VALUE "ProductName", "Content Planner+" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

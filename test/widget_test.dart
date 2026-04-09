@@ -1,4 +1,4 @@
-// This is a basic Flutter widget test for Cafe Management app.
+// This is a basic Flutter widget test for Content Planner+ app.
 //
 // To perform an interaction with a widget in your test, use the WidgetTester
 // utility in the flutter_test package. For example, you can send tap and scroll
@@ -34,7 +34,7 @@ void main() {
         );
   });
 
-  testWidgets('Cafe Management app builds successfully', (
+  testWidgets('Content Planner+ app builds successfully', (
     WidgetTester tester,
   ) async {
     // Build our app and trigger a frame.
@@ -45,7 +45,7 @@ void main() {
     expect(find.byType(MaterialApp), findsOneWidget);
   });
 
-  testWidgets('Cafe Management app has correct title', (
+  testWidgets('Content Planner+ app has correct title', (
     WidgetTester tester,
   ) async {
     // Build our app and trigger a frame.
@@ -54,6 +54,6 @@ void main() {
 
     // Verify that the app title is set correctly
     final MaterialApp app = tester.widget(find.byType(MaterialApp));
-    expect(app.title, 'Cafe Management');
+    expect(app.title, 'Content Planner+');
   });
 }

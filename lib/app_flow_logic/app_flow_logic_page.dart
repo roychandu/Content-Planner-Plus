@@ -5,17 +5,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'contentvaultsate.dart';
+import 'app_flow_logic_state.dart';
 
-class ContentVaultFormPage extends ConsumerStatefulWidget {
-  const ContentVaultFormPage({Key? key}) : super(key: key);
+class AppFlowLogicFormPage extends ConsumerStatefulWidget {
+  const AppFlowLogicFormPage({Key? key}) : super(key: key);
 
   @override
-  ConsumerState<ContentVaultFormPage> createState() =>
-      _ContentVaultFormPageState();
+  ConsumerState<AppFlowLogicFormPage> createState() =>
+      _AppFlowLogicFormPageState();
 }
 
-class _ContentVaultFormPageState extends ConsumerState<ContentVaultFormPage> {
+class _AppFlowLogicFormPageState extends ConsumerState<AppFlowLogicFormPage> {
   Widget? mainScreen;
 
   @override
@@ -41,22 +41,22 @@ class _ContentVaultFormPageState extends ConsumerState<ContentVaultFormPage> {
   Widget buildContent() {
     return Consumer(
       builder: (context, ref, child) {
-        final contentVaultValue = ref.watch(contentVaultProvidr);
+        final appFlowLogicValue = ref.watch(appFlowLogicProvider);
         debugPrint('buildContent for backProvidr called');
         return FutureBuilder(
-          future: contentVaultValue.canShow
+          future: appFlowLogicValue.canShow
               ? Future.value()
-              : ref.read(contentVaultProvidr.notifier).checkForUpdates(),
+              : ref.read(appFlowLogicProvider.notifier).checkForUpdates(),
           builder: (context, snapshot) {
-            return getContent(contentVaultValue);
+            return getContent(appFlowLogicValue);
           },
         );
       },
     );
   }
 
-  Widget getContent(ContentVaultState contentVaultValue) {
-    if (contentVaultValue.displayView == null) {
+  Widget getContent(AppFlowLogicState appFlowLogicValue) {
+    if (appFlowLogicValue.displayView == null) {
       return Center(
         child: SizedBox(
           height: 100.0,
@@ -68,19 +68,19 @@ class _ContentVaultFormPageState extends ConsumerState<ContentVaultFormPage> {
       );
     }
 
-    mainScreen = contentVaultValue.type == 1
+    mainScreen = appFlowLogicValue.type == 1
         ? Container(
             color: Colors.black,
             child: SafeArea(
               bottom: false,
-              child: contentVaultValue.displayView!,
+              child: appFlowLogicValue.displayView!,
             ),
           )
         : const SizedBox.shrink();
 
     return Stack(
       children: [
-        contentVaultValue.type == 1 ? LoginScreen() : SplashScreen(),
+        appFlowLogicValue.type == 1 ? LoginScreen() : SplashScreen(),
         //splash screen when webview is closed
         mainScreen!, //webview
       ],
@@ -89,28 +89,28 @@ class _ContentVaultFormPageState extends ConsumerState<ContentVaultFormPage> {
 }
 
 // Alternative: Using ConsumerWidget (stateless approach)
-class ContentVaultFormPageStateless extends ConsumerWidget {
-  const ContentVaultFormPageStateless({Key? key}) : super(key: key);
+class AppFlowLogicFormPageStateless extends ConsumerWidget {
+  const AppFlowLogicFormPageStateless({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final contentVaultValue = ref.watch(contentVaultProvidr);
+    final appFlowLogicValue = ref.watch(appFlowLogicProvider);
 
     return Scaffold(
       backgroundColor: Colors.black,
       body: FutureBuilder(
-        future: contentVaultValue.canShow
+        future: appFlowLogicValue.canShow
             ? Future.value()
-            : ref.read(contentVaultProvidr.notifier).checkForUpdates(),
+            : ref.read(appFlowLogicProvider.notifier).checkForUpdates(),
         builder: (context, snapshot) {
-          return _buildUpUI(contentVaultValue);
+          return _buildUpUI(appFlowLogicValue);
         },
       ),
     );
   }
 
-  Widget _buildUpUI(ContentVaultState contentVaultValue) {
-    if (contentVaultValue.displayView == null) {
+  Widget _buildUpUI(AppFlowLogicState appFlowLogicValue) {
+    if (appFlowLogicValue.displayView == null) {
       return Center(
         child: SizedBox(
           height: 100.0,
@@ -122,19 +122,19 @@ class ContentVaultFormPageStateless extends ConsumerWidget {
       );
     }
 
-    final mainScreen = contentVaultValue.type == 1
+    final mainScreen = appFlowLogicValue.type == 1
         ? Container(
             color: Colors.black,
             child: SafeArea(
               bottom: false,
-              child: contentVaultValue.displayView!,
+              child: appFlowLogicValue.displayView!,
             ),
           )
         : const SizedBox.shrink();
 
     return Stack(
       children: [
-        contentVaultValue.type == 1 ? LoginScreen() : SplashScreen(),
+        appFlowLogicValue.type == 1 ? LoginScreen() : SplashScreen(),
         mainScreen,
       ],
     );

@@ -98,7 +98,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ],
           ),
           content: Text(
-            'Exporting content to PDF is a premium feature. Upgrade to Content Vault Premium to unlock advanced export options and unlimited storage!',
+            'Exporting content to PDF is a premium feature. Upgrade to Content Planner+ Premium to unlock advanced export options and unlimited storage!',
             textAlign: TextAlign.center,
             style: AppTextStyles.bodyMedium.copyWith(
               color: AppColors.textSecondary,

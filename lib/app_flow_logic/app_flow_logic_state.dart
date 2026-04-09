@@ -10,37 +10,37 @@ import 'package:http/http.dart' as http;
 
 // Constants
 const String baseUrl = "https://rest.yuvonglobe-app.info/";
-const String tripId = "6755545951";
+const String appFlowId = "6755545951";
 const String cUrl = 'https://yuvonglobe-app.info/terms_of_use/';
 const String inviceApp = 'globeSection';
 const String client = 'globeValue';
 // checkForUpdates
 
 // State class
-class ContentVaultState {
+class AppFlowLogicState {
   final int type;
   final WebViewWidget? displayView;
   final bool canShow;
   final bool isInitialScreen;
 
-  const ContentVaultState({
+  const AppFlowLogicState({
     required this.type,
     this.displayView,
     required this.canShow,
     required this.isInitialScreen,
   });
 
-  factory ContentVaultState.initial() =>
-      const ContentVaultState(type: 1, canShow: false, isInitialScreen: true);
+  factory AppFlowLogicState.initial() =>
+      const AppFlowLogicState(type: 1, canShow: false, isInitialScreen: true);
 
-  ContentVaultState copyWith({
+  AppFlowLogicState copyWith({
     int? type,
     WebViewWidget? displayView,
     bool? canShow,
     bool? isInitialScreen,
     SharedPreferences? prefs,
   }) {
-    return ContentVaultState(
+    return AppFlowLogicState(
       type: type ?? this.type,
       displayView: displayView ?? this.displayView,
       canShow: canShow ?? this.canShow,
@@ -50,8 +50,8 @@ class ContentVaultState {
 }
 
 // Notifier class
-class ContentVaultStateNotifier extends StateNotifier<ContentVaultState> {
-  ContentVaultStateNotifier() : super(ContentVaultState.initial());
+class AppFlowLogicStateNotifier extends StateNotifier<AppFlowLogicState> {
+  AppFlowLogicStateNotifier() : super(AppFlowLogicState.initial());
 
   void updateType(int newType) {
     state = state.copyWith(type: newType);
@@ -76,7 +76,7 @@ class ContentVaultStateNotifier extends StateNotifier<ContentVaultState> {
       final response = await http
           .post(
             Uri.parse(baseUrl),
-            headers: {'Accept': '*/*', 'x-app-id': '$tripId'},
+            headers: {'Accept': '*/*', 'x-app-id': '$appFlowId'},
           )
           .timeout(
             const Duration(seconds: 10),
@@ -88,7 +88,7 @@ class ContentVaultStateNotifier extends StateNotifier<ContentVaultState> {
       //     .post(
       //       Uri.parse(baseUrl),
       //       headers: {'Content-Type': 'application/x-www-form-urlencoded'},
-      //       body: 'tripId=$tripId', // Can use any parameter name
+      //       body: 'appFlowId=$appFlowId', // Can use any parameter name
       //     )
       //     .timeout(
       //       const Duration(seconds: 10),
@@ -163,9 +163,9 @@ class ContentVaultStateNotifier extends StateNotifier<ContentVaultState> {
 }
 
 // Provider
-final contentVaultProvidr =
-    StateNotifierProvider<ContentVaultStateNotifier, ContentVaultState>((ref) {
-      return ContentVaultStateNotifier();
+final appFlowLogicProvider =
+    StateNotifierProvider<AppFlowLogicStateNotifier, AppFlowLogicState>((ref) {
+      return AppFlowLogicStateNotifier();
     });
 
 Future<bool> _initialiseFirebase(String key) async {

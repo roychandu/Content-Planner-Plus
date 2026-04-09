@@ -40,7 +40,7 @@ class ExportService {
               ),
             ),
             child: pw.Text(
-              'Content Vault - Ideas Export',
+              'Content Planner+ - Ideas Export',
               style: pw.TextStyle(color: PdfColors.grey, fontSize: 10),
             ),
           ),
@@ -164,7 +164,7 @@ class ExportService {
       }
 
       final fileName =
-          'ContentVault_Export_${DateFormat('yyyyMMdd_HHmm').format(DateTime.now())}.pdf';
+          'ContentPlanner+_Export_${DateFormat('yyyyMMdd_HHmm').format(DateTime.now())}.pdf';
       final file = File('$directoryPath/$fileName');
 
       // 4. Save File

@@ -12,7 +12,7 @@ import 'package:get/get.dart';
 
 /// production ids
 const nonConsumableId = kDebugMode ? "com.test.bet" : "com.huelethi.memories";
-const trophiesId = kDebugMode ? "Trip-Circle.10006" : "";
+const trophiesId = kDebugMode ? "content.planner.plus.10006" : "";
 
 /// nonConsumable  is non consumable
 /// trophies  is consumable
