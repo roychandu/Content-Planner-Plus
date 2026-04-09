@@ -1,4 +1,4 @@
-package com.zapp.testbuild
+package content.planner.plus
 
 import android.os.Build
 import android.view.View
@@ -42,4 +42,3 @@ class MainActivity : FlutterActivity() {
         }
     }
 }
-
