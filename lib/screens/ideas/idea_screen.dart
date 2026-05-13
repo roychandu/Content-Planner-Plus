@@ -144,41 +144,27 @@ class _IdeasHubScreenState extends State<IdeasHubScreen>
             ),
             bottom: PreferredSize(
               preferredSize: const Size.fromHeight(60),
-              child: Container(
-                margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                padding: const EdgeInsets.all(4),
-                decoration: BoxDecoration(
-                  color: AppColors.cardBackground,
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(
-                    color: AppColors.border.withOpacity(AppColors.isDark ? 0.3 : 1.0),
-                    width: 1,
-                  ),
+              child: TabBar(
+                controller: _tabController,
+                labelColor: AppColors.primary,
+                unselectedLabelColor: AppColors.textTertiary,
+                indicatorColor: AppColors.primary,
+                indicatorWeight: 3,
+                indicatorSize: TabBarIndicatorSize.label,
+                dividerColor: AppColors.border,
+                labelStyle: const TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 14,
                 ),
-                child: TabBar(
-                  controller: _tabController,
-                  labelColor: AppColors.black,
-                  unselectedLabelColor: AppColors.textTertiary,
-                  indicator: BoxDecoration(
-                    color: AppColors.primary,
-                    borderRadius: BorderRadius.circular(8),
-                    boxShadow: [
-                      BoxShadow(
-                        color: AppColors.primary.withOpacity(0.3),
-                        blurRadius: 8,
-                        offset: const Offset(0, 2),
-                      ),
-                    ],
-                  ),
-                  indicatorSize: TabBarIndicatorSize.tab,
-                  labelPadding: const EdgeInsets.symmetric(horizontal: 16),
-                  dividerColor: AppColors.transparent,
-                  tabs: [
-                    _buildTab('All', allLibraryIdeas.length, isLoading),
-                    _buildTab('Reused', reusedIdeas.length, isLoading),
-                    _buildTab('Top', filteredTopIdeas.length, isLoading),
-                  ],
+                unselectedLabelStyle: const TextStyle(
+                  fontWeight: FontWeight.normal,
+                  fontSize: 14,
                 ),
+                tabs: [
+                  _buildTab('All', allLibraryIdeas.length, isLoading),
+                  _buildTab('Reused', reusedIdeas.length, isLoading),
+                  _buildTab('Top', filteredTopIdeas.length, isLoading),
+                ],
               ),
             ),
           ),
@@ -316,7 +302,9 @@ class _IdeasHubScreenState extends State<IdeasHubScreen>
             ),
             boxShadow: [
               BoxShadow(
-                color: AppColors.black.withOpacity(AppColors.isDark ? 0.3 : 0.08),
+                color: AppColors.black.withOpacity(
+                  AppColors.isDark ? 0.3 : 0.08,
+                ),
                 blurRadius: 10,
                 offset: const Offset(0, 4),
               ),
@@ -715,7 +703,6 @@ class _IdeasHubScreenState extends State<IdeasHubScreen>
     required VoidCallback onTap,
     bool isPrimary = false,
   }) {
-
     Widget content = Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
@@ -739,8 +726,6 @@ class _IdeasHubScreenState extends State<IdeasHubScreen>
         ),
       ],
     );
-
-
 
     return InkWell(
       onTap: onTap,
