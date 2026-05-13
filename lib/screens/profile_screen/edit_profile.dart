@@ -10,6 +10,7 @@ import 'package:content_planner_plus/common_widgets/app_design_system.dart';
 import 'package:content_planner_plus/common_widgets/app_text_styles.dart';
 import '../../common_widgets/app_colors.dart';
 import '../../services/auth_service.dart';
+import '../../services/storage_service.dart';
 
 class EditProfileScreen extends StatefulWidget {
   const EditProfileScreen({super.key});
@@ -22,6 +23,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   final _formKey = GlobalKey<FormState>();
   final _nameController = TextEditingController();
   final _emailController = TextEditingController();
+  final _socialHandleController = TextEditingController();
+  final _bioController = TextEditingController();
+  final StorageService _storageService = StorageService();
 
   final AuthService _authService = AuthService();
   final ImagePicker _imagePicker = ImagePicker();
@@ -61,10 +65,14 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
       // Load user data from AuthService
       final userData = await _authService.getUserData();
+      final socialHandle = await _storageService.getSocialHandle();
+      final bio = await _storageService.getCreatorBio();
 
       setState(() {
         _nameController.text = userData['name'] ?? '';
         _emailController.text = userData['email'] ?? '';
+        _socialHandleController.text = socialHandle ?? '';
+        _bioController.text = bio ?? '';
         _profileImage =
             userData['photoUrl'] ??
             userData['profileImage'] ??
@@ -244,6 +252,10 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
           photoURL: uploadedImageUrl,
         );
       }
+
+      // Update social info
+      await _storageService.setSocialHandle(_socialHandleController.text.trim());
+      await _storageService.setCreatorBio(_bioController.text.trim());
 
       if (mounted) {
         _showSnackBar('Profile updated successfully!', AppColors.success);
@@ -442,6 +454,25 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                       hint: 'Enter your email',
                       keyboardType: TextInputType.emailAddress,
                       isReadOnly: true,
+                    ),
+                    const SizedBox(height: 16),
+
+                    // Social Handle
+                    _buildFormField(
+                      label: 'Social Handle',
+                      controller: _socialHandleController,
+                      hint: '@username',
+                      validator: (value) => null,
+                    ),
+                    const SizedBox(height: 16),
+
+                    // Bio
+                    _buildFormField(
+                      label: 'Bio',
+                      controller: _bioController,
+                      hint: 'Creator, storyteller, etc.',
+                      maxLength: 150,
+                      validator: (value) => null,
                     ),
                     const SizedBox(height: 16),
 

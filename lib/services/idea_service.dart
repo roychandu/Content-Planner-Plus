@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter/foundation.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'local_database_service.dart';
 
 import '../models/idea_model.dart';
 import 'auth_service.dart';
@@ -10,14 +10,9 @@ import 'auth_service.dart';
 class IdeaService {
   final FirebaseDatabase _database = FirebaseDatabase.instance;
   final AuthService _authService = AuthService();
-  static const String _ideasCacheKeyPrefix = 'cached_ideas_';
+  final LocalDatabaseService _localDb = LocalDatabaseService();
 
   String? get _userId => _authService.currentUser?.uid;
-  String? get _cacheKey {
-    final userId = _userId;
-    if (userId == null) return null;
-    return '$_ideasCacheKeyPrefix$userId';
-  }
 
   DatabaseReference get _userRef {
     if (_userId == null) throw Exception('User not logged in');
@@ -83,30 +78,9 @@ class IdeaService {
   }
 
   Future<List<Idea>> getCachedIdeas() async {
-    final cacheKey = _cacheKey;
-    if (cacheKey == null) return [];
-
-    final prefs = await SharedPreferences.getInstance();
-    final cachedPayload = prefs.getString(cacheKey);
-    if (cachedPayload == null || cachedPayload.isEmpty) return [];
-
-    try {
-      final decoded = jsonDecode(cachedPayload);
-      if (decoded is! List) return [];
-
-      final ideas = <Idea>[];
-      for (final item in decoded) {
-        if (item is! Map) continue;
-        final map = Map<dynamic, dynamic>.from(item);
-        final id = map['id']?.toString();
-        if (id == null || id.isEmpty) continue;
-        ideas.add(Idea.fromMap(map, id));
-      }
-      return _sortIdeas(ideas);
-    } catch (_) {
-      await prefs.remove(cacheKey);
-      return [];
-    }
+    final userId = _userId;
+    if (userId == null) return [];
+    return await _localDb.getIdeas(userId);
   }
 
   Future<void> _keepIdeasSynced() async {
@@ -119,29 +93,15 @@ class IdeaService {
   }
 
   Future<void> _cacheIdeas(List<Idea> ideas) async {
-    final cacheKey = _cacheKey;
-    if (cacheKey == null) return;
-
-    final prefs = await SharedPreferences.getInstance();
-    final payload = jsonEncode(
-      _sortIdeas(ideas).map((idea) {
-        return idea.toMap();
-      }).toList(),
-    );
-    await prefs.setString(cacheKey, payload);
+    final userId = _userId;
+    if (userId == null) return;
+    await _localDb.saveIdeas(ideas, userId);
   }
 
   Future<void> _upsertCachedIdea(Idea idea) async {
-    final ideas = await getCachedIdeas();
-    final existingIndex = ideas.indexWhere((cached) => cached.id == idea.id);
-
-    if (existingIndex == -1) {
-      ideas.add(idea);
-    } else {
-      ideas[existingIndex] = idea;
-    }
-
-    await _cacheIdeas(ideas);
+    final userId = _userId;
+    if (userId == null) return;
+    await _localDb.saveIdea(idea, userId);
   }
 
   Future<void> _tryUpsertCachedIdea(Idea idea) async {
@@ -153,9 +113,7 @@ class IdeaService {
   }
 
   Future<void> _removeCachedIdea(String ideaId) async {
-    final ideas = await getCachedIdeas();
-    ideas.removeWhere((idea) => idea.id == ideaId);
-    await _cacheIdeas(ideas);
+    await _localDb.deleteIdea(ideaId);
   }
 
   Future<void> _tryRemoveCachedIdea(String ideaId) async {

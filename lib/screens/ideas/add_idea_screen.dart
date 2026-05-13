@@ -9,6 +9,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import '../../common_widgets/app_colors.dart';
 import '../../common_widgets/app_text_styles.dart';
 import '../../services/idea_service.dart';
+import '../../services/storage_service.dart';
 import '../../models/idea_model.dart';
 import '../../aws/aws_fields.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
@@ -26,9 +27,10 @@ class _AddIdeaScreenState extends State<AddIdeaScreen> {
   final IdeaService _ideaService = IdeaService();
   final ImagePicker _imagePicker = ImagePicker();
   final stt.SpeechToText _speech = stt.SpeechToText();
+  final StorageService _storageService = StorageService();
 
-  String? _selectedPlatform = 'LinkedIn';
-  String? _selectedFormat = 'Post';
+  String? _selectedPlatform;
+  String? _selectedFormat;
   List<String> _tags = ['Strategy', 'Content', 'Growth'];
   String _selectedDuration = '5 mins';
   String _selectedLanguage = 'English';
@@ -50,6 +52,26 @@ class _AddIdeaScreenState extends State<AddIdeaScreen> {
     '60 mins',
   ];
   List<String> _languages = ['English', 'Spanish', 'French', 'Hindi'];
+
+  @override
+  void initState() {
+    super.initState();
+    _loadDefaults();
+  }
+
+  Future<void> _loadDefaults() async {
+    final platform = await _storageService.getDefaultPlatform();
+    final format = await _storageService.getDefaultContentType();
+    final language = await _storageService.getDefaultLanguage();
+
+    if (mounted) {
+      setState(() {
+        _selectedPlatform = platform ?? 'LinkedIn';
+        _selectedFormat = format ?? 'Post';
+        if (language != null) _selectedLanguage = language;
+      });
+    }
+  }
 
   @override
   void dispose() {

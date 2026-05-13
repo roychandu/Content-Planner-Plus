@@ -1,6 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_database/firebase_database.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'local_database_service.dart';
 import 'app_flow_service.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
@@ -11,10 +12,7 @@ class AuthService {
 
   final FirebaseAuth _auth = FirebaseAuth.instance;
   final FirebaseDatabase _database = FirebaseDatabase.instance;
-  static const String _userKey = 'user_id';
-  static const String _userEmailKey = 'user_email';
-  static const String _userNameKey = 'user_name';
-  static const String _userPhotoKey = 'user_photo';
+  final LocalDatabaseService _localDb = LocalDatabaseService();
   static const String _isLoggedInKey = 'is_logged_in';
 
   // Get current user
@@ -37,15 +35,14 @@ class AuthService {
     String? photoUrl,
   }) async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_userKey, userId);
-    await prefs.setString(_userEmailKey, email);
-    if (name != null && name.isNotEmpty) {
-      await prefs.setString(_userNameKey, name);
-    }
-    if (photoUrl != null && photoUrl.isNotEmpty) {
-      await prefs.setString(_userPhotoKey, photoUrl);
-    }
     await prefs.setBool(_isLoggedInKey, true);
+
+    await _localDb.saveUserProfile({
+      'userId': userId,
+      'email': email,
+      'name': name,
+      'photoUrl': photoUrl,
+    });
 
     await _upsertUserProfile(
       userId: userId,
@@ -60,6 +57,8 @@ class AuthService {
     String? email,
     String? name,
     String? photoUrl,
+    String? bio,
+    String? socialHandle,
     bool? isPremiumMember,
   }) async {
     final Map<String, dynamic> data = {};
@@ -89,46 +88,93 @@ class AuthService {
     } catch (_) {}
   }
 
-  // Get user data from SharedPreferences
+  // Get user data with instant cache return and background sync
   Future<Map<String, dynamic>> getUserData() async {
     final prefs = await SharedPreferences.getInstance();
     bool isPremium = prefs.getBool('isPremiumMember') ?? false;
-    String? userId = prefs.getString(_userKey) ?? currentUser?.uid;
-    String? email = prefs.getString(_userEmailKey);
-    String? name = prefs.getString(_userNameKey);
-    String? photoUrl = prefs.getString(_userPhotoKey);
+    String? userId = currentUser?.uid;
 
-    if (userId != null) {
-      try {
-        final DataSnapshot snap =
-            await _database.ref('users/$userId/profile').get();
-        if (snap.exists && snap.value is Map) {
-          final data =
-              Map<String, dynamic>.from(snap.value as Map<dynamic, dynamic>);
-          final dbName = data['name']?.toString();
-          final dbEmail = data['email']?.toString();
-          final dbPhoto =
-              data['photoUrl'] ?? data['profileImage'] ?? data['photoURL'];
-          final dbPremium = data['isPremiumMember'];
+    if (userId == null) {
+      return {
+        'userId': null,
+        'email': null,
+        'name': null,
+        'isPremiumMember': isPremium,
+        'photoUrl': null,
+      };
+    }
 
-          if (dbName != null && dbName.isNotEmpty) {
-            name = dbName;
-            await prefs.setString(_userNameKey, dbName);
-          }
-          if (dbEmail != null && dbEmail.isNotEmpty) {
-            email = dbEmail;
-            await prefs.setString(_userEmailKey, dbEmail);
-          }
-          if (dbPhoto is String && dbPhoto.isNotEmpty) {
-            photoUrl = dbPhoto;
-            await prefs.setString(_userPhotoKey, dbPhoto);
-          }
-          if (dbPremium is bool) {
-            isPremium = dbPremium;
-            await prefs.setBool('isPremiumMember', isPremium);
-          }
+    // 1. Try to get cached profile from SQLite first
+    final cachedProfile = await _localDb.getUserProfile(userId);
+    Map<String, dynamic>? formattedCache;
+
+    if (cachedProfile != null) {
+      formattedCache = {
+        'userId': userId,
+        'email': cachedProfile['email'],
+        'name': cachedProfile['name'],
+        'isPremiumMember': cachedProfile['isPremiumMember'] == true,
+        'photoUrl': cachedProfile['photoUrl'],
+        'photoURL': cachedProfile['photoUrl'],
+        'profileImage': cachedProfile['photoUrl'],
+      };
+      
+      // If we have cache, trigger background sync and return cache immediately
+      _syncProfileInBackground(userId, prefs);
+      return formattedCache;
+    }
+
+    // 2. No cache, must wait for Firebase
+    return await _fetchProfileFromFirebase(userId, prefs);
+  }
+
+  // Background sync helper
+  void _syncProfileInBackground(String userId, SharedPreferences prefs) {
+    _fetchProfileFromFirebase(userId, prefs).catchError((_) => {});
+  }
+
+  // Actual Firebase fetch logic
+  Future<Map<String, dynamic>> _fetchProfileFromFirebase(
+    String userId,
+    SharedPreferences prefs,
+  ) async {
+    String? name;
+    String? email;
+    String? photoUrl;
+    bool isPremium = prefs.getBool('isPremiumMember') ?? false;
+
+    try {
+      // Ensure the profile node is kept in sync for future instant reads
+      await _database.ref('users/$userId/profile').keepSynced(true);
+      
+      final DataSnapshot snap =
+          await _database.ref('users/$userId/profile').get();
+          
+      if (snap.exists && snap.value is Map) {
+        final data =
+            Map<String, dynamic>.from(snap.value as Map<dynamic, dynamic>);
+        name = data['name']?.toString();
+        email = data['email']?.toString();
+        photoUrl = data['photoUrl'] ?? data['profileImage'] ?? data['photoURL'];
+        final dbPremium = data['isPremiumMember'];
+
+        final Map<String, dynamic> updateMap = {'userId': userId};
+
+        if (name != null && name.isNotEmpty) updateMap['name'] = name;
+        if (email != null && email.isNotEmpty) updateMap['email'] = email;
+        if (photoUrl != null && photoUrl.isNotEmpty) {
+          updateMap['photoUrl'] = photoUrl;
         }
-      } catch (e) {}
+        if (dbPremium is bool) {
+          isPremium = dbPremium;
+          updateMap['isPremiumMember'] = dbPremium;
+          await prefs.setBool('isPremiumMember', isPremium);
+        }
+
+        await _localDb.saveUserProfile(updateMap);
+      }
+    } catch (e) {
+      // Return whatever we have (even if empty) on error
     }
 
     return {
@@ -146,8 +192,12 @@ class AuthService {
   Future<void> updatePremiumStatus(bool isPremium) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool('isPremiumMember', isPremium);
-    final String? userId = prefs.getString(_userKey) ?? currentUser?.uid;
+    final String? userId = currentUser?.uid;
     if (userId != null) {
+      await _localDb.saveUserProfile({
+        'userId': userId,
+        'isPremiumMember': isPremium,
+      });
       await _upsertUserProfile(
         userId: userId,
         isPremiumMember: isPremium,
@@ -158,11 +208,11 @@ class AuthService {
   // Clear user data from SharedPreferences
   Future<void> clearUserData() async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.remove(_userKey);
-    await prefs.remove(_userEmailKey);
-    await prefs.remove(_userNameKey);
-    await prefs.remove(_userPhotoKey);
     await prefs.setBool(_isLoggedInKey, false);
+    final userId = currentUser?.uid;
+    if (userId != null) {
+      await _localDb.clearUserProfile(userId);
+    }
   }
 
   // Sign up with email and password
@@ -289,12 +339,12 @@ class AuthService {
           await currentUser!.updatePhotoURL(photoURL);
         }
 
-        final prefs = await SharedPreferences.getInstance();
-        if (displayName != null && displayName.isNotEmpty) {
-          await prefs.setString(_userNameKey, displayName);
-        }
-        if (photoURL != null && photoURL.isNotEmpty) {
-          await prefs.setString(_userPhotoKey, photoURL);
+        if (displayName != null && displayName.isNotEmpty || photoURL != null && photoURL.isNotEmpty) {
+          await _localDb.saveUserProfile({
+            'userId': currentUser!.uid,
+            if (displayName != null) 'name': displayName,
+            if (photoURL != null) 'photoUrl': photoURL,
+          });
         }
 
         await _upsertUserProfile(

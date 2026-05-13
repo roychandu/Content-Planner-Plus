@@ -1,248 +1,184 @@
-import 'package:shared_preferences/shared_preferences.dart';
+import 'local_database_service.dart';
 
 class StorageService {
   static final StorageService _instance = StorageService._internal();
   factory StorageService() => _instance;
   StorageService._internal();
 
+  final LocalDatabaseService _localDb = LocalDatabaseService();
+
   // App settings keys
   static const String _themeKey = 'app_theme';
   static const String _languageKey = 'app_language';
   static const String _firstLaunchKey = 'first_launch';
   static const String _onboardingCompletedKey = 'onboarding_completed';
-  static const String _businessSetupCompletedKey = 'business_setup_completed';
+  static const String _plannerSetupCompletedKey = 'planner_setup_completed';
 
-  // Invoice related keys
-  static const String _lastInvoiceNumberKey = 'last_invoice_number';
-  static const String _invoiceCounterKey = 'invoice_counter';
-  static const String _defaultTaxRateKey = 'default_tax_rate';
-  static const String _defaultCurrencyKey = 'default_currency';
+  // Planner related keys
+  static const String _defaultPlatformKey = 'default_platform';
+  static const String _defaultContentTypeKey = 'default_content_type';
+  static const String _defaultLanguageKey = 'default_planner_language';
 
-  // Business info keys
-  static const String _businessNameKey = 'business_name';
-  static const String _businessAddressKey = 'business_address';
-  static const String _businessPhoneKey = 'business_phone';
-  static const String _businessEmailKey = 'business_email';
-  static const String _businessLogoKey = 'business_logo';
-
-  // Get SharedPreferences instance
-  Future<SharedPreferences> get _prefs => SharedPreferences.getInstance();
+  // Creator info keys
+  static const String _creatorNameKey = 'creator_name';
+  static const String _creatorBioKey = 'creator_bio';
+  static const String _socialHandleKey = 'social_handle';
+  static const String _contactEmailKey = 'contact_email';
+  static const String _creatorLogoKey = 'creator_logo';
 
   // App Settings
   Future<void> setTheme(String theme) async {
-    final prefs = await _prefs;
-    await prefs.setString(_themeKey, theme);
+    await _localDb.setSetting(_themeKey, theme);
   }
 
   Future<String?> getTheme() async {
-    final prefs = await _prefs;
-    return prefs.getString(_themeKey);
+    return await _localDb.getSetting(_themeKey);
   }
 
   Future<void> setLanguage(String language) async {
-    final prefs = await _prefs;
-    await prefs.setString(_languageKey, language);
+    await _localDb.setSetting(_languageKey, language);
   }
 
   Future<String?> getLanguage() async {
-    final prefs = await _prefs;
-    return prefs.getString(_languageKey);
+    return await _localDb.getSetting(_languageKey);
   }
 
   Future<void> setFirstLaunch(bool isFirstLaunch) async {
-    final prefs = await _prefs;
-    await prefs.setBool(_firstLaunchKey, isFirstLaunch);
+    await _localDb.setSetting(_firstLaunchKey, isFirstLaunch.toString());
   }
 
   Future<bool> isFirstLaunch() async {
-    final prefs = await _prefs;
-    return prefs.getBool(_firstLaunchKey) ?? true;
+    final value = await _localDb.getSetting(_firstLaunchKey);
+    return value == null ? true : value == 'true';
   }
 
   Future<void> setOnboardingCompleted(bool completed) async {
-    final prefs = await _prefs;
-    await prefs.setBool(_onboardingCompletedKey, completed);
+    await _localDb.setSetting(_onboardingCompletedKey, completed.toString());
   }
 
   Future<bool> isOnboardingCompleted() async {
-    final prefs = await _prefs;
-    return prefs.getBool(_onboardingCompletedKey) ?? false;
+    final value = await _localDb.getSetting(_onboardingCompletedKey);
+    return value == 'true';
   }
 
-  Future<void> setBusinessSetupCompleted(bool completed) async {
-    final prefs = await _prefs;
-    await prefs.setBool(_businessSetupCompletedKey, completed);
+  Future<void> setPlannerSetupCompleted(bool completed) async {
+    await _localDb.setSetting(_plannerSetupCompletedKey, completed.toString());
   }
 
-  Future<bool> isBusinessSetupCompleted() async {
-    final prefs = await _prefs;
-    return prefs.getBool(_businessSetupCompletedKey) ?? false;
+  Future<bool> isPlannerSetupCompleted() async {
+    final value = await _localDb.getSetting(_plannerSetupCompletedKey);
+    return value == 'true';
   }
 
-  // Invoice Settings
-  Future<void> setLastInvoiceNumber(String invoiceNumber) async {
-    final prefs = await _prefs;
-    await prefs.setString(_lastInvoiceNumberKey, invoiceNumber);
+  // Planner Defaults
+  Future<void> setDefaultPlatform(String platform) async {
+    await _localDb.setSetting(_defaultPlatformKey, platform);
   }
 
-  Future<String?> getLastInvoiceNumber() async {
-    final prefs = await _prefs;
-    return prefs.getString(_lastInvoiceNumberKey);
+  Future<String?> getDefaultPlatform() async {
+    return await _localDb.getSetting(_defaultPlatformKey);
   }
 
-  Future<void> setInvoiceCounter(int counter) async {
-    final prefs = await _prefs;
-    await prefs.setInt(_invoiceCounterKey, counter);
+  Future<void> setDefaultContentType(String type) async {
+    await _localDb.setSetting(_defaultContentTypeKey, type);
   }
 
-  Future<int> getInvoiceCounter() async {
-    final prefs = await _prefs;
-    return prefs.getInt(_invoiceCounterKey) ?? 0;
+  Future<String?> getDefaultContentType() async {
+    return await _localDb.getSetting(_defaultContentTypeKey);
   }
 
-  Future<void> setDefaultTaxRate(double taxRate) async {
-    final prefs = await _prefs;
-    await prefs.setDouble(_defaultTaxRateKey, taxRate);
+  Future<void> setDefaultLanguage(String language) async {
+    await _localDb.setSetting(_defaultLanguageKey, language);
   }
 
-  Future<double> getDefaultTaxRate() async {
-    final prefs = await _prefs;
-    return prefs.getDouble(_defaultTaxRateKey) ?? 0.0;
+  Future<String?> getDefaultLanguage() async {
+    return await _localDb.getSetting(_defaultLanguageKey);
   }
 
-  Future<void> setDefaultCurrency(String currency) async {
-    final prefs = await _prefs;
-    await prefs.setString(_defaultCurrencyKey, currency);
+  // Creator Information
+  Future<void> setCreatorName(String name) async {
+    final info = await _localDb.getBusinessInfo() ?? {};
+    await _localDb.saveBusinessInfo({...info, 'name': name});
   }
 
-  Future<String> getDefaultCurrency() async {
-    final prefs = await _prefs;
-    return prefs.getString(_defaultCurrencyKey) ?? 'USD';
+  Future<String?> getCreatorName() async {
+    final info = await _localDb.getBusinessInfo();
+    return info?['name'];
   }
 
-  // Business Information
-  Future<void> setBusinessName(String name) async {
-    final prefs = await _prefs;
-    await prefs.setString(_businessNameKey, name);
+  Future<void> setCreatorBio(String bio) async {
+    final info = await _localDb.getBusinessInfo() ?? {};
+    await _localDb.saveBusinessInfo({...info, 'address': bio});
   }
 
-  Future<String?> getBusinessName() async {
-    final prefs = await _prefs;
-    return prefs.getString(_businessNameKey);
+  Future<String?> getCreatorBio() async {
+    final info = await _localDb.getBusinessInfo();
+    return info?['address']; // Reusing the 'address' column for bio
   }
 
-  Future<void> setBusinessAddress(String address) async {
-    final prefs = await _prefs;
-    await prefs.setString(_businessAddressKey, address);
+  Future<void> setSocialHandle(String handle) async {
+    final info = await _localDb.getBusinessInfo() ?? {};
+    await _localDb.saveBusinessInfo({...info, 'phone': handle});
   }
 
-  Future<String?> getBusinessAddress() async {
-    final prefs = await _prefs;
-    return prefs.getString(_businessAddressKey);
+  Future<String?> getSocialHandle() async {
+    final info = await _localDb.getBusinessInfo();
+    return info?['phone']; // Reusing the 'phone' column for social handle
   }
 
-  Future<void> setBusinessPhone(String phone) async {
-    final prefs = await _prefs;
-    await prefs.setString(_businessPhoneKey, phone);
+  Future<void> setContactEmail(String email) async {
+    final info = await _localDb.getBusinessInfo() ?? {};
+    await _localDb.saveBusinessInfo({...info, 'email': email});
   }
 
-  Future<String?> getBusinessPhone() async {
-    final prefs = await _prefs;
-    return prefs.getString(_businessPhoneKey);
+  Future<String?> getContactEmail() async {
+    final info = await _localDb.getBusinessInfo();
+    return info?['email'];
   }
 
-  Future<void> setBusinessEmail(String email) async {
-    final prefs = await _prefs;
-    await prefs.setString(_businessEmailKey, email);
+  Future<void> setCreatorLogo(String logoPath) async {
+    final info = await _localDb.getBusinessInfo() ?? {};
+    await _localDb.saveBusinessInfo({...info, 'logoPath': logoPath});
   }
 
-  Future<String?> getBusinessEmail() async {
-    final prefs = await _prefs;
-    return prefs.getString(_businessEmailKey);
+  Future<String?> getCreatorLogo() async {
+    final info = await _localDb.getBusinessInfo();
+    return info?['logoPath'];
   }
 
-  Future<void> setBusinessLogo(String logoPath) async {
-    final prefs = await _prefs;
-    await prefs.setString(_businessLogoKey, logoPath);
-  }
-
-  Future<String?> getBusinessLogo() async {
-    final prefs = await _prefs;
-    return prefs.getString(_businessLogoKey);
-  }
-
-  // Generic methods for any key-value storage
+  // Generic methods
   Future<void> setString(String key, String value) async {
-    final prefs = await _prefs;
-    await prefs.setString(key, value);
+    await _localDb.setSetting(key, value);
   }
 
   Future<String?> getString(String key) async {
-    final prefs = await _prefs;
-    return prefs.getString(key);
+    return await _localDb.getSetting(key);
   }
 
   Future<void> setInt(String key, int value) async {
-    final prefs = await _prefs;
-    await prefs.setInt(key, value);
+    await _localDb.setSetting(key, value.toString());
   }
 
   Future<int?> getInt(String key) async {
-    final prefs = await _prefs;
-    return prefs.getInt(key);
-  }
-
-  Future<void> setDouble(String key, double value) async {
-    final prefs = await _prefs;
-    await prefs.setDouble(key, value);
-  }
-
-  Future<double?> getDouble(String key) async {
-    final prefs = await _prefs;
-    return prefs.getDouble(key);
+    final value = await _localDb.getSetting(key);
+    return int.tryParse(value ?? '');
   }
 
   Future<void> setBool(String key, bool value) async {
-    final prefs = await _prefs;
-    await prefs.setBool(key, value);
+    await _localDb.setSetting(key, value.toString());
   }
 
   Future<bool?> getBool(String key) async {
-    final prefs = await _prefs;
-    return prefs.getBool(key);
+    final value = await _localDb.getSetting(key);
+    if (value == null) return null;
+    return value == 'true';
   }
 
-  Future<void> setStringList(String key, List<String> value) async {
-    final prefs = await _prefs;
-    await prefs.setStringList(key, value);
-  }
-
-  Future<List<String>?> getStringList(String key) async {
-    final prefs = await _prefs;
-    return prefs.getStringList(key);
-  }
-
-  // Remove specific key
   Future<void> remove(String key) async {
-    final prefs = await _prefs;
-    await prefs.remove(key);
+    await _localDb.removeSetting(key);
   }
 
-  // Clear all data (except auth data)
   Future<void> clearAllData() async {
-    final prefs = await _prefs;
-    await prefs.clear();
-  }
-
-  // Check if key exists
-  Future<bool> containsKey(String key) async {
-    final prefs = await _prefs;
-    return prefs.containsKey(key);
-  }
-
-  // Get all keys
-  Future<Set<String>> getKeys() async {
-    final prefs = await _prefs;
-    return prefs.getKeys();
+    await _localDb.clearAllSettings();
   }
 }

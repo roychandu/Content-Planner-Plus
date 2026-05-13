@@ -7,6 +7,8 @@ import 'package:content_planner_plus/services/export_service.dart';
 import 'package:content_planner_plus/services/idea_service.dart';
 import 'package:content_planner_plus/models/idea_model.dart';
 import 'package:provider/provider.dart';
+import '../../services/auth_service.dart';
+import '../../services/storage_service.dart';
 import '../../common_widgets/app_colors.dart';
 import '../../common_widgets/app_text_styles.dart';
 import '../../services/auth_service.dart';
@@ -29,6 +31,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
   bool _isLoading = true;
   dynamic _profileImage;
   bool _isPremiumMember = false;
+  String _socialHandle = '';
+  String _creatorBio = '';
+  final StorageService _storageService = StorageService();
 
   @override
   void initState() {
@@ -39,6 +44,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Future<void> _loadUserData() async {
     try {
       final userData = await _authService.getUserData();
+      final socialHandle = await _storageService.getSocialHandle();
+      final bio = await _storageService.getCreatorBio();
+
       final rawProfileImage =
           userData['profileImage'] ??
           userData['photoURL'] ??
@@ -50,6 +58,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
           _userEmail = userData['email'] ?? '';
           _isPremiumMember = userData['isPremiumMember'] == true;
           _profileImage = rawProfileImage;
+          _socialHandle = socialHandle ?? '';
+          _creatorBio = bio ?? '';
           _isLoading = false;
         });
       }
@@ -303,6 +313,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
+
   Widget _buildProfileHeader() {
     return Container(
       width: double.infinity,
@@ -335,12 +346,32 @@ class _ProfileScreenState extends State<ProfileScreen> {
             _userName.isNotEmpty ? _userName : 'User',
             style: AppTextStyles.h4.copyWith(fontWeight: FontWeight.bold),
           ),
+          if (_socialHandle.isNotEmpty)
+            Text(
+              _socialHandle.startsWith('@') ? _socialHandle : '@$_socialHandle',
+              style: AppTextStyles.bodyMedium.copyWith(
+                color: AppColors.primary,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          const SizedBox(height: 4),
           Text(
             _userEmail,
             style: AppTextStyles.bodySmall.copyWith(
               color: AppColors.textSecondary,
             ),
           ),
+          if (_creatorBio.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            Text(
+              _creatorBio,
+              textAlign: TextAlign.center,
+              style: AppTextStyles.bodySmall.copyWith(
+                color: AppColors.textSecondary,
+                fontStyle: FontStyle.italic,
+              ),
+            ),
+          ],
           if (_isPremiumMember) ...[
             const SizedBox(height: 12),
             Container(
