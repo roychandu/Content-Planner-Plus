@@ -1181,7 +1181,7 @@ class _EditIdeaScreenState extends State<EditIdeaScreen> {
                 height: 24,
                 width: 24,
                 child: CircularProgressIndicator(
-                  color: AppColors.black.withOpacity(0.87),
+                  color: AppColors.isDark ? AppColors.black : AppColors.white,
                   strokeWidth: 2,
                 ),
               )
@@ -1191,7 +1191,7 @@ class _EditIdeaScreenState extends State<EditIdeaScreen> {
                   Text(
                     'Update Idea',
                     style: TextStyle(
-                      color: AppColors.black,
+                      color: AppColors.isDark ? AppColors.black : AppColors.white,
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                     ),

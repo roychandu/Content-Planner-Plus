@@ -205,7 +205,7 @@ class _AddIdeaScreenState extends State<AddIdeaScreen> {
               width: 40,
               height: 4,
               decoration: BoxDecoration(
-                color: Colors.white24,
+                color: AppColors.border,
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
@@ -897,27 +897,30 @@ class _AddIdeaScreenState extends State<AddIdeaScreen> {
           elevation: 0,
         ),
         child: _isSaving
-            ? const SizedBox(
+            ? SizedBox(
                 height: 24,
                 width: 24,
                 child: CircularProgressIndicator(
-                  color: Colors.black87,
+                  color: AppColors.isDark ? AppColors.black : AppColors.white,
                   strokeWidth: 2,
                 ),
               )
             : Row(
                 mainAxisAlignment: MainAxisAlignment.center,
-                children: const [
+                children: [
                   Text(
                     'Save Idea',
                     style: TextStyle(
-                      color: Colors.black87,
+                      color: AppColors.isDark ? AppColors.black : AppColors.white,
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  SizedBox(width: 8),
-                  Icon(CupertinoIcons.bolt_fill, color: Colors.black87),
+                  const SizedBox(width: 8),
+                  Icon(
+                    CupertinoIcons.bolt_fill,
+                    color: AppColors.isDark ? AppColors.black : AppColors.white,
+                  ),
                 ],
               ),
       ),
@@ -1078,13 +1081,16 @@ class _AddIdeaScreenState extends State<AddIdeaScreen> {
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.transparent,
-                foregroundColor: Colors.black,
+                foregroundColor: AppColors.isDark ? AppColors.black : AppColors.white,
                 shadowColor: Colors.transparent,
                 elevation: 0,
               ),
-              child: const Text(
+              child: Text(
                 'Add',
-                style: TextStyle(fontWeight: FontWeight.bold),
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.isDark ? AppColors.black : AppColors.white,
+                ),
               ),
             ),
           ),

@@ -989,18 +989,18 @@ class _ReusedEditScreenState extends State<ReusedEditScreen> {
         ),
         onPressed: _isSaving ? null : _saveIdea,
         child: _isSaving
-            ? const SizedBox(
+            ? SizedBox(
                 height: 20,
                 width: 20,
                 child: CircularProgressIndicator(
-                  color: Colors.white,
+                  color: AppColors.isDark ? AppColors.white : AppColors.black,
                   strokeWidth: 2,
                 ),
               )
-            : const Text(
+            : Text(
                 'Save Evolution Changes',
                 style: TextStyle(
-                  color: Colors.white,
+                  color: AppColors.isDark ? AppColors.white : AppColors.black,
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
                   letterSpacing: 1,

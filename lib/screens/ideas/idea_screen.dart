@@ -98,10 +98,12 @@ class _IdeasHubScreenState extends State<IdeasHubScreen>
                             borderRadius: BorderRadius.circular(24),
                           ),
                         ),
-                        child: const Text(
+                        child: Text(
                           'Retry',
                           style: TextStyle(
-                            color: Colors.black,
+                            color: AppColors.isDark
+                                ? AppColors.black
+                                : AppColors.white,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
@@ -138,7 +140,9 @@ class _IdeasHubScreenState extends State<IdeasHubScreen>
             elevation: 0,
             title: Text(
               'Ideas Library',
-              style: AppTextStyles.h5.copyWith(color: Theme.of(context).textTheme.titleLarge?.color),
+              style: AppTextStyles.h5.copyWith(
+                color: Theme.of(context).textTheme.titleLarge?.color,
+              ),
             ),
             bottom: PreferredSize(
               preferredSize: const Size.fromHeight(60),
@@ -244,7 +248,9 @@ class _IdeasHubScreenState extends State<IdeasHubScreen>
                     highlightElevation: 0,
                     child: Icon(
                       CupertinoIcons.add,
-                      color: AppColors.isDark ? AppColors.black : AppColors.white,
+                      color: AppColors.isDark
+                          ? AppColors.black
+                          : AppColors.white,
                     ),
                   ),
                 )
@@ -745,9 +751,9 @@ class _IdeasHubScreenState extends State<IdeasHubScreen>
           icon,
           color: (useGradientBorder)
               ? AppColors.textPrimary
-              : ((hasGradient || isPrimary) 
-                  ? (AppColors.isDark ? AppColors.black : AppColors.white) 
-                  : color),
+              : ((hasGradient || isPrimary)
+                    ? (AppColors.isDark ? AppColors.black : AppColors.white)
+                    : color),
           size: 16,
         ),
         const SizedBox(width: 8),
@@ -756,9 +762,9 @@ class _IdeasHubScreenState extends State<IdeasHubScreen>
           style: TextStyle(
             color: (useGradientBorder)
                 ? AppColors.textPrimary
-                : ((hasGradient || isPrimary) 
-                    ? (AppColors.isDark ? AppColors.black : AppColors.white) 
-                    : color),
+                : ((hasGradient || isPrimary)
+                      ? (AppColors.isDark ? AppColors.black : AppColors.white)
+                      : color),
             fontSize: 13,
             fontWeight: FontWeight.bold,
           ),

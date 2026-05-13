@@ -637,13 +637,16 @@ class _ReuseIdeaScreenState extends State<ReuseIdeaScreen> {
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.transparent,
-                foregroundColor: Colors.black,
+                foregroundColor: AppColors.isDark ? AppColors.black : AppColors.white,
                 shadowColor: Colors.transparent,
                 elevation: 0,
               ),
-              child: const Text(
+              child: Text(
                 'Add',
-                style: TextStyle(fontWeight: FontWeight.bold),
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.isDark ? AppColors.black : AppColors.white,
+                ),
               ),
             ),
           ),

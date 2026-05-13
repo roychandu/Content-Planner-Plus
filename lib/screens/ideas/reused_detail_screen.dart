@@ -379,7 +379,7 @@ class ReusedDetailScreen extends StatelessWidget {
         decoration: BoxDecoration(
           color: AppColors.cardBackground.withOpacity(0.5),
           borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: Colors.white10),
+          border: Border.all(color: AppColors.border),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
