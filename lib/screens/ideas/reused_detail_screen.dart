@@ -22,7 +22,7 @@ class ReusedDetailScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: Colors.transparent,
+        backgroundColor: AppColors.transparent,
         elevation: 0,
         leading: IconButton(
           icon: const Icon(
@@ -147,7 +147,7 @@ class ReusedDetailScreen extends StatelessWidget {
         borderRadius: BorderRadius.circular(8),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.2),
+            color: AppColors.black.withOpacity(0.2),
             blurRadius: 20,
             offset: const Offset(0, 10),
           ),
@@ -173,12 +173,12 @@ class ReusedDetailScreen extends StatelessWidget {
               height: 180,
               width: double.infinity,
               decoration: BoxDecoration(
-                color: Colors.grey.withOpacity(0.5),
+                color: AppColors.textDisabled.withOpacity(0.5),
                 borderRadius: const BorderRadius.vertical(
                   top: Radius.circular(8),
                 ),
               ),
-              child: const Icon(Icons.image, size: 48, color: Colors.white24),
+              child: const Icon(Icons.image, size: 48, color: AppColors.divider),
             ),
           Padding(
             padding: const EdgeInsets.all(20),
@@ -245,7 +245,7 @@ class ReusedDetailScreen extends StatelessWidget {
                         backgroundColor: AppColors.cardBackground,
                         foregroundColor: AppColors.warning,
                         elevation: 0,
-                        side: const BorderSide(color: Colors.white12),
+                        side: const BorderSide(color: AppColors.divider),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(8),
                         ),
@@ -305,17 +305,17 @@ class ReusedDetailScreen extends StatelessWidget {
       case 'twitter':
       case 'threads':
         icon = CupertinoIcons.doc_text_fill;
-        color = const Color(0xFFFFBF41);
+        color = AppColors.vibrantYellow;
         break;
       case 'linkedin':
         icon = CupertinoIcons.text_quote;
-        color = const Color(0xFFFFBF41);
+        color = AppColors.vibrantYellow;
         break;
       case 'instagram':
       case 'tiktok':
       case 'youtube':
         icon = CupertinoIcons.film_fill;
-        color = const Color(0xFF4A4E69);
+        color = AppColors.elevated;
         break;
       default:
         icon = CupertinoIcons.refresh;
@@ -341,7 +341,7 @@ class ReusedDetailScreen extends StatelessWidget {
           child: Icon(icon, color: Colors.black87, size: 24),
         ),
         if (!isLast)
-          Expanded(child: Container(width: 2, color: Colors.white10)),
+          Expanded(child: Container(width: 2, color: AppColors.divider)),
       ],
     );
   }
@@ -454,7 +454,7 @@ class ReusedDetailScreen extends StatelessWidget {
                           vertical: 6,
                         ),
                         decoration: BoxDecoration(
-                          color: Colors.white.withOpacity(0.05),
+                          color: AppColors.white.withOpacity(0.05),
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Text(
@@ -502,7 +502,7 @@ class ReusedDetailScreen extends StatelessWidget {
                 ],
               ),
             const SizedBox(height: 16),
-            const Divider(color: Colors.white10),
+            const Divider(color: AppColors.divider),
             const SizedBox(height: 12),
             if (item.status == IdeaStatus.posted)
               SizedBox(
@@ -666,8 +666,8 @@ class ReusedDetailScreen extends StatelessWidget {
                         ),
                         child: ElevatedButton(
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.transparent,
-                            shadowColor: Colors.transparent,
+                            backgroundColor: AppColors.transparent,
+                            shadowColor: AppColors.transparent,
                             padding: const EdgeInsets.symmetric(vertical: 16),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(8),
@@ -701,7 +701,7 @@ class ReusedDetailScreen extends StatelessWidget {
                           child: const Text(
                             'Save Update',
                             style: TextStyle(
-                              color: Colors.black,
+                              color: AppColors.black,
                               fontWeight: FontWeight.bold,
                             ),
                           ),

@@ -261,7 +261,7 @@ class PlannerScreen extends StatelessWidget {
               width: 40,
               height: 4,
               decoration: BoxDecoration(
-                color: Colors.white12,
+                color: AppColors.divider,
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
@@ -411,19 +411,19 @@ class PlannerScreen extends StatelessWidget {
     // Desaturated gradients (25% less saturation)
     final gradients = [
       const LinearGradient(
-        colors: [Color(0xFF2DADE2), Color(0xFF158396)],
+        colors: [AppColors.plannerBlue1, AppColors.plannerBlue2],
         begin: Alignment.topRight,
         end: Alignment.bottomLeft,
         stops: [0.0, 0.9535],
       ),
       const LinearGradient(
-        colors: [Color(0xFFD38F70), Color(0xFFBD2666)],
+        colors: [AppColors.plannerRed1, AppColors.plannerRed2],
         begin: Alignment.topRight,
         end: Alignment.bottomLeft,
         stops: [0.0732, 0.9567],
       ),
       const LinearGradient(
-        colors: [Color(0xFF7D1B1C), Color(0xFFC35F36)],
+        colors: [AppColors.plannerDarkRed1, AppColors.plannerDarkRed2],
         begin: Alignment.topRight,
         end: Alignment.bottomLeft,
         stops: [0.0327, 0.9808],
@@ -452,7 +452,7 @@ class PlannerScreen extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.3),
+              color: AppColors.black.withOpacity(0.3),
               blurRadius: 10,
               offset: const Offset(0, 4),
             ),
@@ -467,7 +467,7 @@ class PlannerScreen extends StatelessWidget {
             ),
             // Dark Overlay 10%
             Positioned.fill(
-              child: Container(color: Colors.black.withOpacity(0.1)),
+              child: Container(color: AppColors.black.withOpacity(0.1)),
             ),
             Column(
               mainAxisSize: MainAxisSize.min,
@@ -505,12 +505,12 @@ class PlannerScreen extends StatelessWidget {
                             child: Container(
                               padding: const EdgeInsets.all(4),
                               decoration: BoxDecoration(
-                                color: Colors.black.withOpacity(0.4),
+                                color: AppColors.black.withOpacity(0.4),
                                 borderRadius: BorderRadius.circular(6),
                               ),
                               child: Icon(
                                 _getPlatformIcon(idea.platform),
-                                color: Colors.white,
+                                color: AppColors.white,
                                 size: 14,
                               ),
                             ),
@@ -533,7 +533,7 @@ class PlannerScreen extends StatelessWidget {
                       Text(
                         idea.title.isNotEmpty ? idea.title : idea.text,
                         style: const TextStyle(
-                          color: Colors.white,
+                          color: AppColors.white,
                           fontWeight: FontWeight.bold,
                           fontSize: 15,
                         ),
@@ -545,7 +545,7 @@ class PlannerScreen extends StatelessWidget {
                       Text(
                         "${idea.platform ?? 'Platform'} • ${idea.contentType ?? 'shorts'}",
                         style: TextStyle(
-                          color: Colors.white.withOpacity(0.7),
+                          color: AppColors.white.withOpacity(0.7),
                           fontSize: 12,
                         ),
                         textAlign: TextAlign.center,
@@ -554,7 +554,7 @@ class PlannerScreen extends StatelessWidget {
                       Text(
                         formattedDateTime.toUpperCase(),
                         style: const TextStyle(
-                          color: Color(0xFFADFF2F), // Bright neon green
+                          color: AppColors.vibrantGreen, // Bright neon green
                           fontWeight: FontWeight.bold,
                           fontSize: 13,
                         ),
@@ -568,11 +568,11 @@ class PlannerScreen extends StatelessWidget {
                           vertical: 8,
                         ),
                         decoration: BoxDecoration(
-                          color: Colors.white,
+                          color: AppColors.white,
                           borderRadius: BorderRadius.circular(12),
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.black.withOpacity(0.1),
+                              color: AppColors.black.withOpacity(0.1),
                               blurRadius: 4,
                               offset: const Offset(0, 2),
                             ),
@@ -581,7 +581,7 @@ class PlannerScreen extends StatelessWidget {
                         child: const Text(
                           'View',
                           style: TextStyle(
-                            color: Colors.black,
+                            color: AppColors.black,
                             fontWeight: FontWeight.bold,
                             fontSize: 13,
                           ),
@@ -610,8 +610,8 @@ class PlannerScreen extends StatelessWidget {
 
   Widget _buildPlaceholderHeader() {
     return Container(
-      color: Colors.black26,
-      child: const Icon(CupertinoIcons.photo, color: Colors.white24, size: 40),
+      color: AppColors.black.withOpacity(0.26),
+      child: const Icon(CupertinoIcons.photo, color: AppColors.divider, size: 40),
     );
   }
 }
@@ -620,7 +620,7 @@ class GridPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = Colors.white.withOpacity(0.05)
+      ..color = AppColors.white.withOpacity(0.05)
       ..strokeWidth = 0.5;
 
     const spacing = 12.0;

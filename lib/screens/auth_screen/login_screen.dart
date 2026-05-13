@@ -343,8 +343,8 @@ class _LoginScreenState extends State<LoginScreen> {
                         child: ElevatedButton(
                           onPressed: _isLoginLoading ? null : _handleLogin,
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.transparent,
-                            shadowColor: Colors.transparent,
+                            backgroundColor: AppColors.transparent,
+                            shadowColor: AppColors.transparent,
                             foregroundColor: AppColors.black,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(8),
@@ -439,9 +439,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         child: Container(
                           margin: const EdgeInsets.all(1.5),
                           decoration: BoxDecoration(
-                            color: const Color(
-                              0xFF2B3141,
-                            ), // Matches card background
+                            color: AppColors.cardBackground, // Matches card background
                             borderRadius: BorderRadius.circular(7),
                           ),
                           child: InkWell(
@@ -469,7 +467,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                         'Continue as a Guest',
                                         style: AppTextStyles.buttonLarge
                                             .copyWith(
-                                              color: Colors.white,
+                                              color: AppColors.white,
                                               fontWeight: FontWeight.bold,
                                             ),
                                       ),

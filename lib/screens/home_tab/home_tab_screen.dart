@@ -123,7 +123,7 @@ class _HomeTabScreenState extends State<HomeTabScreen>
                     child: Container(
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF2D3243),
+                        color: AppColors.cardBackground,
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Column(
@@ -201,10 +201,10 @@ class _HomeTabScreenState extends State<HomeTabScreen>
                         ),
                       );
                     },
-                    backgroundColor: Colors.transparent,
+                    backgroundColor: AppColors.transparent,
                     elevation: 0,
                     highlightElevation: 0,
-                    child: const Icon(CupertinoIcons.add, color: Colors.black),
+                    child: const Icon(CupertinoIcons.add, color: AppColors.black),
                   ),
                 )
               : null,
@@ -231,7 +231,7 @@ class _HomeTabScreenState extends State<HomeTabScreen>
             'Total Views',
             _formatCount(totalViews.toDouble()),
             CupertinoIcons.eye_fill,
-            const Color(0xFFBAFF00), // Neon Green from image
+            AppColors.vibrantYellow, // Neon Green from image
           ),
         ),
         const SizedBox(width: 12),
@@ -240,7 +240,7 @@ class _HomeTabScreenState extends State<HomeTabScreen>
             'Total Likes',
             _formatCount(totalLikes.toDouble()),
             CupertinoIcons.heart_fill,
-            const Color(0xFFD81B60), // Vibrant Pink from image
+            AppColors.vibrantPink, // Vibrant Pink from image
           ),
         ),
       ],
@@ -277,12 +277,12 @@ class _HomeTabScreenState extends State<HomeTabScreen>
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              const Color(0xFF2D3243),
-              const Color(0xFF2D3243).withOpacity(0.8),
+              AppColors.cardBackground,
+              AppColors.cardBackground.withOpacity(0.8),
             ],
           ),
           borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: Colors.white.withOpacity(0.06), width: 1),
+          border: Border.all(color: AppColors.white.withOpacity(0.06), width: 1),
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -292,7 +292,7 @@ class _HomeTabScreenState extends State<HomeTabScreen>
             Text(
               title,
               style: TextStyle(
-                color: Colors.white.withOpacity(0.7),
+                color: AppColors.white.withOpacity(0.7),
                 fontSize: 11,
                 fontWeight: FontWeight.w400,
               ),
@@ -302,7 +302,7 @@ class _HomeTabScreenState extends State<HomeTabScreen>
             Text(
               value.toUpperCase(),
               style: const TextStyle(
-                color: Colors.white,
+                color: AppColors.white,
                 fontWeight: FontWeight.w900,
                 fontSize: 20,
                 letterSpacing: 0.5,
@@ -370,7 +370,7 @@ class _HomeTabScreenState extends State<HomeTabScreen>
             RichText(
               text: TextSpan(
                 style: AppTextStyles.display.copyWith(
-                  color: Colors.white,
+                  color: AppColors.white,
                   fontWeight: FontWeight.w900,
                   fontSize: 32,
                 ),
@@ -395,7 +395,7 @@ class _HomeTabScreenState extends State<HomeTabScreen>
             Text(
               'Nice to see you!!',
               style: AppTextStyles.bodyLarge.copyWith(
-                color: Colors.white,
+                color: AppColors.white,
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -462,7 +462,7 @@ class _HomeTabScreenState extends State<HomeTabScreen>
             margin: const EdgeInsets.only(bottom: 12),
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: const Color(0xFF3B4054), // Darker slate for content cards
+              color: AppColors.surface, // Darker slate for content cards
               borderRadius: BorderRadius.circular(8),
             ),
             child: Row(
@@ -495,7 +495,7 @@ class _HomeTabScreenState extends State<HomeTabScreen>
                             ? "Post Scheduled"
                             : (idea.title.isNotEmpty ? idea.title : "New Idea"),
                         style: const TextStyle(
-                          color: Color.fromARGB(253, 240, 87, 143),
+                          color: AppColors.vibrantPink,
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
                         ),
@@ -505,7 +505,7 @@ class _HomeTabScreenState extends State<HomeTabScreen>
                       Text(
                         isAction ? idea.title : idea.text,
                         style: TextStyle(
-                          color: Colors.white.withOpacity(0.7),
+                          color: AppColors.white.withOpacity(0.5),
                           fontSize: 14,
                         ),
                         maxLines: 1,
@@ -558,7 +558,7 @@ class _HomeTabScreenState extends State<HomeTabScreen>
                   ),
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
-                      colors: [Colors.grey[300]!, Colors.white],
+                      colors: [AppColors.textSecondary, AppColors.white],
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
                     ),
@@ -567,7 +567,7 @@ class _HomeTabScreenState extends State<HomeTabScreen>
                   child: const Text(
                     'View',
                     style: TextStyle(
-                      color: Colors.black,
+                      color: AppColors.black,
                       fontWeight: FontWeight.bold,
                       fontSize: 14,
                     ),
@@ -583,19 +583,19 @@ class _HomeTabScreenState extends State<HomeTabScreen>
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFFFD700).withOpacity(0.1),
+                  color: AppColors.warning.withOpacity(0.1),
                   borderRadius: const BorderRadius.only(
                     topRight: Radius.circular(8),
                     bottomLeft: Radius.circular(4),
                   ),
                   border: Border.all(
-                    color: const Color(0xFFFFD700).withOpacity(0.3),
+                    color: AppColors.warning.withOpacity(0.3),
                   ),
                 ),
                 child: const Text(
                   'REUSED',
                   style: TextStyle(
-                    color: Color(0xFFFFD700),
+                    color: AppColors.warning,
                     fontSize: 8,
                     fontWeight: FontWeight.bold,
                     letterSpacing: 0.5,
@@ -688,9 +688,9 @@ class _HomeTabScreenState extends State<HomeTabScreen>
                         begin: Alignment(-1.0, -0.4),
                         end: Alignment(1.0, 0.4),
                         colors: [
-                          const Color(0xFF7E08CB),
-                          const Color(0xFF1B287D),
-                          const Color(0xFF1551E0),
+                          AppColors.vibrantPurple,
+                          AppColors.accent2,
+                          AppColors.vibrantBlue,
                         ],
                         stops: const [0.0225, 0.5205, 1.0],
                       ),
@@ -701,7 +701,7 @@ class _HomeTabScreenState extends State<HomeTabScreen>
                       ),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withOpacity(0.2),
+                          color: AppColors.black.withOpacity(0.2),
                           blurRadius: 10,
                           offset: const Offset(0, 4),
                         ),
@@ -753,25 +753,17 @@ class _HomeTabScreenState extends State<HomeTabScreen>
                                         idea.platform!.isNotEmpty)
                                       _buildBadge(
                                         idea.platform!,
-                                        const Color(
-                                          0xFF7E08CB,
-                                        ).withOpacity(0.8),
-                                        const Color(0xFFFF4081).withOpacity(
-                                          0.3,
-                                        ), // Simulated Instagram color
-                                        borderColor: const Color(0xFFFF4081),
+                                        AppColors.vibrantPurple.withOpacity(0.8),
+                                        AppColors.vibrantPink.withOpacity(0.3),
+                                        borderColor: AppColors.vibrantPink,
                                       ),
                                     if (idea.contentType != null &&
                                         idea.contentType!.isNotEmpty)
                                       _buildBadge(
                                         idea.contentType!,
-                                        const Color(
-                                          0xFF1B287D,
-                                        ).withOpacity(0.8),
-                                        const Color(0xFFA3D139).withOpacity(
-                                          0.2,
-                                        ), // Simulated Reels color
-                                        borderColor: const Color(0xFFA3D139),
+                                        AppColors.accent2.withOpacity(0.8),
+                                        AppColors.vibrantGreen.withOpacity(0.2),
+                                        borderColor: AppColors.vibrantGreen,
                                       ),
                                   ],
                                 ),
@@ -781,7 +773,7 @@ class _HomeTabScreenState extends State<HomeTabScreen>
                                       ? idea.title
                                       : idea.text,
                                   style: const TextStyle(
-                                    color: Colors.white,
+                                    color: AppColors.white,
                                     fontSize: 17,
                                     fontWeight: FontWeight.w900,
                                     height: 1.2,
@@ -793,7 +785,7 @@ class _HomeTabScreenState extends State<HomeTabScreen>
                                 Text(
                                   idea.text,
                                   style: TextStyle(
-                                    color: Colors.white,
+                                    color: AppColors.white,
                                     fontSize: 11,
                                     height: 1.4,
                                   ),
@@ -805,7 +797,7 @@ class _HomeTabScreenState extends State<HomeTabScreen>
                                   children: [
                                     const Icon(
                                       Icons.trending_up,
-                                      color: Color(0xFFA3D139),
+                                      color: AppColors.vibrantGreen,
                                       size: 18,
                                     ),
                                     const SizedBox(width: 6),
@@ -820,7 +812,7 @@ class _HomeTabScreenState extends State<HomeTabScreen>
                                     const SizedBox(width: 12),
                                     const Icon(
                                       CupertinoIcons.heart_fill,
-                                      color: Color(0xFFFF4081),
+                                      color: AppColors.vibrantPink,
                                       size: 14,
                                     ),
                                     const SizedBox(width: 4),
@@ -837,7 +829,7 @@ class _HomeTabScreenState extends State<HomeTabScreen>
                                     const SizedBox(width: 12),
                                     const Icon(
                                       CupertinoIcons.chat_bubble_fill,
-                                      color: Color(0xFF1551E0),
+                                      color: AppColors.vibrantBlue,
                                       size: 14,
                                     ),
                                     const SizedBox(width: 4),
@@ -865,7 +857,7 @@ class _HomeTabScreenState extends State<HomeTabScreen>
                                       decoration: BoxDecoration(
                                         shape: BoxShape.circle,
                                         color: _currentPage == dotIndex
-                                            ? const Color(0xFFFFD700)
+                                            ? AppColors.warning
                                             : Colors.white,
                                       ),
                                     ),
@@ -940,7 +932,7 @@ class _HomeTabScreenState extends State<HomeTabScreen>
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: const Color(0xFF2D3243),
+        color: AppColors.cardBackground,
         borderRadius: BorderRadius.circular(8),
         border: Border.all(color: AppColors.warning.withOpacity(0.2)),
       ),

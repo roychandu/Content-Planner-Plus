@@ -521,8 +521,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                     ? null
                                     : _handleRegister,
                                 style: ElevatedButton.styleFrom(
-                                  backgroundColor: Colors.transparent,
-                                  shadowColor: Colors.transparent,
+                                  backgroundColor: AppColors.transparent,
+                                  shadowColor: AppColors.transparent,
                                   foregroundColor: AppColors.black,
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(8),

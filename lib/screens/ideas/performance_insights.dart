@@ -224,7 +224,7 @@ class PerformanceInsights extends StatelessWidget {
               children: [
                 const Icon(
                   Icons.emoji_events_rounded,
-                  color: Colors.amber,
+                  color: AppColors.warning,
                   size: 20,
                 ),
                 const SizedBox(width: 8),

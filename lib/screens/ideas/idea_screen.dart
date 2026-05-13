@@ -147,24 +147,22 @@ class _IdeasHubScreenState extends State<IdeasHubScreen>
                 margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 padding: const EdgeInsets.all(4),
                 decoration: BoxDecoration(
-                  color: const Color(
-                    0xFF2D3346,
-                  ).withOpacity(0.5), // Match card luminance logic
+                  color: AppColors.cardBackground.withOpacity(0.5), // Match card luminance logic
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: TabBar(
                   controller: _tabController,
-                  labelColor: Colors.black,
+                  labelColor: AppColors.black,
                   unselectedLabelColor: AppColors.textTertiary,
                   indicator: BoxDecoration(
                     gradient: const LinearGradient(
                       begin: Alignment.topRight,
                       end: Alignment.bottomLeft,
                       colors: [
-                        Color(0xFF5F4CE6),
-                        Color(0xFF6CA66B),
-                        Color(0xFFBB3689),
-                        Color(0xFF4E4FF5),
+                        AppColors.vibrantPurple,
+                        AppColors.vibrantGreen,
+                        AppColors.vibrantPink,
+                        AppColors.vibrantBlue,
                       ],
                     ),
                     borderRadius: BorderRadius.circular(8),
@@ -178,7 +176,7 @@ class _IdeasHubScreenState extends State<IdeasHubScreen>
                   ),
                   indicatorSize: TabBarIndicatorSize.tab,
                   labelPadding: const EdgeInsets.symmetric(horizontal: 16),
-                  dividerColor: Colors.transparent,
+                  dividerColor: AppColors.transparent,
                   tabs: [
                     _buildTab('All', allLibraryIdeas.length, isLoading),
                     _buildTab('Reused', reusedIdeas.length, isLoading),
@@ -810,7 +808,7 @@ class _IdeasHubScreenState extends State<IdeasHubScreen>
           padding: const EdgeInsets.symmetric(vertical: 10),
           decoration: useGradientBorder
               ? BoxDecoration(
-                  color: const Color(0xFF2D3346).withOpacity(0.9),
+                  color: AppColors.cardBackground.withOpacity(0.9),
                   borderRadius: BorderRadius.circular(6.5),
                 )
               : null,

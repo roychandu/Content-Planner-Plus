@@ -507,7 +507,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                 'Total Views',
                 _formatCount(totalViews.toDouble()),
                 CupertinoIcons.eye_fill,
-                const Color(0xFFBAFF00),
+                AppColors.vibrantYellow,
               ),
             ),
             const SizedBox(width: 12),
@@ -516,7 +516,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                 'Total Likes',
                 _formatCount(totalLikes.toDouble()),
                 CupertinoIcons.heart_fill,
-                const Color(0xFFD81B60),
+                AppColors.vibrantPink,
               ),
             ),
           ],
@@ -529,7 +529,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                 'Engagement',
                 '${engagementRate.toStringAsFixed(1)}%',
                 CupertinoIcons.graph_circle_fill,
-                const Color(0xFF00E5FF),
+                AppColors.vibrantCyan,
               ),
             ),
             const SizedBox(width: 12),
@@ -540,7 +540,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                     ? bestPlatformData['platform'].toString().toUpperCase()
                     : 'N/A',
                 CupertinoIcons.star_fill,
-                const Color(0xFFFFAB00),
+                AppColors.vibrantOrange,
               ),
             ),
           ],
@@ -562,10 +562,10 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
           begin: Alignment.topRight,
           end: Alignment.bottomLeft,
           colors: [
-            Color(0xFF5F4CE6),
-            Color(0xFF6CA66B),
-            Color(0xFFBB3689),
-            Color(0xFF4E4FF5),
+            AppColors.vibrantPurple,
+            AppColors.vibrantGreen,
+            AppColors.vibrantPink,
+            AppColors.vibrantBlue,
           ],
           stops: [0.0742, 0.4484, 0.7976, 1.0],
         ),
@@ -574,12 +574,12 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(icon, color: Colors.black, size: 24),
+          Icon(icon, color: AppColors.black, size: 24),
           const SizedBox(height: 8),
           Text(
             title,
             style: const TextStyle(
-              color: Colors.white,
+              color: AppColors.white,
               fontSize: 12,
               fontWeight: FontWeight.w400,
             ),
@@ -589,7 +589,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
           Text(
             value.toUpperCase(),
             style: const TextStyle(
-              color: Colors.white,
+              color: AppColors.white,
               fontWeight: FontWeight.w900,
               fontSize: 16,
               letterSpacing: 0.5,
@@ -710,17 +710,20 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
             begin: const Alignment(-1.0, -0.4),
             end: const Alignment(1.0, 0.4),
             colors: [
-              const Color(0xFF7E08CB),
-              const Color(0xFF1B287D),
-              const Color(0xFF1551E0),
+              AppColors.vibrantPurple,
+              AppColors.accent2,
+              AppColors.vibrantBlue,
             ],
             stops: const [0.0225, 0.5205, 1.0],
           ),
           borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: Colors.white.withOpacity(0.05), width: 1),
+          border: Border.all(
+            color: AppColors.white.withOpacity(0.05),
+            width: 1,
+          ),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.2),
+              color: AppColors.black.withOpacity(0.2),
               blurRadius: 10,
               offset: const Offset(0, 4),
             ),
@@ -765,17 +768,17 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                     if (idea.platform != null && idea.platform!.isNotEmpty)
                       _buildBadge(
                         idea.platform!,
-                        const Color(0xFF7E08CB).withOpacity(0.8),
-                        const Color(0xFFFF4081).withOpacity(0.3),
-                        borderColor: const Color(0xFFFF4081),
+                        AppColors.vibrantPurple.withOpacity(0.8),
+                        AppColors.vibrantPink.withOpacity(0.3),
+                        borderColor: AppColors.vibrantPink,
                       ),
                     if (idea.contentType != null &&
                         idea.contentType!.isNotEmpty)
                       _buildBadge(
                         idea.contentType!,
-                        const Color(0xFF1B287D).withOpacity(0.8),
-                        const Color(0xFFA3D139).withOpacity(0.2),
-                        borderColor: const Color(0xFFA3D139),
+                        AppColors.accent2.withOpacity(0.8),
+                        AppColors.vibrantGreen.withOpacity(0.2),
+                        borderColor: AppColors.vibrantGreen,
                       ),
                   ],
                 ),
@@ -783,7 +786,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                 Text(
                   idea.title.isNotEmpty ? idea.title : idea.text,
                   style: const TextStyle(
-                    color: Colors.white,
+                    color: AppColors.white,
                     fontSize: 17,
                     fontWeight: FontWeight.w900,
                     height: 1.2,
@@ -795,7 +798,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                 Text(
                   idea.text,
                   style: const TextStyle(
-                    color: Colors.white,
+                    color: AppColors.white,
                     fontSize: 11,
                     height: 1.4,
                   ),
@@ -807,14 +810,14 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                   children: [
                     const Icon(
                       Icons.trending_up,
-                      color: Color(0xFFA3D139),
+                      color: AppColors.vibrantGreen,
                       size: 18,
                     ),
                     const SizedBox(width: 6),
                     Text(
                       '${_formatCount((lastMetrics?.views ?? 0).toDouble())} views',
                       style: const TextStyle(
-                        color: Colors.white,
+                        color: AppColors.white,
                         fontSize: 14,
                         fontWeight: FontWeight.w900,
                       ),
@@ -822,14 +825,14 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                     const SizedBox(width: 12),
                     const Icon(
                       CupertinoIcons.heart_fill,
-                      color: Color(0xFFFF4081),
+                      color: AppColors.vibrantPink,
                       size: 14,
                     ),
                     const SizedBox(width: 4),
                     Text(
                       _formatCount((lastMetrics?.likes ?? 0).toDouble()),
-                      style: const TextStyle(
-                        color: Colors.white70,
+                      style: TextStyle(
+                        color: AppColors.white.withOpacity(0.7),
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
                       ),
@@ -837,14 +840,14 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                     const SizedBox(width: 12),
                     const Icon(
                       CupertinoIcons.chat_bubble_fill,
-                      color: Color(0xFF1551E0),
+                      color: AppColors.vibrantBlue,
                       size: 14,
                     ),
                     const SizedBox(width: 4),
                     Text(
                       _formatCount((lastMetrics?.comments ?? 0).toDouble()),
-                      style: const TextStyle(
-                        color: Colors.white70,
+                      style: TextStyle(
+                        color: AppColors.white.withOpacity(0.7),
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
                       ),
@@ -861,12 +864,12 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
               child: Container(
                 padding: const EdgeInsets.all(4),
                 decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.2),
+                  color: AppColors.white.withOpacity(0.2),
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(
                   CupertinoIcons.arrow_up_right,
-                  color: Colors.white,
+                  color: AppColors.white,
                   size: 16,
                 ),
               ),
@@ -895,7 +898,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
       child: Text(
         label,
         style: const TextStyle(
-          color: Colors.white,
+          color: AppColors.white,
           fontSize: 10,
           fontWeight: FontWeight.bold,
         ),

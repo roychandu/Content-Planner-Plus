@@ -189,7 +189,7 @@ class _ReusedEditScreenState extends State<ReusedEditScreen> {
   Future<void> _showImageSourceDialog() async {
     final ImageSource? source = await showModalBottomSheet<ImageSource>(
       context: context,
-      backgroundColor: Colors.transparent,
+      backgroundColor: AppColors.transparent,
       builder: (context) => Container(
         decoration: const BoxDecoration(
           color: AppColors.cardBackground,
@@ -206,7 +206,7 @@ class _ReusedEditScreenState extends State<ReusedEditScreen> {
               width: 40,
               height: 4,
               decoration: BoxDecoration(
-                color: Colors.white24,
+                color: AppColors.divider,
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
@@ -467,7 +467,7 @@ class _ReusedEditScreenState extends State<ReusedEditScreen> {
                       BoxShadow(
                         color: _isListening
                             ? AppColors.error.withOpacity(0.4)
-                            : Colors.black.withOpacity(0.2),
+                            : AppColors.black.withOpacity(0.2),
                         blurRadius: _isListening ? 12 : 8,
                         spreadRadius: _isListening ? 2 : 0,
                       ),
@@ -547,15 +547,15 @@ class _ReusedEditScreenState extends State<ReusedEditScreen> {
       label: Text(label),
       selected: isSelected,
       onSelected: onSelected,
-      selectedColor: const Color(0xFFFFBF41),
+      selectedColor: AppColors.primary,
       backgroundColor: AppColors.cardBackground,
       labelStyle: TextStyle(
-        color: isSelected ? Colors.black87 : AppColors.textSecondary,
+        color: isSelected ? AppColors.black.withOpacity(0.87) : AppColors.textSecondary,
         fontWeight: FontWeight.bold,
       ),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       side: BorderSide(
-        color: isSelected ? Colors.transparent : AppColors.border,
+        color: isSelected ? AppColors.transparent : AppColors.border,
       ),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
     );
@@ -598,12 +598,12 @@ class _ReusedEditScreenState extends State<ReusedEditScreen> {
                         child: Container(
                           padding: const EdgeInsets.all(8),
                           decoration: BoxDecoration(
-                            color: Colors.black54,
+                            color: AppColors.black.withOpacity(0.54),
                             shape: BoxShape.circle,
                           ),
                           child: const Icon(
                             CupertinoIcons.camera_rotate,
-                            color: Colors.white,
+                            color: AppColors.white,
                             size: 18,
                           ),
                         ),
@@ -903,7 +903,7 @@ class _ReusedEditScreenState extends State<ReusedEditScreen> {
                   });
                 },
                 activeColor: AppColors.success,
-                checkColor: Colors.white,
+                checkColor: AppColors.white,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(4),
                 ),

@@ -169,12 +169,12 @@ class _CalendarViewScreenState extends State<CalendarViewScreen> {
               width: 1,
             ),
           ),
-          selectedDecoration: const BoxDecoration(
+          selectedDecoration: BoxDecoration(
             color: AppColors.primary,
             shape: BoxShape.circle,
             boxShadow: [
               BoxShadow(
-                color: Color(0x406FD373),
+                color: AppColors.success.withOpacity(0.25),
                 blurRadius: 8,
                 spreadRadius: 2,
               ),
@@ -205,7 +205,7 @@ class _CalendarViewScreenState extends State<CalendarViewScreen> {
                   '${events.length}',
                   textAlign: TextAlign.center,
                   style: const TextStyle(
-                    color: Colors.black,
+                    color: AppColors.black,
                     fontSize: 10,
                     fontWeight: FontWeight.bold,
                   ),

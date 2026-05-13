@@ -205,7 +205,7 @@ class _EditIdeaScreenState extends State<EditIdeaScreen> {
   Future<void> _showImageSourceDialog() async {
     final ImageSource? source = await showModalBottomSheet<ImageSource>(
       context: context,
-      backgroundColor: Colors.transparent,
+      backgroundColor: AppColors.transparent,
       builder: (context) => Container(
         decoration: const BoxDecoration(
           color: AppColors.cardBackground,
@@ -222,7 +222,7 @@ class _EditIdeaScreenState extends State<EditIdeaScreen> {
               width: 40,
               height: 4,
               decoration: BoxDecoration(
-                color: Colors.white24,
+                color: AppColors.divider,
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
@@ -308,7 +308,7 @@ class _EditIdeaScreenState extends State<EditIdeaScreen> {
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: Colors.transparent,
+        backgroundColor: AppColors.transparent,
         elevation: 0,
         leading: IconButton(
           icon: const Icon(
@@ -485,7 +485,7 @@ class _EditIdeaScreenState extends State<EditIdeaScreen> {
                       BoxShadow(
                         color: _isListening
                             ? AppColors.error.withOpacity(0.4)
-                            : Colors.black.withOpacity(0.2),
+                            : AppColors.black.withOpacity(0.2),
                         blurRadius: _isListening ? 12 : 8,
                         spreadRadius: _isListening ? 2 : 0,
                       ),
@@ -565,15 +565,17 @@ class _EditIdeaScreenState extends State<EditIdeaScreen> {
       label: Text(label),
       selected: isSelected,
       onSelected: onSelected,
-      selectedColor: const Color(0xFFFFBF41),
+      selectedColor: AppColors.primary,
       backgroundColor: AppColors.cardBackground,
       labelStyle: TextStyle(
-        color: isSelected ? Colors.black87 : AppColors.textSecondary,
+        color: isSelected
+            ? AppColors.black.withOpacity(0.87)
+            : AppColors.textSecondary,
         fontWeight: FontWeight.bold,
       ),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       side: BorderSide(
-        color: isSelected ? Colors.transparent : AppColors.border,
+        color: isSelected ? AppColors.transparent : AppColors.border,
       ),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
     );
@@ -645,12 +647,12 @@ class _EditIdeaScreenState extends State<EditIdeaScreen> {
                         child: Container(
                           padding: const EdgeInsets.all(8),
                           decoration: BoxDecoration(
-                            color: Colors.black54,
+                            color: AppColors.black.withOpacity(0.54),
                             shape: BoxShape.circle,
                           ),
                           child: const Icon(
                             CupertinoIcons.camera_rotate,
-                            color: Colors.white,
+                            color: AppColors.white,
                             size: 18,
                           ),
                         ),
@@ -1178,27 +1180,27 @@ class _EditIdeaScreenState extends State<EditIdeaScreen> {
       child: ElevatedButton(
         onPressed: _isSaving ? null : _saveIdea,
         style: ElevatedButton.styleFrom(
-          backgroundColor: Colors.transparent,
-          shadowColor: Colors.transparent,
+          backgroundColor: AppColors.transparent,
+          shadowColor: AppColors.transparent,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
           elevation: 0,
         ),
         child: _isSaving
-            ? const SizedBox(
+            ? SizedBox(
                 height: 24,
                 width: 24,
                 child: CircularProgressIndicator(
-                  color: Colors.black87,
+                  color: AppColors.black.withOpacity(0.87),
                   strokeWidth: 2,
                 ),
               )
             : Row(
                 mainAxisAlignment: MainAxisAlignment.center,
-                children: const [
+                children: [
                   Text(
                     'Update Idea',
                     style: TextStyle(
-                      color: Colors.black87,
+                      color: AppColors.black,
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                     ),

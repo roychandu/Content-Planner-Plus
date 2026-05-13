@@ -93,4 +93,20 @@ class AppColors {
   static const Color lavenderMist = surface;
   static const Color deepCharcoal = textPrimary;
   static const Color warmGray = textSecondary;
+  // Vibrant Palette (for Analytics/Charts)
+  static const Color vibrantCyan = Color(0xFF00E5FF);
+  static const Color vibrantPink = Color(0xFFD81B60);
+  static const Color vibrantYellow = Color(0xFFBAFF00);
+  static const Color vibrantOrange = Color(0xFFFFAB00);
+  static const Color vibrantPurple = Color(0xFF8B5CF6);
+  static const Color vibrantBlue = Color(0xFF4E4FF5);
+  static const Color vibrantGreen = Color(0xFF6CA66B);
+
+  // Planner Palette
+  static const Color plannerBlue1 = Color(0xFF2DADE2);
+  static const Color plannerBlue2 = Color(0xFF158396);
+  static const Color plannerRed1 = Color(0xFFD38F70);
+  static const Color plannerRed2 = Color(0xFFBD2666);
+  static const Color plannerDarkRed1 = Color(0xFF7D1B1C);
+  static const Color plannerDarkRed2 = Color(0xFFC35F36);
 }
