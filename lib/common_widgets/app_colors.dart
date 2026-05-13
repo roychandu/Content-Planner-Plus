@@ -54,27 +54,6 @@ class AppColors {
   
   static Color get primary => isDark ? darkAccent : lightAccent;
 
-  // Gradients
-  static List<Color> get cta1Gradient => isDark 
-    ? [const Color(0xFF27E0C0), const Color(0xFF7AB8FF)]
-    : [const Color(0xFF123C69), const Color(0xFF00C2A8)];
-    
-  static List<Color> get cat1Gradient => cta1Gradient;
-  
-  static List<Color> get cta2Gradient => isDark
-    ? [const Color(0xFFB794F6), const Color(0xFF7AB8FF)]
-    : [const Color(0xFF5B2A86), const Color(0xFF00C2A8)];
-    
-  static List<Color> get cat2Gradient => cta2Gradient;
-  
-  static List<Color> get cardGradient => isDark
-    ? [const Color(0xFF0E1A2B), const Color(0xFF132337)]
-    : [const Color(0xFFF7F8F4), const Color(0xFFF1F4EF)];
-    
-  static List<Color> get card2Gradient => isDark
-    ? [const Color(0xFF132337), const Color(0xFF1E2E42)]
-    : [const Color(0xFFF1F4EF), const Color(0xFFFFFFFF)];
-
   // Borders / dividers
   static Color get border => isDark ? darkBorder : lightBorder;
   static Color get borderMuted => isDark ? const Color(0xFF1B2B3D) : const Color(0xFFDDE5DF);

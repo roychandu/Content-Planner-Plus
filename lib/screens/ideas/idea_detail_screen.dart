@@ -296,7 +296,7 @@ class _IdeaDetailScreenState extends State<IdeaDetailScreen> {
                 ? 'Reschedule Content'
                 : 'Schedule Content',
             icon: CupertinoIcons.calendar,
-            gradient: AppColors.cat2Gradient,
+            color: AppColors.primary,
             onTap: () async {
               final now = DateTime.now();
               final firstDate = DateTime(now.year, now.month, now.day);
@@ -364,8 +364,7 @@ class _IdeaDetailScreenState extends State<IdeaDetailScreen> {
             _buildActionButton(
               label: 'Mark as Posted',
               icon: CupertinoIcons.check_mark_circled,
-              gradient: AppColors.cat2Gradient,
-              gradientBorderAndText: false,
+              color: AppColors.primary,
               onTap: () async {
                 await _ideaService.saveIdea(
                   idea.copyWith(
@@ -550,19 +549,13 @@ class _IdeaDetailScreenState extends State<IdeaDetailScreen> {
     required String label,
     required IconData icon,
     Color? color,
-    List<Color>? gradient,
-    bool gradientBorderAndText = false,
     required VoidCallback onTap,
     bool isSpecial = false,
   }) {
     bool isPressed = false;
-    final bool hasGradient = gradient != null;
-    final bool useGradientBorder = hasGradient && gradientBorderAndText;
-    final Color effectiveColor = useGradientBorder
-        ? AppColors.textPrimary
-        : (hasGradient
-              ? (AppColors.isDark ? AppColors.black : AppColors.white)
-              : color!);
+    final Color effectiveColor = isSpecial
+        ? (AppColors.isDark ? AppColors.black : AppColors.white)
+        : (color ?? AppColors.primary);
 
     return StatefulBuilder(
       builder: (context, setState) {
@@ -587,18 +580,9 @@ class _IdeaDetailScreenState extends State<IdeaDetailScreen> {
           ],
         );
 
-        if (useGradientBorder) {
-          content = ShaderMask(
-            shaderCallback: (bounds) => LinearGradient(
-              colors: gradient,
-              begin: Alignment.centerLeft,
-              end: Alignment.centerRight,
-            ).createShader(Offset.zero & bounds.size),
-            child: content,
-          );
-        }
 
-        return InkWell(
+
+    return InkWell(
           onTap: onTap,
           onHighlightChanged: (highlight) {
             setState(() => isPressed = highlight);
@@ -607,19 +591,12 @@ class _IdeaDetailScreenState extends State<IdeaDetailScreen> {
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 200),
             decoration: BoxDecoration(
-              gradient: hasGradient
-                  ? LinearGradient(
-                      colors: gradient,
-                      begin: Alignment.centerLeft,
-                      end: Alignment.centerRight,
-                    )
-                  : null,
+              color: isSpecial ? effectiveColor : effectiveColor.withOpacity(0.05),
               borderRadius: BorderRadius.circular(8),
-              boxShadow: (hasGradient || isSpecial || isPressed)
+              boxShadow: (isSpecial || isPressed)
                   ? [
                       BoxShadow(
-                        color: (hasGradient ? gradient.first : color!)
-                            .withOpacity(isPressed ? 0.3 : 0.1),
+                        color: color!.withOpacity(isPressed ? 0.3 : 0.1),
                         blurRadius: isPressed ? 12 : 8,
                         spreadRadius: isPressed ? 2 : 0,
                       ),
@@ -627,29 +604,19 @@ class _IdeaDetailScreenState extends State<IdeaDetailScreen> {
                   : null,
             ),
             child: Container(
-              margin: useGradientBorder
-                  ? const EdgeInsets.all(1.5)
-                  : EdgeInsets.zero,
+              margin: EdgeInsets.zero,
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
               decoration: BoxDecoration(
-                color: useGradientBorder
-                    ? AppColors.background
-                    : (hasGradient
-                          ? Colors.transparent
-                          : (isPressed
-                                ? color!.withOpacity(0.2)
-                                : (isSpecial
-                                      ? color!.withOpacity(0.15)
-                                      : color!.withOpacity(0.1)))),
-                borderRadius: useGradientBorder
-                    ? BorderRadius.circular(8)
-                    : BorderRadius.circular(8),
-                border: hasGradient
-                    ? null
-                    : Border.all(
-                        color: isPressed ? color! : color!.withOpacity(0.3),
-                        width: isPressed ? 1.5 : 1,
-                      ),
+                color: isPressed
+                    ? effectiveColor.withOpacity(0.2)
+                    : (isSpecial
+                        ? Colors.transparent
+                        : effectiveColor.withOpacity(0.1)),
+                borderRadius: BorderRadius.circular(8),
+                border: Border.all(
+                  color: isPressed ? effectiveColor : effectiveColor.withOpacity(0.3),
+                  width: isPressed ? 1.5 : 1,
+                ),
               ),
               child: content,
             ),
@@ -851,11 +818,7 @@ class _IdeaDetailScreenState extends State<IdeaDetailScreen> {
                       width: double.infinity,
                       child: Container(
                         decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            colors: AppColors.cat1Gradient,
-                            begin: Alignment.centerLeft,
-                            end: Alignment.centerRight,
-                          ),
+                        color: AppColors.primary,
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: ElevatedButton(

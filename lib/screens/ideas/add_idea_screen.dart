@@ -884,11 +884,7 @@ class _AddIdeaScreenState extends State<AddIdeaScreen> {
       width: double.infinity,
       height: 64,
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: AppColors.cat1Gradient,
-          begin: Alignment.centerLeft,
-          end: Alignment.centerRight,
-        ),
+        color: AppColors.primary,
         borderRadius: BorderRadius.circular(8),
         boxShadow: [
           BoxShadow(
@@ -964,7 +960,7 @@ class _AddIdeaScreenState extends State<AddIdeaScreen> {
           ),
           Container(
             decoration: BoxDecoration(
-              gradient: LinearGradient(colors: AppColors.cat1Gradient),
+              color: AppColors.primary,
               borderRadius: BorderRadius.circular(8),
             ),
             child: ElevatedButton(
@@ -976,7 +972,7 @@ class _AddIdeaScreenState extends State<AddIdeaScreen> {
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.transparent,
-                foregroundColor: Colors.black,
+                foregroundColor: AppColors.isDark ? AppColors.black : AppColors.white,
                 shadowColor: Colors.transparent,
                 elevation: 0,
               ),
@@ -1018,7 +1014,7 @@ class _AddIdeaScreenState extends State<AddIdeaScreen> {
           ),
           Container(
             decoration: BoxDecoration(
-              gradient: LinearGradient(colors: AppColors.cat1Gradient),
+              color: AppColors.primary,
               borderRadius: BorderRadius.circular(8),
             ),
             child: ElevatedButton(
@@ -1032,7 +1028,7 @@ class _AddIdeaScreenState extends State<AddIdeaScreen> {
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.transparent,
-                foregroundColor: Colors.black,
+                foregroundColor: AppColors.isDark ? AppColors.black : AppColors.white,
                 shadowColor: Colors.transparent,
                 elevation: 0,
               ),
@@ -1079,7 +1075,7 @@ class _AddIdeaScreenState extends State<AddIdeaScreen> {
           ),
           Container(
             decoration: BoxDecoration(
-              gradient: LinearGradient(colors: AppColors.cat1Gradient),
+              color: AppColors.primary,
               borderRadius: BorderRadius.circular(8),
             ),
             child: ElevatedButton(

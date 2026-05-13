@@ -391,11 +391,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                     width: 32,
                                     height: 32,
                                     decoration: BoxDecoration(
-                                      gradient: LinearGradient(
-                                        colors: AppColors.cat1Gradient,
-                                        begin: Alignment.centerLeft,
-                                        end: Alignment.centerRight,
-                                      ),
+                                      color: AppColors.primary,
                                       shape: BoxShape.circle,
                                       border: Border.all(
                                         color: AppColors.cardBackground,
@@ -404,7 +400,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                     ),
                                     child: const Icon(
                                       Icons.edit,
-                                      color: Colors.black,
+                                      color: AppColors.white,
                                       size: 16,
                                     ),
                                   ),
@@ -480,11 +476,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                       width: double.infinity,
                       height: 50,
                       decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          colors: AppColors.cat1Gradient,
-                          begin: Alignment.centerLeft,
-                          end: Alignment.centerRight,
-                        ),
+                        color: AppColors.primary,
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: ElevatedButton(

@@ -161,11 +161,7 @@ class _LoginScreenState extends State<LoginScreen> {
     return Scaffold(
       body: Container(
         decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [AppColors.background, AppColors.background2],
-          ),
+        color: AppColors.background,
         ),
         child: SafeArea(
           child: Center(
@@ -173,11 +169,7 @@ class _LoginScreenState extends State<LoginScreen> {
               padding: const EdgeInsets.all(10.0),
               child: Container(
                 decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: AppColors.card2Gradient,
-                  ),
+                  color: AppColors.cardBackground,
                   borderRadius: BorderRadius.circular(8),
                   boxShadow: [
                     BoxShadow(
@@ -333,11 +325,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         width: double.infinity,
                         height: 50,
                         decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            colors: AppColors.cat1Gradient,
-                            begin: Alignment.centerLeft,
-                            end: Alignment.centerRight,
-                          ),
+                          color: AppColors.primary,
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: ElevatedButton(
@@ -345,7 +333,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           style: ElevatedButton.styleFrom(
                             backgroundColor: AppColors.transparent,
                             shadowColor: AppColors.transparent,
-                            foregroundColor: AppColors.black,
+                            foregroundColor: AppColors.isDark ? AppColors.black : AppColors.white,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(8),
                             ),
@@ -429,11 +417,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         width: double.infinity,
                         height: 50,
                         decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            colors: AppColors.cta2Gradient,
-                            begin: Alignment.centerLeft,
-                            end: Alignment.centerRight,
-                          ),
+                          color: AppColors.primary,
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Container(
@@ -459,20 +443,14 @@ class _LoginScreenState extends State<LoginScreen> {
                                             ),
                                       ),
                                     )
-                                  : ShaderMask(
-                                      shaderCallback: (bounds) =>
-                                          LinearGradient(
-                                            colors: AppColors.cta2Gradient,
-                                          ).createShader(bounds),
-                                      child: Text(
+                                  : Text(
                                         'Continue as a Guest',
                                         style: AppTextStyles.buttonLarge
                                             .copyWith(
-                                              color: AppColors.white,
+                                              color: AppColors.primary,
                                               fontWeight: FontWeight.bold,
                                             ),
                                       ),
-                                    ),
                             ),
                           ),
                         ),

@@ -79,13 +79,7 @@ class _SplashScreenState extends State<SplashScreen>
         children: [
           // Background Gradient
           Container(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [AppColors.background, AppColors.cardBackground],
-              ),
-            ),
+            color: AppColors.background,
           ),
           // Logo & Branding
           FadeTransition(

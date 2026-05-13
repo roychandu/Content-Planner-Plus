@@ -625,7 +625,7 @@ class _ReuseIdeaScreenState extends State<ReuseIdeaScreen> {
           ),
           Container(
             decoration: BoxDecoration(
-              gradient: LinearGradient(colors: AppColors.cat1Gradient),
+              color: AppColors.primary,
               borderRadius: BorderRadius.circular(8),
             ),
             child: ElevatedButton(

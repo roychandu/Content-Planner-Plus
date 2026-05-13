@@ -93,16 +93,9 @@ class CustomButton extends StatelessWidget {
       child: Ink(
         decoration: BoxDecoration(
           borderRadius: radius,
-          gradient: isPrimary
-              ? LinearGradient(
-                  colors: AppColors.cat1Gradient,
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                )
-              : null,
           color: isPrimary
-              ? null
-              : (backgroundColor ?? AppColors.surface), // Slate 700
+              ? (backgroundColor ?? AppColors.primary)
+              : (backgroundColor ?? AppColors.surface),
           boxShadow: isPrimary ? AppDesignSystem.buttonShadow : null,
         ),
         child: Container(

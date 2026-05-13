@@ -1164,11 +1164,7 @@ class _EditIdeaScreenState extends State<EditIdeaScreen> {
       width: double.infinity,
       height: 64,
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: AppColors.cat1Gradient,
-          begin: Alignment.centerLeft,
-          end: Alignment.centerRight,
-        ),
+        color: AppColors.primary,
         borderRadius: BorderRadius.circular(8),
         boxShadow: [
           BoxShadow(

@@ -664,11 +664,7 @@ class ReusedDetailScreen extends StatelessWidget {
                       width: double.infinity,
                       child: Container(
                         decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            colors: AppColors.cat1Gradient,
-                            begin: Alignment.centerLeft,
-                            end: Alignment.centerRight,
-                          ),
+                        color: AppColors.primary,
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: ElevatedButton(

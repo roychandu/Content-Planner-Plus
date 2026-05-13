@@ -561,28 +561,18 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          begin: Alignment.topRight,
-          end: Alignment.bottomLeft,
-          colors: [
-            AppColors.vibrantPurple,
-            AppColors.vibrantGreen,
-            AppColors.vibrantPink,
-            AppColors.vibrantBlue,
-          ],
-          stops: [0.0742, 0.4484, 0.7976, 1.0],
-        ),
+        color: AppColors.primary,
         borderRadius: BorderRadius.circular(12),
       ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(icon, color: AppColors.black, size: 24),
+          Icon(icon, color: AppColors.white, size: 24),
           const SizedBox(height: 8),
           Text(
             title,
             style: const TextStyle(
-              color: AppColors.black,
+              color: AppColors.white,
               fontSize: 12,
               fontWeight: FontWeight.w400,
             ),
@@ -592,7 +582,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
           Text(
             value.toUpperCase(),
             style: const TextStyle(
-              color: AppColors.black,
+              color: AppColors.white,
               fontWeight: FontWeight.w900,
               fontSize: 16,
               letterSpacing: 0.5,
@@ -709,16 +699,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: const Alignment(-1.0, -0.4),
-            end: const Alignment(1.0, 0.4),
-            colors: [
-              AppColors.vibrantPurple,
-              AppColors.accent2,
-              AppColors.vibrantBlue,
-            ],
-            stops: const [0.0225, 0.5205, 1.0],
-          ),
+          color: AppColors.cardBackground,
           borderRadius: BorderRadius.circular(8),
           border: Border.all(
             color: AppColors.border.withOpacity(AppColors.isDark ? 0.2 : 0.8),

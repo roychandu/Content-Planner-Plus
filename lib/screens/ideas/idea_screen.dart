@@ -83,9 +83,7 @@ class _IdeasHubScreenState extends State<IdeasHubScreen>
                     const SizedBox(height: 24),
                     Container(
                       decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          colors: AppColors.cat1Gradient,
-                        ),
+                        color: AppColors.primary,
                         borderRadius: BorderRadius.circular(24),
                       ),
                       child: ElevatedButton(
@@ -162,16 +160,7 @@ class _IdeasHubScreenState extends State<IdeasHubScreen>
                   labelColor: AppColors.black,
                   unselectedLabelColor: AppColors.textTertiary,
                   indicator: BoxDecoration(
-                    gradient: const LinearGradient(
-                      begin: Alignment.topRight,
-                      end: Alignment.bottomLeft,
-                      colors: [
-                        AppColors.vibrantPurple,
-                        AppColors.vibrantGreen,
-                        AppColors.vibrantPink,
-                        AppColors.vibrantBlue,
-                      ],
-                    ),
+                    color: AppColors.primary,
                     borderRadius: BorderRadius.circular(8),
                     boxShadow: [
                       BoxShadow(
@@ -222,11 +211,7 @@ class _IdeasHubScreenState extends State<IdeasHubScreen>
           floatingActionButton: (!isLoading && hasAnyIdeas)
               ? Container(
                   decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: AppColors.cat1Gradient,
-                      begin: Alignment.centerLeft,
-                      end: Alignment.centerRight,
-                    ),
+                    color: AppColors.primary,
                     shape: BoxShape.circle,
                     boxShadow: [
                       BoxShadow(
@@ -281,11 +266,7 @@ class _IdeasHubScreenState extends State<IdeasHubScreen>
               const SizedBox(height: 24),
               Container(
                 decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: AppColors.cat1Gradient,
-                    begin: Alignment.centerLeft,
-                    end: Alignment.centerRight,
-                  ),
+                  color: AppColors.primary,
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: ElevatedButton(
@@ -579,10 +560,7 @@ class _IdeasHubScreenState extends State<IdeasHubScreen>
                                     icon: isPastSchedule
                                         ? CupertinoIcons.check_mark_circled
                                         : CupertinoIcons.calendar,
-                                    gradient: AppColors.cat2Gradient,
-                                    gradientBorderAndText: false,
-                                    color: null,
-                                    isPrimary: true, // Primary Action
+                                    isPrimary: true,
                                     onTap: () async {
                                       if (isPastSchedule) {
                                         await _ideaService.saveIdea(
@@ -734,96 +712,52 @@ class _IdeasHubScreenState extends State<IdeasHubScreen>
     required String label,
     required IconData icon,
     Color? color,
-    List<Color>? gradient,
-    bool gradientBorderAndText = false,
     required VoidCallback onTap,
     bool isPrimary = false,
   }) {
-    final bool hasGradient = gradient != null;
-    final bool useGradientBorder = hasGradient && gradientBorderAndText;
 
     Widget content = Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Icon(
           icon,
-          color: (useGradientBorder)
-              ? AppColors.textPrimary
-              : ((hasGradient || isPrimary)
-                    ? (AppColors.isDark ? AppColors.black : AppColors.white)
-                    : color),
+          color: isPrimary
+              ? (AppColors.isDark ? AppColors.black : AppColors.white)
+              : color,
           size: 16,
         ),
         const SizedBox(width: 8),
         Text(
           label,
           style: TextStyle(
-            color: (useGradientBorder)
-                ? AppColors.textPrimary
-                : ((hasGradient || isPrimary)
-                      ? (AppColors.isDark ? AppColors.black : AppColors.white)
-                      : color),
-            fontSize: 13,
+            color: isPrimary
+                ? (AppColors.isDark ? AppColors.black : AppColors.white)
+                : color,
+            fontSize: 12,
             fontWeight: FontWeight.bold,
           ),
         ),
       ],
     );
 
-    if (useGradientBorder) {
-      content = ShaderMask(
-        shaderCallback: (bounds) => LinearGradient(
-          colors: gradient,
-          begin: Alignment.centerLeft,
-          end: Alignment.centerRight,
-        ).createShader(Offset.zero & bounds.size),
-        child: content,
-      );
-    }
+
 
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(8),
       child: Container(
-        decoration: useGradientBorder
-            ? BoxDecoration(
-                gradient: LinearGradient(
-                  colors: gradient,
-                  begin: Alignment.centerLeft,
-                  end: Alignment.centerRight,
-                ),
-                borderRadius: BorderRadius.circular(8),
-              )
-            : BoxDecoration(
-                color: hasGradient
-                    ? null
-                    : (isPrimary ? color : color?.withOpacity(0.05)),
-                gradient: hasGradient
-                    ? LinearGradient(
-                        colors: gradient,
-                        begin: Alignment.centerLeft,
-                        end: Alignment.centerRight,
-                      )
-                    : null,
-                borderRadius: BorderRadius.circular(8),
-                border: hasGradient
-                    ? null
-                    : Border.all(
-                        color: isPrimary ? color! : color!.withOpacity(0.3),
-                        width: 1.5,
-                      ),
-              ),
+        decoration: BoxDecoration(
+          color: isPrimary ? color : color?.withOpacity(0.05),
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(
+            color: isPrimary ? color! : color!.withOpacity(0.3),
+            width: 1.5,
+          ),
+        ),
         child: Container(
-          margin: useGradientBorder
-              ? const EdgeInsets.all(1.5)
-              : EdgeInsets.zero,
+          margin: EdgeInsets.zero,
           padding: const EdgeInsets.symmetric(vertical: 10),
-          decoration: useGradientBorder
-              ? BoxDecoration(
-                  color: AppColors.cardBackground.withOpacity(0.9),
-                  borderRadius: BorderRadius.circular(6.5),
-                )
-              : null,
+          decoration: null,
           child: content,
         ),
       ),

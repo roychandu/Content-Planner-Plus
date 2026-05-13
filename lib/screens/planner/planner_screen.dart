@@ -55,11 +55,7 @@ class PlannerScreen extends StatelessWidget {
               ? null
               : Container(
                   decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: AppColors.cat1Gradient,
-                      begin: Alignment.centerLeft,
-                      end: Alignment.centerRight,
-                    ),
+                    color: AppColors.primary,
                     shape: BoxShape.circle,
                     boxShadow: [
                       BoxShadow(
@@ -75,7 +71,7 @@ class PlannerScreen extends StatelessWidget {
                     elevation: 0,
                     highlightElevation: 0,
                     onPressed: () => _showIdeaPickerSheet(context, ideasList),
-                    child: const Icon(Icons.add, color: AppColors.black),
+                    child: const Icon(Icons.add, color: AppColors.white),
                   ),
                 ),
         );
@@ -133,11 +129,7 @@ class PlannerScreen extends StatelessWidget {
             const SizedBox(height: 24),
             Container(
               decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: AppColors.cat1Gradient,
-                  begin: Alignment.centerLeft,
-                  end: Alignment.centerRight,
-                ),
+                color: AppColors.primary,
                 borderRadius: BorderRadius.circular(8),
               ),
               child: ElevatedButton(
@@ -149,9 +141,9 @@ class PlannerScreen extends StatelessWidget {
                     borderRadius: BorderRadius.circular(8),
                   ),
                 ),
-                child: Text(
+                child: const Text(
                   'Pick an idea from Hub',
-                  style: TextStyle(color: AppColors.black),
+                  style: TextStyle(color: AppColors.white),
                 ),
               ),
             ),
@@ -403,27 +395,12 @@ class PlannerScreen extends StatelessWidget {
   Widget _buildPlannedIdeaCard(BuildContext context, Idea idea, int index) {
     // Specific gradients as requested - now used sequentially based on index
     // Desaturated gradients (25% less saturation)
-    final gradients = [
-      LinearGradient(
-        colors: [AppColors.plannerBlue1, AppColors.plannerBlue2],
-        begin: Alignment.topRight,
-        end: Alignment.bottomLeft,
-        stops: [0.0, 0.9535],
-      ),
-      LinearGradient(
-        colors: [AppColors.plannerRed1, AppColors.plannerRed2],
-        begin: Alignment.topRight,
-        end: Alignment.bottomLeft,
-        stops: [0.0732, 0.9567],
-      ),
-      LinearGradient(
-        colors: [AppColors.plannerDarkRed1, AppColors.plannerDarkRed2],
-        begin: Alignment.topRight,
-        end: Alignment.bottomLeft,
-        stops: [0.0327, 0.9808],
-      ),
+    final colors = [
+      AppColors.plannerBlue1,
+      AppColors.plannerRed1,
+      AppColors.plannerDarkRed1,
     ];
-    final gradient = gradients[index % gradients.length];
+    final color = colors[index % colors.length];
 
     final scheduleDate = idea.plannedDetails?.scheduleDate;
     final scheduleTime = idea.plannedDetails?.scheduleTime;
@@ -457,7 +434,7 @@ class PlannerScreen extends StatelessWidget {
           children: [
             // Background Gradient
             Positioned.fill(
-              child: Container(decoration: BoxDecoration(gradient: gradient)),
+              child: Container(decoration: BoxDecoration(color: color)),
             ),
             // Dark Overlay 10%
             Positioned.fill(
