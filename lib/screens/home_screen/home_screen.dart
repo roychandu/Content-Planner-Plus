@@ -42,37 +42,56 @@ class HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     // Ensuring the screen rebuilds when the theme changes
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: _screens[_selectedIndex],
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: _selectedIndex,
-        onTap: onItemTapped,
-        // Using theme defaults defined in AppColors.getLightTheme/getDarkTheme
-        items: const [
-          BottomNavigationBarItem(
-            icon: Icon(CupertinoIcons.house_fill),
-            label: 'Home',
+      bottomNavigationBar: Theme(
+        data: Theme.of(context).copyWith(
+          splashColor: Colors.transparent,
+          highlightColor: Colors.transparent,
+          hoverColor: Colors.transparent,
+        ),
+        child: BottomNavigationBar(
+          currentIndex: _selectedIndex,
+          onTap: onItemTapped,
+          selectedItemColor: AppColors.primary,
+          unselectedItemColor: AppColors.textTertiary,
+          selectedFontSize: 12,
+          unselectedFontSize: 12,
+          type: BottomNavigationBarType.fixed,
+          backgroundColor: AppColors.background,
+          elevation: 0,
+          selectedIconTheme: IconThemeData(
+            size: 28,
+            color: AppColors.primary,
           ),
-          BottomNavigationBarItem(
-            icon: Icon(CupertinoIcons.lightbulb_fill),
-            label: 'Ideas',
+          unselectedIconTheme: IconThemeData(
+            size: 24,
+            color: AppColors.textTertiary,
           ),
-          BottomNavigationBarItem(
-            icon: Icon(CupertinoIcons.calendar),
-            label: 'Planner',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(CupertinoIcons.graph_square_fill),
-            label: 'Analytics',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(CupertinoIcons.person_fill),
-            label: 'Profile',
-          ),
-        ],
+          items: const [
+            BottomNavigationBarItem(
+              icon: Icon(CupertinoIcons.house_fill),
+              label: 'Home',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(CupertinoIcons.lightbulb_fill),
+              label: 'Ideas',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(CupertinoIcons.calendar),
+              label: 'Planner',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(CupertinoIcons.graph_square_fill),
+              label: 'Analytics',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(CupertinoIcons.person_fill),
+              label: 'Profile',
+            ),
+          ],
+        ),
       ),
     );
   }

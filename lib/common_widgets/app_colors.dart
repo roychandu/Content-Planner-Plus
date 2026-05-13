@@ -112,11 +112,19 @@ class AppColors {
         onSecondary: white,
         onSurface: lightTextPrimary,
       ),
-      bottomNavigationBarTheme: const BottomNavigationBarThemeData(
+      bottomNavigationBarTheme: BottomNavigationBarThemeData(
         backgroundColor: lightBackground,
-        selectedItemColor: lightPrimary,
+        selectedItemColor: lightAccent,
         unselectedItemColor: lightTextTertiary,
         type: BottomNavigationBarType.fixed,
+        elevation: 0,
+      ),
+      navigationBarTheme: NavigationBarThemeData(
+        indicatorColor: Colors.transparent,
+        backgroundColor: lightBackground,
+        labelTextStyle: WidgetStateProperty.all(
+          const TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
+        ),
       ),
       appBarTheme: const AppBarTheme(
         backgroundColor: lightBackground,
@@ -148,11 +156,19 @@ class AppColors {
         onSecondary: white,
         onSurface: darkTextPrimary,
       ),
-      bottomNavigationBarTheme: const BottomNavigationBarThemeData(
+      bottomNavigationBarTheme: BottomNavigationBarThemeData(
         backgroundColor: darkBackground,
-        selectedItemColor: darkPrimary,
+        selectedItemColor: darkAccent,
         unselectedItemColor: darkTextTertiary,
         type: BottomNavigationBarType.fixed,
+        elevation: 0,
+      ),
+      navigationBarTheme: NavigationBarThemeData(
+        indicatorColor: Colors.transparent,
+        backgroundColor: darkBackground,
+        labelTextStyle: WidgetStateProperty.all(
+          const TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
+        ),
       ),
       appBarTheme: const AppBarTheme(
         backgroundColor: darkBackground,
