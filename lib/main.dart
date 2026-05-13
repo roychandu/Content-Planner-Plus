@@ -17,10 +17,7 @@ import 'package:provider/provider.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart' as riverpod;
 import 'package:content_planner_plus/services/notification_service.dart';
-
-setPortait() {
-  SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
-}
+import 'package:content_planner_plus/splashscreen.dart';
 
 // Helper function to ensure fullscreen mode is maintained
 void ensureFullScreen() {
@@ -44,7 +41,6 @@ void main() async {
 
   await NotificationService.init();
 
-  setPortait();
   runApp(const MyApp());
 }
 
@@ -71,7 +67,7 @@ class MyApp extends StatelessWidget {
             useMaterial3: true,
           ),
           navigatorKey: appNavigatorKey,
-          home: const AppFlowWrapper(),
+          home: const SplashScreen(),
           routes: {
             '/intro': (context) => const OnboardScreen(),
             '/login': (context) => const LoginScreen(),
@@ -83,53 +79,3 @@ class MyApp extends StatelessWidget {
   }
 }
 
-class AppFlowWrapper extends StatefulWidget {
-  const AppFlowWrapper({super.key});
-
-  @override
-  State<AppFlowWrapper> createState() => _AppFlowWrapperState();
-}
-
-class _AppFlowWrapperState extends State<AppFlowWrapper> {
-  final AppFlowService _appFlowService = AppFlowService();
-  final AuthService _authService = AuthService();
-
-  @override
-  Widget build(BuildContext context) {
-    return StreamBuilder(
-      stream: _authService.authStateChanges,
-      builder: (context, snapshot) {
-        if (snapshot.connectionState == ConnectionState.waiting) {
-          return const Scaffold(
-            body: Center(child: CircularProgressIndicator()),
-          );
-        }
-
-        // If user authentication state changes, determine the appropriate screen
-        if (snapshot.hasData && snapshot.data != null) {
-          // User is logged in - always go to home screen
-          // Business setup will be checked when user tries to create an invoice
-          return const HomeScreen();
-        } else {
-          // User is not logged in - check if they've seen intro
-          return FutureBuilder<bool>(
-            future: _appFlowService.hasSeenIntro(),
-            builder: (context, introSnapshot) {
-              if (introSnapshot.connectionState == ConnectionState.waiting) {
-                return const Scaffold(
-                  body: Center(child: CircularProgressIndicator()),
-                );
-              }
-
-              if (introSnapshot.data == true) {
-                return const LoginScreen();
-              } else {
-                return const OnboardScreen();
-              }
-            },
-          );
-        }
-      },
-    );
-  }
-}

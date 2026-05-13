@@ -8,11 +8,16 @@ class AppFlowService {
   factory AppFlowService() => _instance;
   AppFlowService._internal();
 
+  bool _isFirstLaunch = false;
+
+  bool get isFirstLaunch => _isFirstLaunch;
+
   // Check if user has seen intro screen
   Future<bool> hasSeenIntro() async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      return prefs.getBool('has_seen_intro') ?? false;
+      _isFirstLaunch = !(prefs.getBool('has_seen_intro') ?? false);
+      return !_isFirstLaunch;
     } catch (e) {
       return false;
     }
