@@ -38,10 +38,7 @@ class PlannerScreen extends StatelessWidget {
             ),
             actions: [
               IconButton(
-                icon: const Icon(
-                  Icons.calendar_month,
-                  color: AppColors.primary,
-                ),
+                icon: Icon(Icons.calendar_month, color: AppColors.primary),
                 onPressed: () {
                   Navigator.push(
                     context,
@@ -59,7 +56,7 @@ class PlannerScreen extends StatelessWidget {
               ? null
               : Container(
                   decoration: BoxDecoration(
-                    gradient: const LinearGradient(
+                    gradient: LinearGradient(
                       colors: AppColors.cat1Gradient,
                       begin: Alignment.centerLeft,
                       end: Alignment.centerRight,
@@ -137,7 +134,7 @@ class PlannerScreen extends StatelessWidget {
             const SizedBox(height: 24),
             Container(
               decoration: BoxDecoration(
-                gradient: const LinearGradient(
+                gradient: LinearGradient(
                   colors: AppColors.cat1Gradient,
                   begin: Alignment.centerLeft,
                   end: Alignment.centerRight,
@@ -288,9 +285,7 @@ class PlannerScreen extends StatelessWidget {
                         return ListTile(
                           title: Text(
                             idea.title.isNotEmpty ? idea.title : idea.text,
-                            style: const TextStyle(
-                              color: AppColors.textPrimary,
-                            ),
+                            style: TextStyle(color: AppColors.textPrimary),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -330,7 +325,7 @@ class PlannerScreen extends StatelessWidget {
                               const SizedBox(width: 8),
                               Text(
                                 idea.platform ?? 'No Platform',
-                                style: const TextStyle(
+                                style: TextStyle(
                                   color: AppColors.textTertiary,
                                   fontSize: 12,
                                 ),
@@ -410,19 +405,19 @@ class PlannerScreen extends StatelessWidget {
     // Specific gradients as requested - now used sequentially based on index
     // Desaturated gradients (25% less saturation)
     final gradients = [
-      const LinearGradient(
+      LinearGradient(
         colors: [AppColors.plannerBlue1, AppColors.plannerBlue2],
         begin: Alignment.topRight,
         end: Alignment.bottomLeft,
         stops: [0.0, 0.9535],
       ),
-      const LinearGradient(
+      LinearGradient(
         colors: [AppColors.plannerRed1, AppColors.plannerRed2],
         begin: Alignment.topRight,
         end: Alignment.bottomLeft,
         stops: [0.0732, 0.9567],
       ),
-      const LinearGradient(
+      LinearGradient(
         colors: [AppColors.plannerDarkRed1, AppColors.plannerDarkRed2],
         begin: Alignment.topRight,
         end: Alignment.bottomLeft,
@@ -611,7 +606,7 @@ class PlannerScreen extends StatelessWidget {
   Widget _buildPlaceholderHeader() {
     return Container(
       color: AppColors.black.withOpacity(0.26),
-      child: const Icon(CupertinoIcons.photo, color: AppColors.divider, size: 40),
+      child: Icon(CupertinoIcons.photo, color: AppColors.divider, size: 40),
     );
   }
 }

@@ -187,7 +187,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
                       width: double.infinity,
                       height: 60,
                       decoration: BoxDecoration(
-                        gradient: const LinearGradient(
+                        gradient: LinearGradient(
                           colors: AppColors.cat1Gradient,
                           begin: Alignment.centerLeft,
                           end: Alignment.centerRight,
@@ -381,7 +381,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
           actions: [
             Container(
               decoration: BoxDecoration(
-                gradient: const LinearGradient(
+                gradient: LinearGradient(
                   colors: AppColors.cat1Gradient,
                   begin: Alignment.centerLeft,
                   end: Alignment.centerRight,

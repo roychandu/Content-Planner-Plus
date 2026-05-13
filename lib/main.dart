@@ -2,6 +2,7 @@
 
 import 'package:content_planner_plus/common_widgets/app_colors.dart';
 import 'package:content_planner_plus/provider/purchase_provider.dart';
+import 'package:content_planner_plus/provider/theme_provider.dart';
 import 'package:content_planner_plus/screens/auth_screen/login_screen.dart';
 import 'package:content_planner_plus/screens/home_screen/home_screen.dart';
 import 'package:content_planner_plus/screens/onboard_screen/onboard_screen.dart';
@@ -58,20 +59,26 @@ class MyApp extends StatelessWidget {
             lazy: false,
             create: (_) => InAppPurchaseProvider(),
           ),
-        ],
-        child: GetMaterialApp(
-          debugShowCheckedModeBanner: false,
-          title: 'Content Planner+',
-          theme: ThemeData(
-            colorScheme: ColorScheme.fromSeed(seedColor: AppColors.primary),
-            useMaterial3: true,
+          ChangeNotifierProvider(
+            create: (_) => ThemeProvider(),
           ),
-          navigatorKey: appNavigatorKey,
-          home: const SplashScreen(),
-          routes: {
-            '/intro': (context) => const OnboardScreen(),
-            '/login': (context) => const LoginScreen(),
-            '/home': (context) => const HomeScreen(),
+        ],
+        child: Consumer<ThemeProvider>(
+          builder: (context, themeProvider, child) {
+            return GetMaterialApp(
+              debugShowCheckedModeBanner: false,
+              title: 'Content Planner+',
+              themeMode: themeProvider.themeMode,
+              theme: AppColors.getLightTheme(),
+              darkTheme: AppColors.getDarkTheme(),
+              navigatorKey: appNavigatorKey,
+              home: const SplashScreen(),
+              routes: {
+                '/intro': (context) => const OnboardScreen(),
+                '/login': (context) => const LoginScreen(),
+                '/home': (context) => const HomeScreen(),
+              },
+            );
           },
         ),
       ),

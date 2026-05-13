@@ -162,7 +162,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
@@ -208,7 +208,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     padding: const EdgeInsets.all(10.0),
                     child: Container(
                       decoration: BoxDecoration(
-                        gradient: const LinearGradient(
+                        gradient: LinearGradient(
                           begin: Alignment.topLeft,
                           end: Alignment.bottomRight,
                           colors: AppColors.card2Gradient,
@@ -259,11 +259,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                     keyboardType: TextInputType.name,
                                     decoration: InputDecoration(
                                       hintText: 'Full Name',
-                                      hintStyle: const TextStyle(
+                                      hintStyle: TextStyle(
                                         color: AppColors.textTertiary,
                                         fontSize: 16,
                                       ),
-                                      prefixIcon: const Icon(
+                                      prefixIcon: Icon(
                                         Icons.person_outline,
                                         color: AppColors.textTertiary,
                                       ),
@@ -271,14 +271,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                       fillColor: AppColors.textFieldBackground,
                                       enabledBorder: OutlineInputBorder(
                                         borderRadius: BorderRadius.circular(8),
-                                        borderSide: const BorderSide(
+                                        borderSide: BorderSide(
                                           color: AppColors.border,
                                           width: 1.5,
                                         ),
                                       ),
                                       focusedBorder: OutlineInputBorder(
                                         borderRadius: BorderRadius.circular(8),
-                                        borderSide: const BorderSide(
+                                        borderSide: BorderSide(
                                           color: AppColors.primary,
                                           width: 2,
                                         ),
@@ -321,11 +321,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                     keyboardType: TextInputType.emailAddress,
                                     decoration: InputDecoration(
                                       hintText: 'Email',
-                                      hintStyle: const TextStyle(
+                                      hintStyle: TextStyle(
                                         color: AppColors.textTertiary,
                                         fontSize: 16,
                                       ),
-                                      prefixIcon: const Icon(
+                                      prefixIcon: Icon(
                                         Icons.email_outlined,
                                         color: AppColors.textTertiary,
                                       ),
@@ -333,14 +333,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                       fillColor: AppColors.textFieldBackground,
                                       enabledBorder: OutlineInputBorder(
                                         borderRadius: BorderRadius.circular(8),
-                                        borderSide: const BorderSide(
+                                        borderSide: BorderSide(
                                           color: AppColors.border,
                                           width: 1.5,
                                         ),
                                       ),
                                       focusedBorder: OutlineInputBorder(
                                         borderRadius: BorderRadius.circular(8),
-                                        borderSide: const BorderSide(
+                                        borderSide: BorderSide(
                                           color: AppColors.primary,
                                           width: 2,
                                         ),
@@ -383,11 +383,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                     obscureText: !_isPasswordVisible,
                                     decoration: InputDecoration(
                                       hintText: 'Password',
-                                      hintStyle: const TextStyle(
+                                      hintStyle: TextStyle(
                                         color: AppColors.textTertiary,
                                         fontSize: 16,
                                       ),
-                                      prefixIcon: const Icon(
+                                      prefixIcon: Icon(
                                         Icons.lock_outline,
                                         color: AppColors.textTertiary,
                                       ),
@@ -404,14 +404,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                       fillColor: AppColors.textFieldBackground,
                                       enabledBorder: OutlineInputBorder(
                                         borderRadius: BorderRadius.circular(8),
-                                        borderSide: const BorderSide(
+                                        borderSide: BorderSide(
                                           color: AppColors.border,
                                           width: 1.5,
                                         ),
                                       ),
                                       focusedBorder: OutlineInputBorder(
                                         borderRadius: BorderRadius.circular(8),
-                                        borderSide: const BorderSide(
+                                        borderSide: BorderSide(
                                           color: AppColors.primary,
                                           width: 2,
                                         ),
@@ -454,11 +454,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                     obscureText: !_isConfirmPasswordVisible,
                                     decoration: InputDecoration(
                                       hintText: 'Confirm Password',
-                                      hintStyle: const TextStyle(
+                                      hintStyle: TextStyle(
                                         color: AppColors.textTertiary,
                                         fontSize: 16,
                                       ),
-                                      prefixIcon: const Icon(
+                                      prefixIcon: Icon(
                                         Icons.lock_outline,
                                         color: AppColors.textTertiary,
                                       ),
@@ -476,14 +476,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                       fillColor: AppColors.textFieldBackground,
                                       enabledBorder: OutlineInputBorder(
                                         borderRadius: BorderRadius.circular(8),
-                                        borderSide: const BorderSide(
+                                        borderSide: BorderSide(
                                           color: AppColors.border,
                                           width: 1.5,
                                         ),
                                       ),
                                       focusedBorder: OutlineInputBorder(
                                         borderRadius: BorderRadius.circular(8),
-                                        borderSide: const BorderSide(
+                                        borderSide: BorderSide(
                                           color: AppColors.primary,
                                           width: 2,
                                         ),
@@ -509,7 +509,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               width: double.infinity,
                               height: 50,
                               decoration: BoxDecoration(
-                                gradient: const LinearGradient(
+                                gradient: LinearGradient(
                                   colors: AppColors.cat1Gradient,
                                   begin: Alignment.centerLeft,
                                   end: Alignment.centerRight,
@@ -604,7 +604,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                   ),
                                 ),
                                 icon: _isAppleLoading
-                                    ? const SizedBox(
+                                    ? SizedBox(
                                         height: 20,
                                         width: 20,
                                         child: CircularProgressIndicator(
@@ -615,7 +615,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                               ),
                                         ),
                                       )
-                                    : const Icon(
+                                    : Icon(
                                         Icons.apple,
                                         size: 24,
                                         color: AppColors.appleButtonTextColor,

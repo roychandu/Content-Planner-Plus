@@ -87,7 +87,7 @@ class PlaceholderScreen extends StatelessWidget {
     return Center(
       child: Text(
         title,
-        style: const TextStyle(color: AppColors.textPrimary, fontSize: 24),
+        style: TextStyle(color: AppColors.textPrimary, fontSize: 24),
       ),
     );
   }

@@ -88,7 +88,7 @@ class AppDesignSystem {
     ),
     focusedBorder: OutlineInputBorder(
       borderRadius: BorderRadius.circular(radiusInput),
-      borderSide: const BorderSide(color: AppColors.primary, width: 2),
+      borderSide: BorderSide(color: AppColors.primary, width: 2),
     ),
     contentPadding: const EdgeInsets.symmetric(
       horizontal: spacingMd, // 16px

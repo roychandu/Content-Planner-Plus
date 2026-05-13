@@ -104,7 +104,7 @@ class _ReuseIdeaScreenState extends State<ReuseIdeaScreen> {
       appBar: AppBar(
         backgroundColor: AppColors.background,
         elevation: 0,
-        iconTheme: const IconThemeData(color: AppColors.textPrimary),
+        iconTheme: IconThemeData(color: AppColors.textPrimary),
         title: Text(
           'Reuse Idea',
           style: AppTextStyles.h4.copyWith(color: AppColors.textPrimary),
@@ -120,7 +120,7 @@ class _ReuseIdeaScreenState extends State<ReuseIdeaScreen> {
             padding: const EdgeInsets.only(right: 8.0),
             child: TextButton(
               onPressed: _saveReusedIdea,
-              child: const Text(
+              child: Text(
                 'Save',
                 style: TextStyle(
                   color: AppColors.primary,
@@ -146,7 +146,7 @@ class _ReuseIdeaScreenState extends State<ReuseIdeaScreen> {
               ),
               child: Row(
                 children: [
-                  const Icon(
+                  Icon(
                     CupertinoIcons.info_circle_fill,
                     color: AppColors.primary,
                     size: 20,
@@ -198,7 +198,7 @@ class _ReuseIdeaScreenState extends State<ReuseIdeaScreen> {
                 ),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8),
-                  borderSide: const BorderSide(color: AppColors.border),
+                  borderSide: BorderSide(color: AppColors.border),
                 ),
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8),
@@ -208,7 +208,7 @@ class _ReuseIdeaScreenState extends State<ReuseIdeaScreen> {
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8),
-                  borderSide: const BorderSide(color: AppColors.primary),
+                  borderSide: BorderSide(color: AppColors.primary),
                 ),
                 filled: true,
                 fillColor: AppColors.cardBackground.withOpacity(0.5),
@@ -237,7 +237,7 @@ class _ReuseIdeaScreenState extends State<ReuseIdeaScreen> {
                 ),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8),
-                  borderSide: const BorderSide(color: AppColors.border),
+                  borderSide: BorderSide(color: AppColors.border),
                 ),
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8),
@@ -247,7 +247,7 @@ class _ReuseIdeaScreenState extends State<ReuseIdeaScreen> {
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8),
-                  borderSide: const BorderSide(color: AppColors.primary),
+                  borderSide: BorderSide(color: AppColors.primary),
                 ),
                 filled: true,
                 fillColor: AppColors.cardBackground.withOpacity(0.5),
@@ -406,11 +406,7 @@ class _ReuseIdeaScreenState extends State<ReuseIdeaScreen> {
                       borderRadius: BorderRadius.circular(8),
                       border: Border.all(color: AppColors.border),
                     ),
-                    child: const Icon(
-                      Icons.add,
-                      size: 18,
-                      color: AppColors.primary,
-                    ),
+                    child: Icon(Icons.add, size: 18, color: AppColors.primary),
                   ),
                 ),
               ],
@@ -437,7 +433,7 @@ class _ReuseIdeaScreenState extends State<ReuseIdeaScreen> {
                   },
                   child: Row(
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.add_circle_outline,
                         size: 16,
                         color: AppColors.primary,
@@ -586,11 +582,11 @@ class _ReuseIdeaScreenState extends State<ReuseIdeaScreen> {
   Widget _buildAddChip(VoidCallback onTap) {
     return ActionChip(
       onPressed: onTap,
-      label: const Icon(Icons.add, size: 20, color: AppColors.primary),
+      label: Icon(Icons.add, size: 20, color: AppColors.primary),
       backgroundColor: AppColors.cardBackground,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(8),
-        side: const BorderSide(color: AppColors.border),
+        side: BorderSide(color: AppColors.border),
       ),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
     );
@@ -603,15 +599,12 @@ class _ReuseIdeaScreenState extends State<ReuseIdeaScreen> {
       builder: (context) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         backgroundColor: AppColors.cardBackground,
-        title: Text(
-          title,
-          style: const TextStyle(color: AppColors.textPrimary),
-        ),
+        title: Text(title, style: TextStyle(color: AppColors.textPrimary)),
         content: TextField(
           controller: controller,
           autofocus: true,
-          style: const TextStyle(color: AppColors.textPrimary),
-          decoration: const InputDecoration(
+          style: TextStyle(color: AppColors.textPrimary),
+          decoration: InputDecoration(
             hintText: 'Enter name',
             hintStyle: TextStyle(color: AppColors.textTertiary),
             enabledBorder: UnderlineInputBorder(
@@ -625,14 +618,14 @@ class _ReuseIdeaScreenState extends State<ReuseIdeaScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text(
+            child: Text(
               'Cancel',
               style: TextStyle(color: AppColors.textTertiary),
             ),
           ),
           Container(
             decoration: BoxDecoration(
-              gradient: const LinearGradient(colors: AppColors.cat1Gradient),
+              gradient: LinearGradient(colors: AppColors.cat1Gradient),
               borderRadius: BorderRadius.circular(8),
             ),
             child: ElevatedButton(

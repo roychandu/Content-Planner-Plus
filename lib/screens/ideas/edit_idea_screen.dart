@@ -207,7 +207,7 @@ class _EditIdeaScreenState extends State<EditIdeaScreen> {
       context: context,
       backgroundColor: AppColors.transparent,
       builder: (context) => Container(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           color: AppColors.cardBackground,
           borderRadius: BorderRadius.only(
             topLeft: Radius.circular(20),
@@ -311,7 +311,7 @@ class _EditIdeaScreenState extends State<EditIdeaScreen> {
         backgroundColor: AppColors.transparent,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(
+          icon: Icon(
             Icons.arrow_back_ios_new_rounded,
             color: AppColors.textPrimary,
           ),
@@ -453,7 +453,7 @@ class _EditIdeaScreenState extends State<EditIdeaScreen> {
               border: InputBorder.none,
             ),
           ),
-          const Divider(color: AppColors.border, height: 32),
+          Divider(color: AppColors.border, height: 32),
           Stack(
             alignment: Alignment.bottomRight,
             children: [
@@ -671,7 +671,7 @@ class _EditIdeaScreenState extends State<EditIdeaScreen> {
                         color: AppColors.surface.withOpacity(0.5),
                         borderRadius: BorderRadius.circular(8),
                       ),
-                      child: const Icon(
+                      child: Icon(
                         CupertinoIcons.photo_fill_on_rectangle_fill,
                         color: AppColors.textTertiary,
                         size: 24,
@@ -723,8 +723,8 @@ class _EditIdeaScreenState extends State<EditIdeaScreen> {
           mainAxisSize: MainAxisSize.min,
           children: [
             if (!isRemovable)
-              const Icon(Icons.add, size: 16, color: AppColors.textTertiary),
-            if (!isRemovable) const SizedBox(width: 8),
+              Icon(Icons.add, size: 16, color: AppColors.textTertiary),
+            if (!isRemovable) SizedBox(width: 8),
             Text(
               label,
               style: TextStyle(
@@ -735,9 +735,9 @@ class _EditIdeaScreenState extends State<EditIdeaScreen> {
                 fontWeight: FontWeight.w500,
               ),
             ),
-            if (isRemovable) const SizedBox(width: 8),
+            if (isRemovable) SizedBox(width: 8),
             if (isRemovable)
-              const Icon(Icons.close, size: 14, color: AppColors.textTertiary),
+              Icon(Icons.close, size: 14, color: AppColors.textTertiary),
           ],
         ),
       ),
@@ -757,8 +757,8 @@ class _EditIdeaScreenState extends State<EditIdeaScreen> {
         content: TextField(
           controller: controller,
           autofocus: true,
-          style: const TextStyle(color: AppColors.textPrimary),
-          decoration: const InputDecoration(
+          style: TextStyle(color: AppColors.textPrimary),
+          decoration: InputDecoration(
             hintText: 'Tag name',
             hintStyle: TextStyle(color: AppColors.textTertiary),
           ),
@@ -766,7 +766,7 @@ class _EditIdeaScreenState extends State<EditIdeaScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text(
+            child: Text(
               'Cancel',
               style: TextStyle(color: AppColors.textTertiary),
             ),
@@ -778,10 +778,7 @@ class _EditIdeaScreenState extends State<EditIdeaScreen> {
               }
               Navigator.pop(context);
             },
-            child: const Text(
-              'Add',
-              style: TextStyle(color: AppColors.primary),
-            ),
+            child: Text('Add', style: TextStyle(color: AppColors.primary)),
           ),
         ],
       ),
@@ -801,7 +798,7 @@ class _EditIdeaScreenState extends State<EditIdeaScreen> {
         _buildSectionHeader(label),
         const SizedBox(height: 12),
         Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+          padding: EdgeInsets.symmetric(horizontal: 16, vertical: 4),
           decoration: BoxDecoration(
             color: AppColors.cardBackground,
             borderRadius: BorderRadius.circular(8),
@@ -812,11 +809,11 @@ class _EditIdeaScreenState extends State<EditIdeaScreen> {
               value: value,
               isExpanded: true,
               dropdownColor: AppColors.cardBackground,
-              icon: const Icon(
+              icon: Icon(
                 Icons.keyboard_arrow_down,
                 color: AppColors.textTertiary,
               ),
-              style: const TextStyle(
+              style: TextStyle(
                 color: AppColors.textPrimary,
                 fontWeight: FontWeight.bold,
               ),
@@ -826,7 +823,7 @@ class _EditIdeaScreenState extends State<EditIdeaScreen> {
                   DropdownMenuItem(
                     value: '__add_custom__',
                     child: Row(
-                      children: const [
+                      children: [
                         Icon(Icons.add, size: 16, color: AppColors.primary),
                         SizedBox(width: 8),
                         Text(
@@ -869,8 +866,8 @@ class _EditIdeaScreenState extends State<EditIdeaScreen> {
           controller: controller,
           autofocus: true,
           keyboardType: keyboardType,
-          style: const TextStyle(color: AppColors.textPrimary),
-          decoration: const InputDecoration(
+          style: TextStyle(color: AppColors.textPrimary),
+          decoration: InputDecoration(
             hintText: 'Enter value',
             hintStyle: TextStyle(color: AppColors.textTertiary),
           ),
@@ -878,7 +875,7 @@ class _EditIdeaScreenState extends State<EditIdeaScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text(
+            child: Text(
               'Cancel',
               style: TextStyle(color: AppColors.textTertiary),
             ),
@@ -890,10 +887,7 @@ class _EditIdeaScreenState extends State<EditIdeaScreen> {
               }
               Navigator.pop(context);
             },
-            child: const Text(
-              'Add',
-              style: TextStyle(color: AppColors.primary),
-            ),
+            child: Text('Add', style: TextStyle(color: AppColors.primary)),
           ),
         ],
       ),
@@ -967,7 +961,7 @@ class _EditIdeaScreenState extends State<EditIdeaScreen> {
                       color: AppColors.surface,
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.add,
                       size: 16,
                       color: AppColors.textTertiary,
@@ -1002,8 +996,8 @@ class _EditIdeaScreenState extends State<EditIdeaScreen> {
         content: TextField(
           controller: controller,
           autofocus: true,
-          style: const TextStyle(color: AppColors.textPrimary),
-          decoration: const InputDecoration(
+          style: TextStyle(color: AppColors.textPrimary),
+          decoration: InputDecoration(
             hintText: 'Task description',
             hintStyle: TextStyle(color: AppColors.textTertiary),
           ),
@@ -1011,7 +1005,7 @@ class _EditIdeaScreenState extends State<EditIdeaScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text(
+            child: Text(
               'Cancel',
               style: TextStyle(color: AppColors.textTertiary),
             ),
@@ -1027,10 +1021,7 @@ class _EditIdeaScreenState extends State<EditIdeaScreen> {
               }
               Navigator.pop(context);
             },
-            child: const Text(
-              'Add',
-              style: TextStyle(color: AppColors.primary),
-            ),
+            child: Text('Add', style: TextStyle(color: AppColors.primary)),
           ),
         ],
       ),
@@ -1163,7 +1154,7 @@ class _EditIdeaScreenState extends State<EditIdeaScreen> {
       width: double.infinity,
       height: 64,
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           colors: AppColors.cat1Gradient,
           begin: Alignment.centerLeft,
           end: Alignment.centerRight,

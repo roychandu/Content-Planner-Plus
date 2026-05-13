@@ -94,7 +94,7 @@ class CustomButton extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: radius,
           gradient: isPrimary
-              ? const LinearGradient(
+              ? LinearGradient(
                   colors: AppColors.cat1Gradient,
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,

@@ -124,7 +124,7 @@ class CustomTextField extends StatelessWidget {
                 borderRadius: BorderRadius.circular(
                   AppDesignSystem.radiusInput,
                 ),
-                borderSide: const BorderSide(
+                borderSide: BorderSide(
                   color: AppColors.primary, // Blue border with glow effect
                   width: 2,
                 ),

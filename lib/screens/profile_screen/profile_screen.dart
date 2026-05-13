@@ -11,7 +11,7 @@ import '../../services/auth_service.dart';
 import '../../services/storage_service.dart';
 import '../../common_widgets/app_colors.dart';
 import '../../common_widgets/app_text_styles.dart';
-import '../../services/auth_service.dart';
+import '../../provider/theme_provider.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -79,7 +79,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         context: context,
         builder: (context) => AlertDialog(
           backgroundColor: AppColors.cardBackground,
-          surfaceTintColor: AppColors.transparent,
+          surfaceTintColor: Colors.transparent,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
           ),
@@ -91,7 +91,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   color: AppColors.primary.withOpacity(0.1),
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.workspace_premium,
                   color: AppColors.primary,
                   size: 32,
@@ -121,7 +121,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 Container(
                   width: double.infinity,
                   decoration: BoxDecoration(
-                    gradient: const LinearGradient(
+                    gradient: LinearGradient(
                       colors: AppColors.cat1Gradient,
                       begin: Alignment.centerLeft,
                       end: Alignment.centerRight,
@@ -139,9 +139,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       );
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.transparent,
-                      foregroundColor: AppColors.white,
-                      shadowColor: AppColors.transparent,
+                      backgroundColor: Colors.transparent,
+                      foregroundColor: Colors.white,
+                      shadowColor: Colors.transparent,
                       elevation: 0,
                       padding: const EdgeInsets.symmetric(vertical: 12),
                       shape: RoundedRectangleBorder(
@@ -255,9 +255,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ),
       ),
       body: _isLoading
-          ? const Center(
-              child: CircularProgressIndicator(color: AppColors.primary),
-            )
+          ? Center(child: CircularProgressIndicator(color: AppColors.primary))
           : SingleChildScrollView(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 24),
               child: Column(
@@ -276,6 +274,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       ).then((_) => _loadUserData());
                     },
                   ),
+                  _buildThemeToggle(),
                   _buildActionButton(
                     'Premium Features',
                     icon: Icons.workspace_premium_outlined,
@@ -313,7 +312,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-
   Widget _buildProfileHeader() {
     return Container(
       width: double.infinity,
@@ -338,7 +336,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ? NetworkImage(_profileImage!)
                 : null,
             child: _profileImage == null
-                ? const Icon(Icons.person, size: 50, color: AppColors.primary)
+                ? Icon(Icons.person, size: 50, color: AppColors.primary)
                 : null,
           ),
           const SizedBox(height: 16),
@@ -427,7 +425,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   borderRadius: BorderRadius.circular(4),
                   border: Border.all(color: AppColors.primary.withOpacity(0.3)),
                 ),
-                child: const Text(
+                child: Text(
                   'PRO',
                   style: TextStyle(
                     color: AppColors.primary,
@@ -439,7 +437,34 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ],
         ),
         trailing: const Icon(Icons.chevron_right, size: 20),
-        onTap: onTap,
+      ),
+    );
+  }
+
+  Widget _buildThemeToggle() {
+    final themeProvider = Provider.of<ThemeProvider>(context);
+    return Card(
+      color: AppColors.cardBackground,
+      margin: const EdgeInsets.only(bottom: 12),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+      child: ListTile(
+        leading: Icon(
+          themeProvider.isDarkMode ? Icons.dark_mode : Icons.light_mode,
+          color: themeProvider.isDarkMode
+              ? AppColors.darkPrimary
+              : AppColors.lightPrimary,
+        ),
+        title: const Text(
+          'Dark Mode',
+          style: TextStyle(fontWeight: FontWeight.w500),
+        ),
+        trailing: Switch.adaptive(
+          value: themeProvider.isDarkMode,
+          activeColor: AppColors.primary,
+          onChanged: (value) {
+            themeProvider.toggleTheme(value);
+          },
+        ),
       ),
     );
   }

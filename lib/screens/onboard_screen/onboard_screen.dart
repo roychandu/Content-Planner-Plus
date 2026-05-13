@@ -148,7 +148,7 @@ class _OnboardScreenState extends State<OnboardScreen> {
                   width: double.infinity,
                   height: 60,
                   decoration: BoxDecoration(
-                    gradient: const LinearGradient(
+                    gradient: LinearGradient(
                       colors: AppColors.cat1Gradient,
                       begin: Alignment.centerLeft,
                       end: Alignment.centerRight,

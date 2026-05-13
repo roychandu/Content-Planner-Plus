@@ -158,7 +158,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         context: context,
         backgroundColor: AppColors.transparent,
         builder: (context) => Container(
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             color: AppColors.cardBackground,
             borderRadius: BorderRadius.only(
               topLeft: Radius.circular(20),
@@ -179,7 +179,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 ),
               ),
               const SizedBox(height: 20),
-              const Text(
+              Text(
                 'Select Image Source',
                 style: TextStyle(
                   fontSize: 18,
@@ -254,7 +254,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       }
 
       // Update social info
-      await _storageService.setSocialHandle(_socialHandleController.text.trim());
+      await _storageService.setSocialHandle(
+        _socialHandleController.text.trim(),
+      );
       await _storageService.setCreatorBio(_bioController.text.trim());
 
       if (mounted) {
@@ -297,10 +299,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         elevation: 0,
         leading: IconButton(
           onPressed: () => Navigator.pop(context),
-          icon: const Icon(
-            Icons.arrow_back_ios_new,
-            color: AppColors.textPrimary,
-          ),
+          icon: Icon(Icons.arrow_back_ios_new, color: AppColors.textPrimary),
         ),
         title: Text(
           'Edit Profile',
@@ -314,9 +313,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         ),
       ),
       body: _isLoadingData
-          ? const Center(
-              child: CupertinoActivityIndicator(color: AppColors.primary),
-            )
+          ? Center(child: CupertinoActivityIndicator(color: AppColors.primary))
           : SingleChildScrollView(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 24),
               child: Form(
@@ -369,7 +366,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                                         error,
                                                         stackTrace,
                                                       ) {
-                                                        return const Icon(
+                                                        return Icon(
                                                           Icons.person,
                                                           size: 60,
                                                           color:
@@ -378,7 +375,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                                       },
                                                 ),
                                         )
-                                      : const Icon(
+                                      : Icon(
                                           Icons.person,
                                           size: 60,
                                           color: AppColors.primary,
@@ -394,7 +391,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                     width: 32,
                                     height: 32,
                                     decoration: BoxDecoration(
-                                      gradient: const LinearGradient(
+                                      gradient: LinearGradient(
                                         colors: AppColors.cat1Gradient,
                                         begin: Alignment.centerLeft,
                                         end: Alignment.centerRight,
@@ -416,7 +413,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                             ],
                           ),
                           const SizedBox(height: 8),
-                          const Text(
+                          Text(
                             'Profile Photo',
                             style: TextStyle(
                               color: AppColors.textPrimary,
@@ -483,7 +480,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                       width: double.infinity,
                       height: 50,
                       decoration: BoxDecoration(
-                        gradient: const LinearGradient(
+                        gradient: LinearGradient(
                           colors: AppColors.cat1Gradient,
                           begin: Alignment.centerLeft,
                           end: Alignment.centerRight,
@@ -538,7 +535,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       ),
       child: Text(
         title,
-        style: const TextStyle(
+        style: TextStyle(
           color: AppColors.primary,
           fontWeight: FontWeight.bold,
           fontSize: 18,
@@ -563,7 +560,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
           children: [
             Text(
               label,
-              style: const TextStyle(
+              style: TextStyle(
                 color: AppColors.textPrimary,
                 fontWeight: FontWeight.w600,
                 fontSize: 16,
@@ -648,12 +645,12 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 vertical: 16,
               ),
               suffixIcon: isReadOnly
-                  ? const Icon(
+                  ? Icon(
                       Icons.lock_outline,
                       color: AppColors.textSecondary,
                       size: 20,
                     )
-                  : const Icon(
+                  : Icon(
                       Icons.edit_outlined,
                       color: AppColors.primary,
                       size: 20,
@@ -700,7 +697,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             const SizedBox(height: 8),
             Text(
               title,
-              style: const TextStyle(
+              style: TextStyle(
                 color: AppColors.primary,
                 fontWeight: FontWeight.bold,
                 fontSize: 16,
@@ -709,10 +706,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             const SizedBox(height: 4),
             Text(
               subtitle,
-              style: const TextStyle(
-                color: AppColors.textSecondary,
-                fontSize: 12,
-              ),
+              style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
               textAlign: TextAlign.center,
             ),
           ],

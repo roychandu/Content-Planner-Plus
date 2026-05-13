@@ -178,7 +178,7 @@ class _HomeTabScreenState extends State<HomeTabScreen>
           floatingActionButton: (!isLoading && ideasList.isNotEmpty)
               ? Container(
                   decoration: BoxDecoration(
-                    gradient: const LinearGradient(
+                    gradient: LinearGradient(
                       colors: AppColors.cat1Gradient,
                       begin: Alignment.centerLeft,
                       end: Alignment.centerRight,
@@ -204,7 +204,10 @@ class _HomeTabScreenState extends State<HomeTabScreen>
                     backgroundColor: AppColors.transparent,
                     elevation: 0,
                     highlightElevation: 0,
-                    child: const Icon(CupertinoIcons.add, color: AppColors.black),
+                    child: const Icon(
+                      CupertinoIcons.add,
+                      color: AppColors.black,
+                    ),
                   ),
                 )
               : null,
@@ -282,7 +285,10 @@ class _HomeTabScreenState extends State<HomeTabScreen>
             ],
           ),
           borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: AppColors.white.withOpacity(0.06), width: 1),
+          border: Border.all(
+            color: AppColors.white.withOpacity(0.06),
+            width: 1,
+          ),
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -343,7 +349,7 @@ class _HomeTabScreenState extends State<HomeTabScreen>
                 fit: BoxFit.contain,
               ),
               const SizedBox(height: 4),
-              const Text(
+              Text(
                 'All caught up for today!',
                 style: TextStyle(color: AppColors.textSecondary),
               ),
@@ -421,7 +427,7 @@ class _HomeTabScreenState extends State<HomeTabScreen>
                 fit: BoxFit.contain,
               ),
               const SizedBox(height: 4),
-              const Text(
+              Text(
                 'No recent ideas yet.',
                 style: TextStyle(color: AppColors.textSecondary),
               ),
@@ -588,9 +594,7 @@ class _HomeTabScreenState extends State<HomeTabScreen>
                     topRight: Radius.circular(8),
                     bottomLeft: Radius.circular(4),
                   ),
-                  border: Border.all(
-                    color: AppColors.warning.withOpacity(0.3),
-                  ),
+                  border: Border.all(color: AppColors.warning.withOpacity(0.3)),
                 ),
                 child: const Text(
                   'REUSED',
@@ -753,7 +757,9 @@ class _HomeTabScreenState extends State<HomeTabScreen>
                                         idea.platform!.isNotEmpty)
                                       _buildBadge(
                                         idea.platform!,
-                                        AppColors.vibrantPurple.withOpacity(0.8),
+                                        AppColors.vibrantPurple.withOpacity(
+                                          0.8,
+                                        ),
                                         AppColors.vibrantPink.withOpacity(0.3),
                                         borderColor: AppColors.vibrantPink,
                                       ),
@@ -958,7 +964,7 @@ class _HomeTabScreenState extends State<HomeTabScreen>
               children: [
                 Text(
                   idea.title.isNotEmpty ? idea.title : idea.text,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppColors.textPrimary,
                     fontWeight: FontWeight.bold,
                     fontSize: 14,

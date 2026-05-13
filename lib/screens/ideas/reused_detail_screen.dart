@@ -25,7 +25,7 @@ class ReusedDetailScreen extends StatelessWidget {
         backgroundColor: AppColors.transparent,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(
+          icon: Icon(
             Icons.arrow_back_ios_new_rounded,
             color: AppColors.textPrimary,
           ),
@@ -55,7 +55,7 @@ class ReusedDetailScreen extends StatelessWidget {
                     ),
                   );
                 },
-                child: const Text(
+                child: Text(
                   'Edit',
                   style: TextStyle(
                     color: AppColors.primary,
@@ -178,7 +178,7 @@ class ReusedDetailScreen extends StatelessWidget {
                   top: Radius.circular(8),
                 ),
               ),
-              child: const Icon(Icons.image, size: 48, color: AppColors.divider),
+              child: Icon(Icons.image, size: 48, color: AppColors.divider),
             ),
           Padding(
             padding: const EdgeInsets.all(20),
@@ -245,7 +245,7 @@ class ReusedDetailScreen extends StatelessWidget {
                         backgroundColor: AppColors.cardBackground,
                         foregroundColor: AppColors.warning,
                         elevation: 0,
-                        side: const BorderSide(color: AppColors.divider),
+                        side: BorderSide(color: AppColors.divider),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(8),
                         ),
@@ -472,7 +472,7 @@ class ReusedDetailScreen extends StatelessWidget {
             if (item.status == IdeaStatus.planned)
               Row(
                 children: [
-                  const Icon(
+                  Icon(
                     CupertinoIcons.time,
                     size: 14,
                     color: AppColors.textTertiary,
@@ -487,7 +487,7 @@ class ReusedDetailScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 16),
-                  const Icon(
+                  Icon(
                     CupertinoIcons.person_2,
                     size: 14,
                     color: AppColors.textTertiary,
@@ -502,7 +502,7 @@ class ReusedDetailScreen extends StatelessWidget {
                 ],
               ),
             const SizedBox(height: 16),
-            const Divider(color: AppColors.divider),
+            Divider(color: AppColors.divider),
             const SizedBox(height: 12),
             if (item.status == IdeaStatus.posted)
               SizedBox(
@@ -624,7 +624,7 @@ class ReusedDetailScreen extends StatelessWidget {
                         ),
                         IconButton(
                           onPressed: () => Navigator.pop(context),
-                          icon: const Icon(
+                          icon: Icon(
                             CupertinoIcons.xmark,
                             color: AppColors.textTertiary,
                             size: 20,
@@ -657,7 +657,7 @@ class ReusedDetailScreen extends StatelessWidget {
                       width: double.infinity,
                       child: Container(
                         decoration: BoxDecoration(
-                          gradient: const LinearGradient(
+                          gradient: LinearGradient(
                             colors: AppColors.cat1Gradient,
                             begin: Alignment.centerLeft,
                             end: Alignment.centerRight,
@@ -727,17 +727,17 @@ class ReusedDetailScreen extends StatelessWidget {
     return TextField(
       controller: controller,
       keyboardType: isUrl ? TextInputType.url : TextInputType.number,
-      style: const TextStyle(color: AppColors.textPrimary),
+      style: TextStyle(color: AppColors.textPrimary),
       decoration: InputDecoration(
         labelText: label,
-        labelStyle: const TextStyle(color: AppColors.textTertiary),
+        labelStyle: TextStyle(color: AppColors.textTertiary),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(8),
-          borderSide: const BorderSide(color: AppColors.border),
+          borderSide: BorderSide(color: AppColors.border),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(8),
-          borderSide: const BorderSide(color: AppColors.primary),
+          borderSide: BorderSide(color: AppColors.primary),
         ),
       ),
     );
@@ -883,7 +883,7 @@ class ReusedDetailScreen extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
-                const Padding(
+                Padding(
                   padding: EdgeInsets.symmetric(horizontal: 4),
                   child: Icon(
                     Icons.arrow_right_alt,

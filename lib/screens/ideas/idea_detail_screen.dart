@@ -52,7 +52,7 @@ class _IdeaDetailScreenState extends State<IdeaDetailScreen> {
         backgroundColor: AppColors.background,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(
+          icon: Icon(
             Icons.arrow_back_ios_new_rounded,
             color: AppColors.textPrimary,
           ),
@@ -203,7 +203,7 @@ class _IdeaDetailScreenState extends State<IdeaDetailScreen> {
                     color: AppColors.cardBackground,
                     borderRadius: BorderRadius.circular(8),
                   ),
-                  child: const Icon(
+                  child: Icon(
                     Icons.broken_image,
                     color: AppColors.textTertiary,
                   ),
@@ -245,7 +245,7 @@ class _IdeaDetailScreenState extends State<IdeaDetailScreen> {
                   const SizedBox(height: 4),
                   Row(
                     children: [
-                      const Icon(
+                      Icon(
                         CupertinoIcons.calendar,
                         size: 14,
                         color: AppColors.primary,
@@ -805,7 +805,7 @@ class _IdeaDetailScreenState extends State<IdeaDetailScreen> {
                         ),
                         IconButton(
                           onPressed: () => Navigator.pop(context),
-                          icon: const Icon(
+                          icon: Icon(
                             CupertinoIcons.xmark,
                             color: AppColors.textTertiary,
                             size: 20,
@@ -838,7 +838,7 @@ class _IdeaDetailScreenState extends State<IdeaDetailScreen> {
                       width: double.infinity,
                       child: Container(
                         decoration: BoxDecoration(
-                          gradient: const LinearGradient(
+                          gradient: LinearGradient(
                             colors: AppColors.cat1Gradient,
                             begin: Alignment.centerLeft,
                             end: Alignment.centerRight,
@@ -908,17 +908,17 @@ class _IdeaDetailScreenState extends State<IdeaDetailScreen> {
     return TextField(
       controller: controller,
       keyboardType: isUrl ? TextInputType.url : TextInputType.number,
-      style: const TextStyle(color: AppColors.textPrimary),
+      style: TextStyle(color: AppColors.textPrimary),
       decoration: InputDecoration(
         labelText: label,
-        labelStyle: const TextStyle(color: AppColors.textTertiary),
+        labelStyle: TextStyle(color: AppColors.textTertiary),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(8),
-          borderSide: const BorderSide(color: AppColors.border),
+          borderSide: BorderSide(color: AppColors.border),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(8),
-          borderSide: const BorderSide(color: AppColors.primary),
+          borderSide: BorderSide(color: AppColors.primary),
         ),
       ),
     );

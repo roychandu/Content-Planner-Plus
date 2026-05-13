@@ -131,7 +131,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                               ),
                             ),
                             const SizedBox(height: 4),
-                            const Text(
+                            Text(
                               'No performance data yet.',
                               style: TextStyle(color: AppColors.textTertiary),
                             ),
@@ -259,7 +259,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                                   fit: BoxFit.contain,
                                 ),
                                 const SizedBox(height: 4),
-                                const Text(
+                                Text(
                                   'All metrics are up to date! ✨',
                                   style: TextStyle(
                                     color: AppColors.textTertiary,
@@ -344,7 +344,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                       padding: const EdgeInsets.only(top: 8.0),
                       child: Text(
                         platform,
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: AppColors.textPrimary,
                           fontSize: 10,
                           fontWeight: FontWeight.bold,
@@ -366,7 +366,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                   if (value == 0) return const SizedBox();
                   return Text(
                     _formatCount(value),
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: AppColors.textSecondary,
                       fontSize: 9,
                     ),
@@ -642,7 +642,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
             Expanded(
               child: Text(
                 idea.title.isNotEmpty ? idea.title : idea.text,
-                style: const TextStyle(color: AppColors.textPrimary),
+                style: TextStyle(color: AppColors.textPrimary),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
@@ -914,7 +914,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
         borderRadius: BorderRadius.circular(4),
         border: Border.all(color: AppColors.primary.withOpacity(0.3)),
       ),
-      child: const Text(
+      child: Text(
         'REUSED',
         style: TextStyle(
           color: AppColors.primary,

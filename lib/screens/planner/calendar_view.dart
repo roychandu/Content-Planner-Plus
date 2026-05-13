@@ -37,7 +37,7 @@ class _CalendarViewScreenState extends State<CalendarViewScreen> {
         backgroundColor: AppColors.background,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(
+          icon: Icon(
             Icons.arrow_back_ios_new_rounded,
             color: AppColors.textPrimary,
             size: 20,
@@ -67,7 +67,7 @@ class _CalendarViewScreenState extends State<CalendarViewScreen> {
 
           if (snapshot.connectionState == ConnectionState.waiting &&
               !snapshot.hasData) {
-            return const Center(
+            return Center(
               child: CircularProgressIndicator(color: AppColors.primary),
             );
           }
@@ -93,7 +93,7 @@ class _CalendarViewScreenState extends State<CalendarViewScreen> {
                         child: _buildCalendarSection(plannedIdeas),
                       ),
                     ),
-                    const VerticalDivider(width: 1, color: AppColors.divider),
+                    VerticalDivider(width: 1, color: AppColors.divider),
                     // Right Side: Details & Stats (Independently scrollable)
                     Expanded(
                       flex: 2,
@@ -109,7 +109,7 @@ class _CalendarViewScreenState extends State<CalendarViewScreen> {
                   child: Column(
                     children: [
                       _buildCalendarSection(plannedIdeas),
-                      const Divider(height: 1, color: AppColors.divider),
+                      Divider(height: 1, color: AppColors.divider),
                       _buildRightSidePanel(allIdeas, plannedIdeas),
                     ],
                   ),
@@ -180,13 +180,13 @@ class _CalendarViewScreenState extends State<CalendarViewScreen> {
               ),
             ],
           ),
-          defaultTextStyle: const TextStyle(color: AppColors.textPrimary),
-          todayTextStyle: const TextStyle(
+          defaultTextStyle: TextStyle(color: AppColors.textPrimary),
+          todayTextStyle: TextStyle(
             color: AppColors.primary,
             fontWeight: FontWeight.bold,
           ),
-          outsideTextStyle: const TextStyle(color: AppColors.textTertiary),
-          weekendTextStyle: const TextStyle(color: AppColors.textSecondary),
+          outsideTextStyle: TextStyle(color: AppColors.textTertiary),
+          weekendTextStyle: TextStyle(color: AppColors.textSecondary),
         ),
         calendarBuilders: CalendarBuilders(
           markerBuilder: (context, date, events) {
@@ -220,15 +220,9 @@ class _CalendarViewScreenState extends State<CalendarViewScreen> {
           titleTextStyle: AppTextStyles.h6.copyWith(
             color: AppColors.textPrimary,
           ),
-          leftChevronIcon: const Icon(
-            Icons.chevron_left,
-            color: AppColors.primary,
-          ),
-          rightChevronIcon: const Icon(
-            Icons.chevron_right,
-            color: AppColors.primary,
-          ),
-          formatButtonTextStyle: const TextStyle(color: AppColors.primary),
+          leftChevronIcon: Icon(Icons.chevron_left, color: AppColors.primary),
+          rightChevronIcon: Icon(Icons.chevron_right, color: AppColors.primary),
+          formatButtonTextStyle: TextStyle(color: AppColors.primary),
           formatButtonDecoration: BoxDecoration(
             border: Border.all(color: AppColors.primary),
             borderRadius: BorderRadius.circular(8),
@@ -420,7 +414,7 @@ class _CalendarViewScreenState extends State<CalendarViewScreen> {
             : _buildPlaceholderIcon(),
         title: Text(
           idea.title.isNotEmpty ? idea.title : idea.text,
-          style: const TextStyle(
+          style: TextStyle(
             color: AppColors.textPrimary,
             fontWeight: FontWeight.w600,
           ),
@@ -432,14 +426,11 @@ class _CalendarViewScreenState extends State<CalendarViewScreen> {
             final time = idea.plannedDetails?.scheduleTime;
             return Text(
               'Schedule: ${time ?? 'Full Day'}',
-              style: const TextStyle(
-                color: AppColors.textSecondary,
-                fontSize: 12,
-              ),
+              style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
             );
           },
         ),
-        trailing: const Icon(
+        trailing: Icon(
           CupertinoIcons.chevron_right,
           color: AppColors.textTertiary,
           size: 16,

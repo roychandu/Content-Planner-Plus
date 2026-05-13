@@ -160,7 +160,7 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
@@ -173,7 +173,7 @@ class _LoginScreenState extends State<LoginScreen> {
               padding: const EdgeInsets.all(10.0),
               child: Container(
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(
+                  gradient: LinearGradient(
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                     colors: AppColors.card2Gradient,
@@ -236,14 +236,14 @@ class _LoginScreenState extends State<LoginScreen> {
                                 fillColor: AppColors.textFieldBackground,
                                 enabledBorder: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(8),
-                                  borderSide: const BorderSide(
+                                  borderSide: BorderSide(
                                     color: AppColors.border,
                                     width: 1.5,
                                   ),
                                 ),
                                 focusedBorder: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(8),
-                                  borderSide: const BorderSide(
+                                  borderSide: BorderSide(
                                     color: AppColors.primary,
                                     width: 2,
                                   ),
@@ -305,14 +305,14 @@ class _LoginScreenState extends State<LoginScreen> {
                                 fillColor: AppColors.textFieldBackground,
                                 enabledBorder: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(8),
-                                  borderSide: const BorderSide(
+                                  borderSide: BorderSide(
                                     color: AppColors.border,
                                     width: 1.5,
                                   ),
                                 ),
                                 focusedBorder: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(8),
-                                  borderSide: const BorderSide(
+                                  borderSide: BorderSide(
                                     color: AppColors.primary,
                                     width: 2,
                                   ),
@@ -333,7 +333,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         width: double.infinity,
                         height: 50,
                         decoration: BoxDecoration(
-                          gradient: const LinearGradient(
+                          gradient: LinearGradient(
                             colors: AppColors.cat1Gradient,
                             begin: Alignment.centerLeft,
                             end: Alignment.centerRight,
@@ -429,7 +429,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         width: double.infinity,
                         height: 50,
                         decoration: BoxDecoration(
-                          gradient: const LinearGradient(
+                          gradient: LinearGradient(
                             colors: AppColors.cta2Gradient,
                             begin: Alignment.centerLeft,
                             end: Alignment.centerRight,
@@ -439,7 +439,8 @@ class _LoginScreenState extends State<LoginScreen> {
                         child: Container(
                           margin: const EdgeInsets.all(1.5),
                           decoration: BoxDecoration(
-                            color: AppColors.cardBackground, // Matches card background
+                            color: AppColors
+                                .cardBackground, // Matches card background
                             borderRadius: BorderRadius.circular(7),
                           ),
                           child: InkWell(
@@ -460,7 +461,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                     )
                                   : ShaderMask(
                                       shaderCallback: (bounds) =>
-                                          const LinearGradient(
+                                          LinearGradient(
                                             colors: AppColors.cta2Gradient,
                                           ).createShader(bounds),
                                       child: Text(
@@ -495,7 +496,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             elevation: 0,
                           ),
                           icon: _isAppleLoading
-                              ? const SizedBox(
+                              ? SizedBox(
                                   height: 20,
                                   width: 20,
                                   child: CircularProgressIndicator(
@@ -505,7 +506,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                     ),
                                   ),
                                 )
-                              : const Icon(
+                              : Icon(
                                   Icons.apple,
                                   color: AppColors.appleButtonTextColor,
                                   size: 24,

@@ -63,7 +63,7 @@ class InAppPurchaseProvider extends ChangeNotifier {
               ),
               actions: [
                 CupertinoDialogAction(
-                  child: const Text("OK", style: TextStyle(color: AppColors.primary)),
+                  child: Text("OK", style: TextStyle(color: AppColors.primary)),
                   onPressed: () {
                     Get.back();
                   },
@@ -77,7 +77,7 @@ class InAppPurchaseProvider extends ChangeNotifier {
               ),
               actions: [
                 TextButton(
-                  child: const Text("OK", style: TextStyle(color: AppColors.primary)),
+                  child: Text("OK", style: TextStyle(color: AppColors.primary)),
                   onPressed: () {
                     Get.back();
                   },
@@ -296,7 +296,7 @@ class InAppPurchaseProvider extends ChangeNotifier {
               content: const Text("Your purchases are restored."),
               actions: [
                 CupertinoDialogAction(
-                  child: const Text("OK", style: TextStyle(color: AppColors.primary)),
+                  child: Text("OK", style: TextStyle(color: AppColors.primary)),
                   onPressed: () {
                     Get.back();
                   },
@@ -308,7 +308,7 @@ class InAppPurchaseProvider extends ChangeNotifier {
               content: const Text("Your purchases are restored."),
               actions: [
                 TextButton(
-                  child: const Text("OK", style: TextStyle(color: AppColors.primary)),
+                  child: Text("OK", style: TextStyle(color: AppColors.primary)),
                   onPressed: () {
                     Get.back();
                   },
@@ -326,7 +326,7 @@ class InAppPurchaseProvider extends ChangeNotifier {
               content: const Text("You have purchased the premium membership."),
               actions: [
                 CupertinoDialogAction(
-                  child: const Text("OK", style: TextStyle(color: AppColors.primary)),
+                  child: Text("OK", style: TextStyle(color: AppColors.primary)),
                   onPressed: () {
                     Get.back();
                   },
@@ -338,7 +338,7 @@ class InAppPurchaseProvider extends ChangeNotifier {
               content: const Text("You have purchased the premium membership."),
               actions: [
                 TextButton(
-                  child: const Text("OK", style: TextStyle(color: AppColors.primary)),
+                  child: Text("OK", style: TextStyle(color: AppColors.primary)),
                   onPressed: () {
                     Get.back();
                   },

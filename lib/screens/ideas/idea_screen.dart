@@ -83,7 +83,7 @@ class _IdeasHubScreenState extends State<IdeasHubScreen>
                     const SizedBox(height: 24),
                     Container(
                       decoration: BoxDecoration(
-                        gradient: const LinearGradient(
+                        gradient: LinearGradient(
                           colors: AppColors.cat1Gradient,
                         ),
                         borderRadius: BorderRadius.circular(24),
@@ -147,7 +147,9 @@ class _IdeasHubScreenState extends State<IdeasHubScreen>
                 margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 padding: const EdgeInsets.all(4),
                 decoration: BoxDecoration(
-                  color: AppColors.cardBackground.withOpacity(0.5), // Match card luminance logic
+                  color: AppColors.cardBackground.withOpacity(
+                    0.5,
+                  ), // Match card luminance logic
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: TabBar(
@@ -215,7 +217,7 @@ class _IdeasHubScreenState extends State<IdeasHubScreen>
           floatingActionButton: (!isLoading && hasAnyIdeas)
               ? Container(
                   decoration: BoxDecoration(
-                    gradient: const LinearGradient(
+                    gradient: LinearGradient(
                       colors: AppColors.cat1Gradient,
                       begin: Alignment.centerLeft,
                       end: Alignment.centerRight,
@@ -269,7 +271,7 @@ class _IdeasHubScreenState extends State<IdeasHubScreen>
               const SizedBox(height: 24),
               Container(
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(
+                  gradient: LinearGradient(
                     colors: AppColors.cat1Gradient,
                     begin: Alignment.centerLeft,
                     end: Alignment.centerRight,
@@ -387,7 +389,7 @@ class _IdeasHubScreenState extends State<IdeasHubScreen>
                             ],
                           ),
                           PopupMenuButton<String>(
-                            icon: const Icon(
+                            icon: Icon(
                               Icons.more_vert,
                               color: AppColors.textTertiary,
                             ),
@@ -406,7 +408,7 @@ class _IdeasHubScreenState extends State<IdeasHubScreen>
                               }
                             },
                             itemBuilder: (BuildContext context) => [
-                              const PopupMenuItem<String>(
+                              PopupMenuItem<String>(
                                 value: 'edit',
                                 child: Row(
                                   children: [
@@ -425,7 +427,7 @@ class _IdeasHubScreenState extends State<IdeasHubScreen>
                                   ],
                                 ),
                               ),
-                              const PopupMenuItem<String>(
+                              PopupMenuItem<String>(
                                 value: 'delete',
                                 child: Row(
                                   children: [
@@ -901,18 +903,18 @@ class _IdeasHubScreenState extends State<IdeasHubScreen>
       context: context,
       builder: (context) => AlertDialog(
         backgroundColor: AppColors.cardBackground,
-        title: const Text(
+        title: Text(
           'Delete Idea',
           style: TextStyle(color: AppColors.textPrimary),
         ),
-        content: const Text(
+        content: Text(
           'Are you sure you want to delete this idea?',
           style: TextStyle(color: AppColors.textSecondary),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text(
+            child: Text(
               'Cancel',
               style: TextStyle(color: AppColors.textTertiary),
             ),

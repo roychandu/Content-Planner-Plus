@@ -72,7 +72,7 @@ class PerformanceInsights extends StatelessWidget {
                     color: AppColors.primary.withOpacity(0.1),
                     shape: BoxShape.circle,
                   ),
-                  child: const Icon(
+                  child: Icon(
                     Icons.pie_chart_outline_rounded,
                     color: AppColors.primary,
                     size: 20,

@@ -190,7 +190,7 @@ class _AddIdeaScreenState extends State<AddIdeaScreen> {
       context: context,
       backgroundColor: Colors.transparent,
       builder: (context) => Container(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           color: AppColors.cardBackground,
           borderRadius: BorderRadius.only(
             topLeft: Radius.circular(20),
@@ -294,7 +294,7 @@ class _AddIdeaScreenState extends State<AddIdeaScreen> {
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(
+          icon: Icon(
             Icons.arrow_back_ios_new_rounded,
             color: AppColors.textPrimary,
           ),
@@ -439,7 +439,7 @@ class _AddIdeaScreenState extends State<AddIdeaScreen> {
               border: InputBorder.none,
             ),
           ),
-          const Divider(color: AppColors.border, height: 32),
+          Divider(color: AppColors.border, height: 32),
           Stack(
             alignment: Alignment.bottomRight,
             children: [
@@ -584,11 +584,11 @@ class _AddIdeaScreenState extends State<AddIdeaScreen> {
   Widget _buildAddChip(VoidCallback onTap) {
     return ActionChip(
       onPressed: onTap,
-      label: const Icon(Icons.add, size: 20, color: AppColors.primary),
+      label: Icon(Icons.add, size: 20, color: AppColors.primary),
       backgroundColor: AppColors.cardBackground,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(8),
-        side: const BorderSide(color: AppColors.border),
+        side: BorderSide(color: AppColors.border),
       ),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
     );
@@ -654,7 +654,7 @@ class _AddIdeaScreenState extends State<AddIdeaScreen> {
                         color: AppColors.surface.withOpacity(0.5),
                         borderRadius: BorderRadius.circular(8),
                       ),
-                      child: const Icon(
+                      child: Icon(
                         CupertinoIcons.photo_fill_on_rectangle_fill,
                         color: AppColors.textTertiary,
                         size: 24,
@@ -706,7 +706,7 @@ class _AddIdeaScreenState extends State<AddIdeaScreen> {
           mainAxisSize: MainAxisSize.min,
           children: [
             if (!isRemovable)
-              const Icon(Icons.add, size: 16, color: AppColors.textTertiary),
+              Icon(Icons.add, size: 16, color: AppColors.textTertiary),
             if (!isRemovable) const SizedBox(width: 8),
             Text(
               label,
@@ -720,7 +720,7 @@ class _AddIdeaScreenState extends State<AddIdeaScreen> {
             ),
             if (isRemovable) const SizedBox(width: 8),
             if (isRemovable)
-              const Icon(Icons.close, size: 14, color: AppColors.textTertiary),
+              Icon(Icons.close, size: 14, color: AppColors.textTertiary),
           ],
         ),
       ),
@@ -751,11 +751,11 @@ class _AddIdeaScreenState extends State<AddIdeaScreen> {
               value: value,
               isExpanded: true,
               dropdownColor: AppColors.cardBackground,
-              icon: const Icon(
+              icon: Icon(
                 Icons.keyboard_arrow_down,
                 color: AppColors.textTertiary,
               ),
-              style: const TextStyle(
+              style: TextStyle(
                 color: AppColors.textPrimary,
                 fontWeight: FontWeight.bold,
               ),
@@ -765,7 +765,7 @@ class _AddIdeaScreenState extends State<AddIdeaScreen> {
                   DropdownMenuItem(
                     value: '__add_custom__',
                     child: Row(
-                      children: const [
+                      children: [
                         Icon(Icons.add, size: 16, color: AppColors.primary),
                         SizedBox(width: 8),
                         Text(
@@ -847,7 +847,7 @@ class _AddIdeaScreenState extends State<AddIdeaScreen> {
                       color: AppColors.surface,
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.add,
                       size: 16,
                       color: AppColors.textTertiary,
@@ -874,7 +874,7 @@ class _AddIdeaScreenState extends State<AddIdeaScreen> {
       width: double.infinity,
       height: 64,
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           colors: AppColors.cat1Gradient,
           begin: Alignment.centerLeft,
           end: Alignment.centerRight,
@@ -932,14 +932,11 @@ class _AddIdeaScreenState extends State<AddIdeaScreen> {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         insetPadding: const EdgeInsets.symmetric(horizontal: 10),
         backgroundColor: AppColors.cardBackground,
-        title: const Text(
-          'Add Tag',
-          style: TextStyle(color: AppColors.textPrimary),
-        ),
+        title: Text('Add Tag', style: TextStyle(color: AppColors.textPrimary)),
         content: TextField(
           controller: controller,
-          style: const TextStyle(color: AppColors.textPrimary),
-          decoration: const InputDecoration(
+          style: TextStyle(color: AppColors.textPrimary),
+          decoration: InputDecoration(
             hintText: 'Tag name',
             hintStyle: TextStyle(color: AppColors.textTertiary),
           ),
@@ -947,14 +944,14 @@ class _AddIdeaScreenState extends State<AddIdeaScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text(
+            child: Text(
               'Cancel',
               style: TextStyle(color: AppColors.textTertiary),
             ),
           ),
           Container(
             decoration: BoxDecoration(
-              gradient: const LinearGradient(colors: AppColors.cat1Gradient),
+              gradient: LinearGradient(colors: AppColors.cat1Gradient),
               borderRadius: BorderRadius.circular(8),
             ),
             child: ElevatedButton(
@@ -989,14 +986,11 @@ class _AddIdeaScreenState extends State<AddIdeaScreen> {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         insetPadding: const EdgeInsets.symmetric(horizontal: 10),
         backgroundColor: AppColors.cardBackground,
-        title: const Text(
-          'Add Task',
-          style: TextStyle(color: AppColors.textPrimary),
-        ),
+        title: Text('Add Task', style: TextStyle(color: AppColors.textPrimary)),
         content: TextField(
           controller: controller,
-          style: const TextStyle(color: AppColors.textPrimary),
-          decoration: const InputDecoration(
+          style: TextStyle(color: AppColors.textPrimary),
+          decoration: InputDecoration(
             hintText: 'What needs to be done?',
             hintStyle: TextStyle(color: AppColors.textTertiary),
           ),
@@ -1004,14 +998,14 @@ class _AddIdeaScreenState extends State<AddIdeaScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text(
+            child: Text(
               'Cancel',
               style: TextStyle(color: AppColors.textTertiary),
             ),
           ),
           Container(
             decoration: BoxDecoration(
-              gradient: const LinearGradient(colors: AppColors.cat1Gradient),
+              gradient: LinearGradient(colors: AppColors.cat1Gradient),
               borderRadius: BorderRadius.circular(8),
             ),
             child: ElevatedButton(
@@ -1052,15 +1046,12 @@ class _AddIdeaScreenState extends State<AddIdeaScreen> {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         insetPadding: const EdgeInsets.symmetric(horizontal: 10),
         backgroundColor: AppColors.cardBackground,
-        title: Text(
-          title,
-          style: const TextStyle(color: AppColors.textPrimary),
-        ),
+        title: Text(title, style: TextStyle(color: AppColors.textPrimary)),
         content: TextField(
           controller: controller,
           keyboardType: keyboardType,
-          style: const TextStyle(color: AppColors.textPrimary),
-          decoration: const InputDecoration(
+          style: TextStyle(color: AppColors.textPrimary),
+          decoration: InputDecoration(
             hintText: 'Enter value',
             hintStyle: TextStyle(color: AppColors.textTertiary),
           ),
@@ -1068,14 +1059,14 @@ class _AddIdeaScreenState extends State<AddIdeaScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text(
+            child: Text(
               'Cancel',
               style: TextStyle(color: AppColors.textTertiary),
             ),
           ),
           Container(
             decoration: BoxDecoration(
-              gradient: const LinearGradient(colors: AppColors.cat1Gradient),
+              gradient: LinearGradient(colors: AppColors.cat1Gradient),
               borderRadius: BorderRadius.circular(8),
             ),
             child: ElevatedButton(
