@@ -74,7 +74,7 @@ class _HomeTabScreenState extends State<HomeTabScreen>
         final ideasList = snapshot.data ?? [];
 
         return Scaffold(
-          backgroundColor: AppColors.background,
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
           body: SafeArea(
             child: SingleChildScrollView(
               padding: const EdgeInsets.symmetric(vertical: 24),

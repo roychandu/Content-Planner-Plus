@@ -17,6 +17,7 @@ class AppColors {
   static const Color lightCard = Color(0xFFF1F4EF);
   static const Color lightTextPrimary = Color(0xFF0E1726);
   static const Color lightTextSecondary = Color(0xFF617080);
+  static const Color lightTextTertiary = Color(0xFF617080);
   static const Color lightBorder = Color(0xFFDDE5DF);
 
   // Dark Theme Tokens
@@ -28,6 +29,7 @@ class AppColors {
   static const Color darkCard = Color(0xFF132337);
   static const Color darkTextPrimary = Color(0xFFF4F7FA);
   static const Color darkTextSecondary = Color(0xFFA7B4C2);
+  static const Color darkTextTertiary = Color(0xFF8B9BB4);
   static const Color darkBorder = Color(0xFF23384F);
 
   // Shared Semantic Colors
@@ -46,7 +48,7 @@ class AppColors {
 
   static Color get textPrimary => isDark ? darkTextPrimary : lightTextPrimary;
   static Color get textSecondary => isDark ? darkTextSecondary : lightTextSecondary;
-  static Color get textTertiary => isDark ? const Color(0xFF8B9BB4) : const Color(0xFF617080);
+  static Color get textTertiary => isDark ? darkTextTertiary : lightTextTertiary;
   static Color get textDisabled => isDark ? const Color(0xFF5E6F8A) : const Color(0xFF94A3B8);
   static Color get textLight => isDark ? const Color(0x80F4F7FA) : const Color(0x800E1726);
   
@@ -131,6 +133,22 @@ class AppColors {
         onSecondary: white,
         onSurface: lightTextPrimary,
       ),
+      bottomNavigationBarTheme: const BottomNavigationBarThemeData(
+        backgroundColor: lightBackground,
+        selectedItemColor: lightPrimary,
+        unselectedItemColor: lightTextTertiary,
+        type: BottomNavigationBarType.fixed,
+      ),
+      appBarTheme: const AppBarTheme(
+        backgroundColor: lightBackground,
+        foregroundColor: lightTextPrimary,
+        elevation: 0,
+      ),
+      textTheme: const TextTheme(
+        bodyLarge: TextStyle(color: lightTextPrimary),
+        bodyMedium: TextStyle(color: lightTextSecondary),
+        titleLarge: TextStyle(color: lightTextPrimary, fontWeight: FontWeight.bold),
+      ),
       useMaterial3: true,
     );
   }
@@ -150,6 +168,22 @@ class AppColors {
         onPrimary: darkBackground,
         onSecondary: white,
         onSurface: darkTextPrimary,
+      ),
+      bottomNavigationBarTheme: const BottomNavigationBarThemeData(
+        backgroundColor: darkBackground,
+        selectedItemColor: darkPrimary,
+        unselectedItemColor: darkTextTertiary,
+        type: BottomNavigationBarType.fixed,
+      ),
+      appBarTheme: const AppBarTheme(
+        backgroundColor: darkBackground,
+        foregroundColor: darkTextPrimary,
+        elevation: 0,
+      ),
+      textTheme: const TextTheme(
+        bodyLarge: TextStyle(color: darkTextPrimary),
+        bodyMedium: TextStyle(color: darkTextSecondary),
+        titleLarge: TextStyle(color: darkTextPrimary, fontWeight: FontWeight.bold),
       ),
       useMaterial3: true,
     );

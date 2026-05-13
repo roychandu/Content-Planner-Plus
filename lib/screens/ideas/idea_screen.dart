@@ -133,13 +133,12 @@ class _IdeasHubScreenState extends State<IdeasHubScreen>
         final bool hasAnyIdeas = allLibraryIdeas.isNotEmpty;
 
         return Scaffold(
-          backgroundColor: AppColors.background,
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
           appBar: AppBar(
-            backgroundColor: AppColors.background,
             elevation: 0,
             title: Text(
               'Ideas Library',
-              style: AppTextStyles.h5.copyWith(color: AppColors.textPrimary),
+              style: AppTextStyles.h5.copyWith(color: Theme.of(context).textTheme.titleLarge?.color),
             ),
             bottom: PreferredSize(
               preferredSize: const Size.fromHeight(60),

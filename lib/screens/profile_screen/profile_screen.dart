@@ -244,15 +244,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
-        backgroundColor: AppColors.background,
-        elevation: 0,
         title: Text(
           'Profile',
-          style: AppTextStyles.h5.copyWith(color: AppColors.textPrimary),
+          style: AppTextStyles.h5.copyWith(color: theme.textTheme.titleLarge?.color),
         ),
+        centerTitle: false,
+        elevation: 0,
       ),
       body: _isLoading
           ? Center(child: CircularProgressIndicator(color: AppColors.primary))

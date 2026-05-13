@@ -28,9 +28,8 @@ class PlannerScreen extends StatelessWidget {
             .toList();
 
         return Scaffold(
-          backgroundColor: AppColors.background,
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
           appBar: AppBar(
-            backgroundColor: AppColors.background,
             elevation: 0,
             title: Text(
               'Planner',

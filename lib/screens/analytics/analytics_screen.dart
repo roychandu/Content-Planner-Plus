@@ -57,14 +57,15 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
-        backgroundColor: AppColors.background,
+        // Using theme default
         elevation: 0,
         title: Text(
           'Analytics',
-          style: AppTextStyles.h5.copyWith(color: AppColors.textPrimary),
+          style: AppTextStyles.h5.copyWith(color: theme.textTheme.titleLarge?.color),
         ),
       ),
       body: StreamBuilder<List<Idea>>(
