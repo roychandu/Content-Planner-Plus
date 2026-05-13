@@ -124,7 +124,18 @@ class _HomeTabScreenState extends State<HomeTabScreen>
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
                         color: AppColors.cardBackground,
-                        borderRadius: BorderRadius.circular(8),
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(
+                          color: AppColors.border.withOpacity(AppColors.isDark ? 0.2 : 0.8),
+                          width: 1,
+                        ),
+                        boxShadow: [
+                          BoxShadow(
+                            color: AppColors.black.withOpacity(AppColors.isDark ? 0.2 : 0.08),
+                            blurRadius: 12,
+                            offset: const Offset(0, 4),
+                          ),
+                        ],
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -284,11 +295,18 @@ class _HomeTabScreenState extends State<HomeTabScreen>
               AppColors.cardBackground.withOpacity(0.8),
             ],
           ),
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(12),
           border: Border.all(
-            color: AppColors.white.withOpacity(0.06),
+            color: (AppColors.isDark ? AppColors.white : AppColors.black).withOpacity(0.08),
             width: 1,
           ),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.black.withOpacity(AppColors.isDark ? 0.2 : 0.1),
+              blurRadius: 10,
+              offset: const Offset(0, 4),
+            ),
+          ],
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -468,8 +486,19 @@ class _HomeTabScreenState extends State<HomeTabScreen>
             margin: const EdgeInsets.only(bottom: 12),
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: AppColors.surface, // Darker slate for content cards
-              borderRadius: BorderRadius.circular(8),
+              color: AppColors.surface,
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(
+                color: AppColors.border.withOpacity(AppColors.isDark ? 0.3 : 1.0),
+                width: 1,
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.black.withOpacity(AppColors.isDark ? 0.2 : 0.1),
+                  blurRadius: 10,
+                  offset: const Offset(0, 4),
+                ),
+              ],
             ),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.end,
@@ -511,7 +540,7 @@ class _HomeTabScreenState extends State<HomeTabScreen>
                       Text(
                         isAction ? idea.title : idea.text,
                         style: TextStyle(
-                          color: AppColors.white.withOpacity(0.5),
+                          color: AppColors.textSecondary,
                           fontSize: 14,
                         ),
                         maxLines: 1,
@@ -523,7 +552,7 @@ class _HomeTabScreenState extends State<HomeTabScreen>
                             child: Text(
                               idea.platform ?? "Platform",
                               style: TextStyle(
-                                color: Colors.white.withOpacity(0.5),
+                                color: AppColors.textTertiary,
                                 fontSize: 12,
                               ),
                               maxLines: 1,
@@ -539,13 +568,13 @@ class _HomeTabScreenState extends State<HomeTabScreen>
                               child: Icon(
                                 Icons.circle,
                                 size: 4,
-                                color: Colors.white.withOpacity(0.3),
+                                color: AppColors.textTertiary.withOpacity(0.5),
                               ),
                             ),
                             Text(
                               idea.plannedDetails!.scheduleTime!,
                               style: TextStyle(
-                                color: Colors.white.withOpacity(0.5),
+                                color: AppColors.textTertiary,
                                 fontSize: 12,
                               ),
                             ),
@@ -563,17 +592,13 @@ class _HomeTabScreenState extends State<HomeTabScreen>
                     vertical: 6,
                   ),
                   decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: [AppColors.textSecondary, AppColors.white],
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                    ),
+                    color: AppColors.primary,
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: const Text(
+                  child: Text(
                     'View',
                     style: TextStyle(
-                      color: AppColors.black,
+                      color: AppColors.isDark ? AppColors.black : AppColors.white,
                       fontWeight: FontWeight.bold,
                       fontSize: 14,
                     ),
@@ -700,14 +725,14 @@ class _HomeTabScreenState extends State<HomeTabScreen>
                       ),
                       borderRadius: BorderRadius.circular(8),
                       border: Border.all(
-                        color: Colors.white.withOpacity(0.05),
+                        color: (AppColors.isDark ? AppColors.black : AppColors.white).withOpacity(0.1),
                         width: 1,
                       ),
                       boxShadow: [
                         BoxShadow(
-                          color: AppColors.black.withOpacity(0.2),
-                          blurRadius: 10,
-                          offset: const Offset(0, 4),
+                          color: AppColors.black.withOpacity(AppColors.isDark ? 0.3 : 0.2),
+                          blurRadius: 15,
+                          offset: const Offset(0, 6),
                         ),
                       ],
                     ),
@@ -864,7 +889,7 @@ class _HomeTabScreenState extends State<HomeTabScreen>
                                         shape: BoxShape.circle,
                                         color: _currentPage == dotIndex
                                             ? AppColors.warning
-                                            : Colors.white,
+                                            : (AppColors.isDark ? AppColors.black : AppColors.white).withOpacity(0.4),
                                       ),
                                     ),
                                   ),
@@ -881,12 +906,12 @@ class _HomeTabScreenState extends State<HomeTabScreen>
                           child: Container(
                             padding: const EdgeInsets.all(4),
                             decoration: BoxDecoration(
-                              color: Colors.white.withOpacity(0.2),
+                              color: (AppColors.isDark ? AppColors.black : AppColors.white).withOpacity(0.2),
                               shape: BoxShape.circle,
                             ),
-                            child: const Icon(
+                            child: Icon(
                               CupertinoIcons.arrow_up_right,
-                              color: Colors.white,
+                              color: AppColors.isDark ? AppColors.black : AppColors.white,
                               size: 16,
                             ),
                           ),
@@ -939,8 +964,15 @@ class _HomeTabScreenState extends State<HomeTabScreen>
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: AppColors.cardBackground,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: AppColors.warning.withOpacity(0.2)),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.black.withOpacity(AppColors.isDark ? 0.2 : 0.05),
+            blurRadius: 8,
+            offset: const Offset(0, 3),
+          ),
+        ],
       ),
       child: Row(
         children: [
@@ -1072,7 +1104,7 @@ class _HomeTabScreenState extends State<HomeTabScreen>
       child: Text(
         label,
         style: TextStyle(
-          color: Colors.white,
+          color: AppColors.isDark ? AppColors.black : AppColors.white,
           fontSize: 10,
           fontWeight: FontWeight.bold,
         ),

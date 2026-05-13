@@ -150,10 +150,12 @@ class _IdeasHubScreenState extends State<IdeasHubScreen>
                 margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 padding: const EdgeInsets.all(4),
                 decoration: BoxDecoration(
-                  color: AppColors.cardBackground.withOpacity(
-                    0.5,
-                  ), // Match card luminance logic
-                  borderRadius: BorderRadius.circular(8),
+                  color: AppColors.cardBackground,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: AppColors.border.withOpacity(AppColors.isDark ? 0.3 : 1.0),
+                    width: 1,
+                  ),
                 ),
                 child: TabBar(
                   controller: _tabController,
@@ -325,21 +327,17 @@ class _IdeasHubScreenState extends State<IdeasHubScreen>
         return Container(
           margin: const EdgeInsets.only(bottom: 16),
           decoration: BoxDecoration(
-            color: const Color(
-              0xFF2D3346,
-            ).withOpacity(0.8), // 4-6% lighter than background
+            color: AppColors.cardBackground,
             borderRadius: BorderRadius.circular(12),
+            border: Border.all(
+              color: AppColors.border.withOpacity(AppColors.isDark ? 0.2 : 0.8),
+              width: 1,
+            ),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.3),
+                color: AppColors.black.withOpacity(AppColors.isDark ? 0.3 : 0.08),
                 blurRadius: 10,
                 offset: const Offset(0, 4),
-              ),
-              BoxShadow(
-                color: Colors.white.withOpacity(0.05),
-                blurRadius: 1,
-                offset: const Offset(0, 0),
-                spreadRadius: 0,
               ),
             ],
           ),

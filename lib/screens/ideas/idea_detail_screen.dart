@@ -502,8 +502,19 @@ class _IdeaDetailScreenState extends State<IdeaDetailScreen> {
                       vertical: 16,
                     ),
                     decoration: BoxDecoration(
-                      color: AppColors.cardBackground.withOpacity(0.4),
-                      borderRadius: BorderRadius.circular(8),
+                      color: AppColors.cardBackground,
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(
+                        color: AppColors.border.withOpacity(AppColors.isDark ? 0.3 : 0.8),
+                        width: 1,
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: AppColors.black.withOpacity(AppColors.isDark ? 0.2 : 0.05),
+                          blurRadius: 4,
+                          offset: const Offset(0, 2),
+                        ),
+                      ],
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,

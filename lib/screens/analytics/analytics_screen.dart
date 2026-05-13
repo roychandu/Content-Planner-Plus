@@ -721,7 +721,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
           ),
           borderRadius: BorderRadius.circular(8),
           border: Border.all(
-            color: AppColors.white.withOpacity(0.05),
+            color: AppColors.border.withOpacity(AppColors.isDark ? 0.2 : 0.8),
             width: 1,
           ),
           boxShadow: [
