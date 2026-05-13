@@ -250,7 +250,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
       appBar: AppBar(
         title: Text(
           'Profile',
-          style: AppTextStyles.h5.copyWith(color: theme.textTheme.titleLarge?.color),
+          style: AppTextStyles.h5.copyWith(
+            color: theme.textTheme.titleLarge?.color,
+          ),
         ),
         centerTitle: false,
         elevation: 0,
@@ -379,10 +381,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 color: AppColors.primary,
                 borderRadius: BorderRadius.circular(20),
               ),
-              child: const Text(
+              child: Text(
                 'Premium Member',
                 style: TextStyle(
-                  color: AppColors.white,
+                  color: AppColors.isDark ? AppColors.white : AppColors.black,
                   fontSize: 12,
                   fontWeight: FontWeight.bold,
                 ),
@@ -437,7 +439,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
           ],
         ),
-        trailing: const Icon(Icons.chevron_right, size: 20),
+        trailing: Icon(
+          Icons.chevron_right,
+          size: 20,
+          color: AppColors.textTertiary,
+        ),
       ),
     );
   }

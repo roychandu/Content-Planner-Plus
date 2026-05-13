@@ -204,9 +204,9 @@ class _HomeTabScreenState extends State<HomeTabScreen>
                     backgroundColor: AppColors.transparent,
                     elevation: 0,
                     highlightElevation: 0,
-                    child: const Icon(
+                    child: Icon(
                       CupertinoIcons.add,
-                      color: AppColors.black,
+                      color: Theme.of(context).colorScheme.onPrimary,
                     ),
                   ),
                 )
@@ -298,7 +298,7 @@ class _HomeTabScreenState extends State<HomeTabScreen>
             Text(
               title,
               style: TextStyle(
-                color: AppColors.white.withOpacity(0.7),
+                color: AppColors.textSecondary,
                 fontSize: 11,
                 fontWeight: FontWeight.w400,
               ),
@@ -307,8 +307,8 @@ class _HomeTabScreenState extends State<HomeTabScreen>
             const SizedBox(height: 2),
             Text(
               value.toUpperCase(),
-              style: const TextStyle(
-                color: AppColors.white,
+              style: TextStyle(
+                color: AppColors.textPrimary,
                 fontWeight: FontWeight.w900,
                 fontSize: 20,
                 letterSpacing: 0.5,
@@ -376,7 +376,7 @@ class _HomeTabScreenState extends State<HomeTabScreen>
             RichText(
               text: TextSpan(
                 style: AppTextStyles.display.copyWith(
-                  color: AppColors.white,
+                  color: AppColors.textPrimary,
                   fontWeight: FontWeight.w900,
                   fontSize: 32,
                 ),
@@ -401,7 +401,7 @@ class _HomeTabScreenState extends State<HomeTabScreen>
             Text(
               'Nice to see you!!',
               style: AppTextStyles.bodyLarge.copyWith(
-                color: AppColors.white,
+                color: AppColors.textSecondary,
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -596,10 +596,10 @@ class _HomeTabScreenState extends State<HomeTabScreen>
                   ),
                   border: Border.all(color: AppColors.warning.withOpacity(0.3)),
                 ),
-                child: const Text(
+                child: Text(
                   'REUSED',
                   style: TextStyle(
-                    color: AppColors.warning,
+                    color: AppColors.textPrimary,
                     fontSize: 8,
                     fontWeight: FontWeight.bold,
                     letterSpacing: 0.5,
@@ -778,8 +778,8 @@ class _HomeTabScreenState extends State<HomeTabScreen>
                                   idea.title.isNotEmpty
                                       ? idea.title
                                       : idea.text,
-                                  style: const TextStyle(
-                                    color: AppColors.white,
+                                  style: TextStyle(
+                                    color: AppColors.isDark ? AppColors.black : AppColors.white,
                                     fontSize: 17,
                                     fontWeight: FontWeight.w900,
                                     height: 1.2,
@@ -791,7 +791,7 @@ class _HomeTabScreenState extends State<HomeTabScreen>
                                 Text(
                                   idea.text,
                                   style: TextStyle(
-                                    color: AppColors.white,
+                                    color: (AppColors.isDark ? AppColors.black : AppColors.white).withOpacity(0.8),
                                     fontSize: 11,
                                     height: 1.4,
                                   ),
@@ -809,8 +809,8 @@ class _HomeTabScreenState extends State<HomeTabScreen>
                                     const SizedBox(width: 6),
                                     Text(
                                       '${_formatCount((lastMetrics?.views ?? 0).toDouble())} views',
-                                      style: const TextStyle(
-                                        color: Colors.white,
+                                      style: TextStyle(
+                                        color: AppColors.isDark ? AppColors.black : AppColors.white,
                                         fontSize: 14,
                                         fontWeight: FontWeight.w900,
                                       ),
@@ -826,8 +826,8 @@ class _HomeTabScreenState extends State<HomeTabScreen>
                                       _formatCount(
                                         (lastMetrics?.likes ?? 0).toDouble(),
                                       ),
-                                      style: const TextStyle(
-                                        color: Colors.white70,
+                                      style: TextStyle(
+                                        color: (AppColors.isDark ? AppColors.black : AppColors.white).withOpacity(0.7),
                                         fontSize: 12,
                                         fontWeight: FontWeight.bold,
                                       ),
@@ -843,8 +843,8 @@ class _HomeTabScreenState extends State<HomeTabScreen>
                                       _formatCount(
                                         (lastMetrics?.comments ?? 0).toDouble(),
                                       ),
-                                      style: const TextStyle(
-                                        color: Colors.white70,
+                                      style: TextStyle(
+                                        color: (AppColors.isDark ? AppColors.black : AppColors.white).withOpacity(0.7),
                                         fontSize: 12,
                                         fontWeight: FontWeight.bold,
                                       ),

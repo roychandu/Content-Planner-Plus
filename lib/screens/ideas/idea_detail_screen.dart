@@ -89,11 +89,11 @@ class _IdeaDetailScreenState extends State<IdeaDetailScreen> {
                   PerformanceInsights(ideas: [idea]),
                 ],
                 const SizedBox(height: 16),
-                const Divider(color: Colors.white12),
+                Divider(color: AppColors.border.withOpacity(0.5)),
                 const SizedBox(height: 24),
                 _buildReusedHistorySection(context, idea, ideas),
                 const SizedBox(height: 16),
-                const Divider(color: Colors.white12),
+                Divider(color: AppColors.border.withOpacity(0.5)),
                 const SizedBox(height: 24),
                 _buildChecklistSection(idea),
                 const SizedBox(height: 16),
@@ -548,8 +548,10 @@ class _IdeaDetailScreenState extends State<IdeaDetailScreen> {
     final bool hasGradient = gradient != null;
     final bool useGradientBorder = hasGradient && gradientBorderAndText;
     final Color effectiveColor = useGradientBorder
-        ? Colors.white
-        : (hasGradient ? Colors.black : color!);
+        ? AppColors.textPrimary
+        : (hasGradient 
+            ? (AppColors.isDark ? AppColors.black : AppColors.white) 
+            : color!);
 
     return StatefulBuilder(
       builder: (context, setState) {

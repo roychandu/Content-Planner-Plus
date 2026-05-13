@@ -65,7 +65,9 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
         elevation: 0,
         title: Text(
           'Analytics',
-          style: AppTextStyles.h5.copyWith(color: theme.textTheme.titleLarge?.color),
+          style: AppTextStyles.h5.copyWith(
+            color: theme.textTheme.titleLarge?.color,
+          ),
         ),
       ),
       body: StreamBuilder<List<Idea>>(
@@ -580,7 +582,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
           Text(
             title,
             style: const TextStyle(
-              color: AppColors.white,
+              color: AppColors.black,
               fontSize: 12,
               fontWeight: FontWeight.w400,
             ),
@@ -590,7 +592,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
           Text(
             value.toUpperCase(),
             style: const TextStyle(
-              color: AppColors.white,
+              color: AppColors.black,
               fontWeight: FontWeight.w900,
               fontSize: 16,
               letterSpacing: 0.5,
@@ -786,8 +788,8 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                 const SizedBox(height: 12),
                 Text(
                   idea.title.isNotEmpty ? idea.title : idea.text,
-                  style: const TextStyle(
-                    color: AppColors.white,
+                  style: TextStyle(
+                    color: AppColors.isDark ? AppColors.black : AppColors.white,
                     fontSize: 17,
                     fontWeight: FontWeight.w900,
                     height: 1.2,
@@ -798,8 +800,8 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                 const SizedBox(height: 8),
                 Text(
                   idea.text,
-                  style: const TextStyle(
-                    color: AppColors.white,
+                  style: TextStyle(
+                    color: (AppColors.isDark ? AppColors.black : AppColors.white).withOpacity(0.8),
                     fontSize: 11,
                     height: 1.4,
                   ),
@@ -817,8 +819,8 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                     const SizedBox(width: 6),
                     Text(
                       '${_formatCount((lastMetrics?.views ?? 0).toDouble())} views',
-                      style: const TextStyle(
-                        color: AppColors.white,
+                      style: TextStyle(
+                        color: AppColors.isDark ? AppColors.black : AppColors.white,
                         fontSize: 14,
                         fontWeight: FontWeight.w900,
                       ),

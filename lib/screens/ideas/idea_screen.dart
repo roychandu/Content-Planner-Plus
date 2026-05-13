@@ -242,7 +242,10 @@ class _IdeasHubScreenState extends State<IdeasHubScreen>
                     backgroundColor: Colors.transparent,
                     elevation: 0,
                     highlightElevation: 0,
-                    child: const Icon(CupertinoIcons.add, color: Colors.black),
+                    child: Icon(
+                      CupertinoIcons.add,
+                      color: AppColors.isDark ? AppColors.black : AppColors.white,
+                    ),
                   ),
                 )
               : null,
@@ -741,8 +744,10 @@ class _IdeasHubScreenState extends State<IdeasHubScreen>
         Icon(
           icon,
           color: (useGradientBorder)
-              ? Colors.white
-              : ((hasGradient || isPrimary) ? Colors.black : color),
+              ? AppColors.textPrimary
+              : ((hasGradient || isPrimary) 
+                  ? (AppColors.isDark ? AppColors.black : AppColors.white) 
+                  : color),
           size: 16,
         ),
         const SizedBox(width: 8),
@@ -750,8 +755,10 @@ class _IdeasHubScreenState extends State<IdeasHubScreen>
           label,
           style: TextStyle(
             color: (useGradientBorder)
-                ? Colors.white
-                : ((hasGradient || isPrimary) ? Colors.black : color),
+                ? AppColors.textPrimary
+                : ((hasGradient || isPrimary) 
+                    ? (AppColors.isDark ? AppColors.black : AppColors.white) 
+                    : color),
             fontSize: 13,
             fontWeight: FontWeight.bold,
           ),

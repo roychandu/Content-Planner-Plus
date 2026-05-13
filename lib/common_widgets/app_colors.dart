@@ -16,8 +16,8 @@ class AppColors {
   static const Color lightSurface = Color(0xFFFFFFFF);
   static const Color lightCard = Color(0xFFF1F4EF);
   static const Color lightTextPrimary = Color(0xFF0E1726);
-  static const Color lightTextSecondary = Color(0xFF617080);
-  static const Color lightTextTertiary = Color(0xFF617080);
+  static const Color lightTextSecondary = Color(0xFF475569); // Darker Slate gray
+  static const Color lightTextTertiary = Color(0xFF64748B);  // Medium Slate gray
   static const Color lightBorder = Color(0xFFDDE5DF);
 
   // Dark Theme Tokens
@@ -146,7 +146,7 @@ class AppColors {
       ),
       textTheme: const TextTheme(
         bodyLarge: TextStyle(color: lightTextPrimary),
-        bodyMedium: TextStyle(color: lightTextSecondary),
+        bodyMedium: TextStyle(color: lightTextPrimary),
         titleLarge: TextStyle(color: lightTextPrimary, fontWeight: FontWeight.bold),
       ),
       useMaterial3: true,
@@ -182,7 +182,7 @@ class AppColors {
       ),
       textTheme: const TextTheme(
         bodyLarge: TextStyle(color: darkTextPrimary),
-        bodyMedium: TextStyle(color: darkTextSecondary),
+        bodyMedium: TextStyle(color: darkTextPrimary),
         titleLarge: TextStyle(color: darkTextPrimary, fontWeight: FontWeight.bold),
       ),
       useMaterial3: true,

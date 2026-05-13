@@ -77,7 +77,7 @@ class CustomButton extends StatelessWidget {
 
     // Solid button – primary gradient or secondary fill
     final isPrimary = !isSecondary;
-    final fgColor = textColor ?? AppColors.white;
+    final fgColor = textColor ?? (AppColors.isDark ? AppColors.black : AppColors.white);
 
     final btn = ElevatedButton(
       onPressed: _isDisabled ? null : onPressed,

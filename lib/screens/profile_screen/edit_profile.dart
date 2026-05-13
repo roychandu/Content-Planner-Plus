@@ -174,7 +174,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 width: 40,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: AppColors.white.withOpacity(0.2),
+                  color: AppColors.textTertiary.withOpacity(0.3),
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -182,9 +182,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               Text(
                 'Select Image Source',
                 style: TextStyle(
+                  color: AppColors.textPrimary,
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
-                  color: AppColors.primary,
                 ),
               ),
               const SizedBox(height: 20),

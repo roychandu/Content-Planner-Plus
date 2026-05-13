@@ -91,7 +91,7 @@ class _OnboardScreenState extends State<OnboardScreen> {
                       child: Text(
                         'Skip',
                         style: AppTextStyles.bodyLarge.copyWith(
-                          color: AppColors.white,
+                          color: AppColors.textSecondary,
                           fontWeight: FontWeight.bold,
                           fontSize: 18,
                         ),
@@ -117,7 +117,7 @@ class _OnboardScreenState extends State<OnboardScreen> {
                       color: _currentPage == index
                           ? AppColors
                                 .occupied // Purple from design system
-                          : AppColors.white,
+                          : AppColors.textTertiary.withOpacity(0.3),
                       borderRadius: BorderRadius.circular(4),
                     ),
                   ),
@@ -159,7 +159,7 @@ class _OnboardScreenState extends State<OnboardScreen> {
                     onPressed: _nextPage,
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.transparent,
-                      foregroundColor: AppColors.black,
+                      foregroundColor: AppColors.isDark ? AppColors.black : AppColors.white,
                       shadowColor: Colors.transparent,
                       elevation: 0,
                       shape: RoundedRectangleBorder(
@@ -170,7 +170,7 @@ class _OnboardScreenState extends State<OnboardScreen> {
                       _onboardPages[_currentPage].buttonText,
                       style: AppTextStyles.h6.copyWith(
                         fontWeight: FontWeight.bold,
-                        color: AppColors.black,
+                        color: AppColors.isDark ? AppColors.black : AppColors.white,
                         fontSize: 18,
                       ),
                     ),

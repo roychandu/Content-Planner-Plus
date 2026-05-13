@@ -6,97 +6,96 @@ class AppTextStyles {
   // Headings use Inter / Poppins-style bold weight
 
   // Display: 32px / Bold
-  // Headings: Inter / Poppins Bold
-  static TextStyle display = TextStyle(
-    fontFamily: 'Inter', // Fallback to Inter, prefer Poppins if available
+  static TextStyle get display => TextStyle(
+    fontFamily: 'Inter',
     fontSize: 32,
-    fontWeight: FontWeight.w700, // Bold
+    fontWeight: FontWeight.w700,
     color: AppColors.textPrimary,
   );
 
   // Headline: 24px / SemiBold
-  static TextStyle headline = TextStyle(
+  static TextStyle get headline => TextStyle(
     fontFamily: 'Inter',
     fontSize: 24,
-    fontWeight: FontWeight.w600, // SemiBold
+    fontWeight: FontWeight.w600,
     color: AppColors.textPrimary,
   );
 
   // Title: 20px / SemiBold
-  static TextStyle title = TextStyle(
+  static TextStyle get title => TextStyle(
     fontFamily: 'Inter',
     fontSize: 20,
-    fontWeight: FontWeight.w600, // SemiBold
+    fontWeight: FontWeight.w600,
     color: AppColors.textPrimary,
   );
 
   // Subtitle: 16px / Medium
-  static TextStyle subtitle = TextStyle(
-    fontFamily: 'Inter', // Body: Inter / Roboto Regular
+  static TextStyle get subtitle => TextStyle(
+    fontFamily: 'Inter',
     fontSize: 16,
-    fontWeight: FontWeight.w500, // Medium
+    fontWeight: FontWeight.w500,
     color: AppColors.textSecondary,
   );
 
   // Body: 14px / Regular
-  static TextStyle body = TextStyle(
-    fontFamily: 'Inter', // Body: Inter / Roboto Regular
+  static TextStyle get body => TextStyle(
+    fontFamily: 'Inter',
     fontSize: 14,
-    fontWeight: FontWeight.w400, // Regular
+    fontWeight: FontWeight.w400,
     color: AppColors.textPrimary,
   );
 
   // Caption: 12px / Regular
-  static TextStyle caption = TextStyle(
+  static TextStyle get caption => TextStyle(
     fontFamily: 'Inter',
     fontSize: 12,
-    fontWeight: FontWeight.w400, // Regular
+    fontWeight: FontWeight.w400,
     color: AppColors.textTertiary,
   );
 
-  // Numeric styles (for stats, counters) – SF Mono / Roboto Mono
-  static TextStyle numeric = TextStyle(
-    fontFamily: 'RobotoMono', // Numbers: SF Mono / Roboto Mono
+  // Numeric styles (for stats, counters)
+  static TextStyle get numeric => TextStyle(
+    fontFamily: 'RobotoMono',
     fontSize: 14,
     fontWeight: FontWeight.w500,
     color: AppColors.textPrimary,
   );
 
   // Button text styles
-  static const TextStyle buttonLarge = TextStyle(
+  static TextStyle get buttonLarge => const TextStyle(
     fontFamily: 'Inter',
     fontSize: 16,
     fontWeight: FontWeight.w600,
     color: AppColors.white,
   );
 
-  static const TextStyle buttonMedium = TextStyle(
+  static TextStyle get buttonMedium => const TextStyle(
     fontFamily: 'Inter',
     fontSize: 14,
     fontWeight: FontWeight.w600,
     color: AppColors.white,
   );
 
-  static const TextStyle buttonSmall = TextStyle(
+  static TextStyle get buttonSmall => const TextStyle(
     fontFamily: 'Inter',
     fontSize: 12,
     fontWeight: FontWeight.w600,
     color: AppColors.white,
   );
 
-  // Legacy aliases (for backwards compatibility)
-  static TextStyle h1 = display;
-  static TextStyle h2 = headline;
-  static TextStyle h3 = title;
-  static TextStyle h4 = subtitle;
-  static TextStyle h5 = subtitle;
-  static TextStyle h6 = subtitle;
+  // Legacy aliases
+  static TextStyle get h1 => display;
+  static TextStyle get h2 => headline;
+  static TextStyle get h3 => title;
+  static TextStyle get h4 => subtitle;
+  static TextStyle get h5 => subtitle;
+  static TextStyle get h6 => subtitle;
 
-  static TextStyle bodyLarge = subtitle;
-  static TextStyle bodyMedium = body;
-  static TextStyle bodySmall = caption;
+  static TextStyle get bodyLarge => subtitle;
+  static TextStyle get bodyMedium => body;
+  static TextStyle get bodySmall => caption;
 
-  static TextStyle quote = TextStyle(
+  static TextStyle get quote => TextStyle(
     fontFamily: 'Inter',
     fontSize: 16,
     fontWeight: FontWeight.w400,
@@ -104,7 +103,7 @@ class AppTextStyles {
     fontStyle: FontStyle.italic,
   );
 
-  static TextStyle overline = TextStyle(
+  static TextStyle get overline => TextStyle(
     fontFamily: 'Inter',
     fontSize: 10,
     fontWeight: FontWeight.w400,

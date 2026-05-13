@@ -63,7 +63,6 @@ class _PremiumScreenState extends State<PremiumScreen> {
                         Text(
                           'Go Premium',
                           style: AppTextStyles.display.copyWith(
-                            color: AppColors.white,
                             fontSize: 32,
                             fontWeight: FontWeight.bold,
                           ),
@@ -84,7 +83,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
                               TextSpan(
                                 text: ' PDF Export &\nAnalytics',
                                 style: AppTextStyles.display.copyWith(
-                                  color: AppColors.white,
+                                  color: AppColors.textPrimary,
                                   fontSize: 32,
                                   fontWeight: FontWeight.w500,
                                 ),
@@ -113,7 +112,6 @@ class _PremiumScreenState extends State<PremiumScreen> {
                         Text(
                           'Advanced Professional Tools\nUnlock All Features',
                           style: AppTextStyles.headline.copyWith(
-                            color: AppColors.white,
                             fontWeight: FontWeight.bold,
                             fontSize: 22,
                             height: 1.3,
@@ -164,7 +162,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
                             Text(
                               'All in Just',
                               style: AppTextStyles.bodyLarge.copyWith(
-                                color: AppColors.white,
+                                color: AppColors.textPrimary,
                                 fontWeight: FontWeight.w500,
                               ),
                             ),
@@ -208,7 +206,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
                         },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Colors.transparent,
-                          foregroundColor: AppColors.black,
+                          foregroundColor: AppColors.isDark ? AppColors.black : AppColors.white,
                           shadowColor: Colors.transparent,
                           elevation: 0,
                           shape: RoundedRectangleBorder(
@@ -218,7 +216,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
                         child: Text(
                           'Upgrade Now',
                           style: AppTextStyles.buttonLarge.copyWith(
-                            color: AppColors.black,
+                            color: AppColors.isDark ? AppColors.black : AppColors.white,
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
                           ),
@@ -237,7 +235,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
                             Text(
                               'You are already a premium member',
                               style: AppTextStyles.bodyLarge.copyWith(
-                                color: AppColors.white,
+                                color: AppColors.textPrimary,
                                 fontWeight: FontWeight.w700,
                                 fontSize: 20,
                               ),

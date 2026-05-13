@@ -523,21 +523,21 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: AppColors.transparent,
                                   shadowColor: AppColors.transparent,
-                                  foregroundColor: AppColors.black,
+                                  foregroundColor: AppColors.isDark ? AppColors.black : AppColors.white,
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(8),
                                   ),
                                   elevation: 0,
                                 ),
                                 child: _isRegisterLoading
-                                    ? const SizedBox(
+                                    ? SizedBox(
                                         height: 20,
                                         width: 20,
                                         child: CircularProgressIndicator(
                                           strokeWidth: 2,
                                           valueColor:
                                               AlwaysStoppedAnimation<Color>(
-                                                AppColors.black,
+                                                AppColors.isDark ? AppColors.black : AppColors.white,
                                               ),
                                         ),
                                       )
@@ -545,7 +545,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                         'Register',
                                         style: AppTextStyles.buttonLarge
                                             .copyWith(
-                                              color: AppColors.black,
+                                              color: AppColors.isDark ? AppColors.black : AppColors.white,
                                               fontWeight: FontWeight.bold,
                                             ),
                                       ),

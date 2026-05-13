@@ -352,20 +352,20 @@ class _LoginScreenState extends State<LoginScreen> {
                             elevation: 0,
                           ),
                           child: _isLoginLoading
-                              ? const SizedBox(
+                              ? SizedBox(
                                   height: 20,
                                   width: 20,
                                   child: CircularProgressIndicator(
                                     strokeWidth: 2,
                                     valueColor: AlwaysStoppedAnimation<Color>(
-                                      AppColors.black,
+                                      AppColors.isDark ? AppColors.black : AppColors.white,
                                     ),
                                   ),
                                 )
                               : Text(
                                   'Login',
                                   style: AppTextStyles.buttonLarge.copyWith(
-                                    color: AppColors.black,
+                                    color: AppColors.isDark ? AppColors.black : AppColors.white,
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
