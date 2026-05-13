@@ -42,3 +42,5 @@ windows/flutter/generated_config.cmake
 build.log
 Inapp.storekit
 database.rules.json
+
+graphify-out
