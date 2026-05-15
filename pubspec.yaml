@@ -112,7 +112,7 @@ icons_launcher:
   image_path: "assets/icon.png"
   platforms:
     android:
-      enable: false
+      enable: true
     ios:
       enable: true
 # The following section is specific to Flutter packages.

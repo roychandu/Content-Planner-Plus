@@ -17,7 +17,7 @@
     <application
         android:label="Content Planner+"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/launcher_icon">
         <activity
             android:name="content.planner.plus.MainActivity"
             android:exported="true"
