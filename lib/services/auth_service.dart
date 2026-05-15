@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'local_database_service.dart';
 import 'app_flow_service.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 
 class AuthService {
   static final AuthService _instance = AuthService._internal();
@@ -12,6 +13,7 @@ class AuthService {
 
   final FirebaseAuth _auth = FirebaseAuth.instance;
   final FirebaseDatabase _database = FirebaseDatabase.instance;
+  final GoogleSignIn _googleSignIn = GoogleSignIn(scopes: ['email']);
   final LocalDatabaseService _localDb = LocalDatabaseService();
   static const String _isLoggedInKey = 'is_logged_in';
 
@@ -306,6 +308,7 @@ class AuthService {
   Future<void> signOut() async {
     try {
       await _auth.signOut();
+      await _googleSignIn.signOut();
       await clearUserData();
 
       // Clear app flow data (intro status, etc.)
@@ -467,6 +470,45 @@ class AuthService {
     } catch (e) {
       print('Apple Sign-In failed: $e');
       throw Exception('Apple Sign-In failed: $e');
+    }
+  }
+
+  // Sign in with Google
+  Future<UserCredential?> signInWithGoogle() async {
+    try {
+      // 1. Clear previous session to ensure account picker opens
+      await _googleSignIn.signOut();
+
+      // 2. Open Google native account picker
+      final GoogleSignInAccount? googleUser = await _googleSignIn.signIn();
+      if (googleUser == null) return null; // User cancelled
+
+      // 3. Get Auth Tokens from Google
+      final GoogleSignInAuthentication googleAuth = await googleUser.authentication;
+
+      // 4. Create Firebase Credential
+      final AuthCredential credential = GoogleAuthProvider.credential(
+        accessToken: googleAuth.accessToken,
+        idToken: googleAuth.idToken,
+      );
+
+      // 5. Finalize Login with Firebase
+      final userCredential = await _auth.signInWithCredential(credential);
+
+      // Save user data
+      await saveUserData(
+        userId: userCredential.user!.uid,
+        email: userCredential.user?.email ?? '',
+        name: userCredential.user?.displayName,
+        photoUrl: userCredential.user?.photoURL,
+      );
+
+      return userCredential;
+    } on FirebaseAuthException catch (e) {
+      throw _handleAuthException(e);
+    } catch (e) {
+      print('Google Sign-In Error: $e');
+      rethrow;
     }
   }
 }

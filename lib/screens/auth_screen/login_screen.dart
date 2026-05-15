@@ -18,6 +18,7 @@ class _LoginScreenState extends State<LoginScreen> {
   bool _isLoginLoading = false;
   bool _isGuestLoading = false;
   bool _isAppleLoading = false;
+  bool _isGoogleLoading = false;
   final AuthService _authService = AuthService();
 
   @override
@@ -121,6 +122,36 @@ class _LoginScreenState extends State<LoginScreen> {
       if (mounted) {
         setState(() {
           _isGuestLoading = false;
+        });
+      }
+    }
+  }
+
+  void _handleGoogleLogin() async {
+    setState(() {
+      _isGoogleLoading = true;
+    });
+
+    try {
+      final user = await _authService.signInWithGoogle();
+
+      if (mounted && user != null) {
+        _showSnackBar(
+          'Signed in with Google successfully',
+          backgroundColor: AppColors.success,
+        );
+        Navigator.of(
+          context,
+        ).pushNamedAndRemoveUntil('/home', (route) => false);
+      }
+    } catch (e) {
+      if (mounted) {
+        _showSnackBar("Google sign-in didn't work. Please try again.");
+      }
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isGoogleLoading = false;
         });
       }
     }
@@ -451,6 +482,44 @@ class _LoginScreenState extends State<LoginScreen> {
                                               fontWeight: FontWeight.bold,
                                             ),
                                       ),
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+
+                      // Sign in with Google Button
+                      SizedBox(
+                        width: double.infinity,
+                        height: 50,
+                        child: OutlinedButton.icon(
+                          onPressed: _isGoogleLoading ? null : _handleGoogleLogin,
+                          style: OutlinedButton.styleFrom(
+                            side: BorderSide(color: AppColors.border, width: 1.5),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            elevation: 0,
+                          ),
+                          icon: _isGoogleLoading
+                              ? SizedBox(
+                                  height: 20,
+                                  width: 20,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                    valueColor: AlwaysStoppedAnimation<Color>(
+                                      AppColors.primary,
+                                    ),
+                                  ),
+                                )
+                              : Image.asset(
+                                  'assets/google-icon.png',
+                                  height: 24,
+                                ),
+                          label: Text(
+                            'Sign in with Google',
+                            style: AppTextStyles.buttonLarge.copyWith(
+                              color: AppColors.textPrimary,
                             ),
                           ),
                         ),
